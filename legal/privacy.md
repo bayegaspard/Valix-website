@@ -2,7 +2,7 @@
 
 **Effective date: December 8, 2026**
 
-This Privacy Policy explains how Valix AI, Inc. ("Valix", "we", "us") collects, uses and shares information when organizations and their users use Valix Compliance, Valix Protect, Valix Training and our related websites, dashboards and agents (the "Services").
+This Privacy Policy explains how Valix Inc. ("Valix", "we", "us") collects, uses and shares information when organizations and their users use Valix Compliance, Valix Protect, Valix Training and our related websites, dashboards and agents (the "Services").
 
 Our customers are organizations. When an organization uses the Services, it decides what information goes into them and who can access it. For that information (the "Customer Data"), we act on the customer's behalf and under its instructions and our agreement with it. If you are an employee or device user at one of our customers and have a question about your information, contact your organization first; we will help it respond.
 
@@ -92,5 +92,5 @@ We may update this Policy. If a change is material, we will notify customers by 
 
 ## 11. Contact
 
-Valix AI, Inc.
+Valix Inc.
 support@valix.ai

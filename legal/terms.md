@@ -2,7 +2,7 @@
 
 **Effective date: December 8, 2026**
 
-These Terms of Service (the "Terms") are an agreement between Valix AI, Inc. ("Valix", "we", "us") and the organization that signs up for, buys or uses our services ("Customer", "you"). They apply to Valix Compliance, Valix Protect, Valix Training and every related website, dashboard, agent, application and support service we provide (together, the "Services").
+These Terms of Service (the "Terms") are an agreement between Valix Inc. ("Valix", "we", "us") and the organization that signs up for, buys or uses our services ("Customer", "you"). They apply to Valix Compliance, Valix Protect, Valix Training and every related website, dashboard, agent, application and support service we provide (together, the "Services").
 
 By creating an account, ticking the box at checkout, installing the Valix Protect agent or otherwise using the Services, you agree to these Terms. If you accept them on behalf of an organization, you confirm that you have authority to bind it. If you do not agree, do not use the Services.
 
@@ -157,5 +157,5 @@ We may update these Terms. If a change is material, we will notify you by email 
 
 ## Contact
 
-Valix AI, Inc.
+Valix Inc.
 support@valix.ai

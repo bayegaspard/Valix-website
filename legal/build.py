@@ -54,7 +54,7 @@ def build(src: str, out: str, short_title: str, description: str) -> None:
     body = md_to_html(body_md)
     # Keep the line break between the company name and its email in the
     # Contact block, as written in the Markdown.
-    body = body.replace("<p>Valix AI, Inc. <a", "<p>Valix AI, Inc.<br>\n<a")
+    body = body.replace("<p>Valix Inc. <a", "<p>Valix Inc.<br>\n<a")
 
     # Give every H2 a stable id and collect the contents list.
     used: set = set()
