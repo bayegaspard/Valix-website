@@ -1,0 +1,9 @@
+# Serve pages without the .html ending: /terms serves terms.html,
+# /privacy serves privacy.html. Folders and real files are untouched.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^([^.]+)$ $1.html [L]
+</IfModule>
