@@ -26,7 +26,7 @@ PAGES = [
 
 def md_to_html(md: str) -> str:
     return subprocess.run(
-        ["pandoc", "--from", "markdown-smart+autolink_bare_uris", "--to", "html5"],
+        ["pandoc", "--from", "markdown-smart+autolink_bare_uris+lists_without_preceding_blankline", "--to", "html5"],
         input=md, capture_output=True, text=True, check=True,
     ).stdout
 

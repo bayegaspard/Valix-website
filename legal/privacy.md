@@ -1,6 +1,6 @@
 # Valix Privacy Policy
 
-**Effective date: December 8, 2026**
+**Effective date: December 13, 2026**
 
 This Privacy Policy explains how Valix Inc. ("Valix", "we", "us") collects, uses and shares information when organizations and their users use Valix Compliance, Valix Protect, Valix Training and our related websites, dashboards and agents (the "Services").
 
@@ -54,24 +54,34 @@ We share information only as follows:
   - Microsoft Azure for hosting, storage and AI processing;
   - Stripe for payments;
   - Resend for email delivery;
-  - Cloudflare for network security and secure connections.
+  - Cloudflare for network security and secure connections;
+  - Google Analytics and Google Tag Manager for website analytics; and
+  - Formspree for the waitlist form on our website.
 - **Legal reasons:** to comply with law, a court order or a lawful government request; to protect the rights, safety and security of Valix, our customers or others; and to investigate fraud or security issues.
 - **Business transfers:** in connection with a merger, acquisition, financing or sale of assets, subject to this Policy.
 - **With the customer's direction or consent.**
 
-## 5. Where information is stored
+## 5. Cookies and analytics
+
+Our public website, valix.ai, uses Google Analytics, loaded through Google Tag Manager, to understand how visitors use the site, such as which pages they view, how they arrived and the general location and device type. Google Analytics sets cookies in your browser and sends this information, including your IP address, to Google. The website also loads fonts from Google Fonts, which receives your IP address. Google handles this information under its own privacy policy at https://policies.google.com/privacy.
+
+The Valix dashboard and the Valix Protect agent do not use Google Analytics or any other third party analytics. The dashboard uses only the cookies it needs to work, such as keeping you signed in and your session secure.
+
+You can block or delete cookies in your browser settings, or install Google's opt-out add-on at https://tools.google.com/dlpage/gaoptout. Blocking analytics cookies does not affect your use of the Services.
+
+## 6. Where information is stored
 
 The Services are hosted in the United States. Information may be processed in the United States by Valix and its service providers.
 
-## 6. How long we keep information
+## 7. How long we keep information
 
 We keep Customer Data for as long as the customer's account is active. After an account ends, we keep Customer Data for 30 days so the customer can request an export, and then delete it from active systems; copies in backups are deleted as the backups expire. We keep billing records, consent records and security logs for as long as needed for legal, tax, accounting and security purposes.
 
-## 7. Security
+## 8. Security
 
 We use administrative, technical and physical safeguards designed to protect information, including encryption in transit, encryption of stored credentials, access controls based on roles, separation of each customer's data, logging and monitoring. No system is perfectly secure, and we cannot guarantee absolute security. If we confirm a security incident that compromises personal information, we will notify affected customers and, where required, individuals and authorities.
 
-## 8. Your choices and rights
+## 9. Your choices and rights
 
 Customer administrators can view, update, export and delete much of their organization's information in the dashboard, and can remove users and devices.
 
@@ -82,15 +92,15 @@ Depending on where you live, you may have rights to:
 
 To make a request, email support@valix.ai. If your information is part of a customer's Customer Data, we will refer your request to that customer and help it respond. We will not discriminate against you for exercising your rights.
 
-## 9. Children
+## 10. Children
 
 The Services are for businesses and are not directed to children under 16. We do not knowingly collect personal information from children.
 
-## 10. Changes to this Policy
+## 11. Changes to this Policy
 
 We may update this Policy. If a change is material, we will notify customers by email or in the dashboard before it takes effect. The effective date at the top shows when this Policy was last updated.
 
-## 11. Contact
+## 12. Contact
 
 Valix Inc.
 support@valix.ai
