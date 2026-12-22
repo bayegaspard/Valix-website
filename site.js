@@ -23,6 +23,9 @@
     onPageVisibility.forEach(function (fn) { fn(!doc.hidden); });
   });
 
+  var root = doc.documentElement;
+  onMotionChange.push(function (r) { root.classList.toggle('motion', !r); });
+
   /* Observe an element; fn(isVisible) runs on every change. */
   function observe(el, fn, threshold) {
     if (!el) return;
@@ -49,6 +52,40 @@
   var yearEl = $('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* Run fn once, the first time el is meaningfully on screen. */
+  function once(el, fn, threshold) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } });
+    }, { threshold: threshold || 0.3 });
+    io.observe(el);
+  }
+
+  /* Count a number up from zero, for illustrative dashboard tiles. */
+  function countUp(node) {
+    var end = Number(node.getAttribute('data-count'));
+    if (!isFinite(end) || reduced()) return;
+    var t0 = null, DUR = 1100;
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.max(0, Math.min(1, (t - t0) / DUR));
+      var eased = 1 - Math.pow(1 - k, 3);
+      node.textContent = String(Math.round(end * eased));
+      if (k < 1) requestAnimationFrame(frame); else node.textContent = String(end);
+    }
+    node.textContent = '0';
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- One-time reveals: [data-anim] gets .is-on when first seen ---------- */
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-anim]'), function (el) {
+    once(el, function () {
+      el.classList.add('is-on');
+      Array.prototype.forEach.call(el.querySelectorAll('[data-count]'), countUp);
+    }, 0.35);
+  });
+
   /* ---------- Mobile menu ---------- */
   (function menu() {
     var header = doc.querySelector('.site-header');
@@ -70,7 +107,9 @@
     });
   })();
 
-  /* ---------- Hero: finite illustrative sequence (about 4 s) ---------- */
+  /* ---------- Hero: finite illustrative sequence (about 4 s) ----------
+     data-stage on the figure drives the illustration in CSS:
+     0 monitoring, 1 alert, 2 investigating, 3 documented, 4 final frame. */
   (function hero() {
     var card = $('hero-flow');
     if (!card) return;
@@ -79,56 +118,49 @@
     var replay = $('hero-replay');
     var STATES = [
       { at: 0, current: -1, status: ['Monitoring', 'status-review'] },
-      { at: 400, current: 0, status: ['Alert', 'status-alert'] },
-      { at: 1400, current: 1, status: ['Under review', 'status-review'] },
+      { at: 450, current: 0, status: ['Alert', 'status-alert'] },
+      { at: 1500, current: 1, status: ['Under review', 'status-review'] },
       { at: 2800, current: 2, status: ['Evidence ready for review', 'status-done'] },
-      { at: 4200, current: 3, status: ['Evidence ready for review', 'status-done'] }
+      { at: 4000, current: 3, status: ['Evidence ready for review', 'status-done'] }
     ];
-    var timers = [], played = false, inView = false;
+    var timers = [], played = false;
 
-    function render(s) {
-      Array.prototype.forEach.call(steps, function (li, i) {
-        li.classList.toggle('is-done', i < s.current || s.current === 3);
-        li.classList.toggle('is-current', i === s.current);
-        li.classList.toggle('is-pending', i > s.current && s.current !== 3);
+    function render(s, i) {
+      card.setAttribute('data-stage', String(i));
+      Array.prototype.forEach.call(steps, function (li, n) {
+        li.classList.toggle('is-done', n < s.current || s.current === 3);
+        li.classList.toggle('is-current', n === s.current);
+        li.classList.toggle('is-pending', n > s.current && s.current !== 3);
       });
       statusEl.textContent = s.status[0];
       statusEl.className = 'status ' + s.status[1];
     }
     function cancel() { timers.forEach(clearTimeout); timers = []; }
-    function finish() { cancel(); render(STATES[4]); replay.hidden = false; }
-    function play() {
+    function finish() { cancel(); card.classList.remove('pre'); render(STATES[4], 4); replay.hidden = false; }
+    function play(intro) {
       cancel();
       replay.hidden = true;
       if (reduced()) { finish(); return; }
+      render(STATES[0], 0);
+      if (intro) {
+        card.classList.add('pre');
+        void card.offsetWidth;
+        requestAnimationFrame(function () { card.classList.remove('pre'); });
+      }
       STATES.forEach(function (s, i) {
-        timers.push(setTimeout(function () { if (i === 4) finish(); else render(s); }, s.at));
+        if (i === 0) return;
+        timers.push(setTimeout(function () { if (i === 4) finish(); else render(s, i); }, s.at));
       });
     }
 
-    replay.addEventListener('click', function () { play(); track('hero_replay', {}); });
+    replay.addEventListener('click', function () { play(false); track('hero_replay', {}); });
     observe(card, function (v) {
-      inView = v;
-      if (v && !played) { played = true; play(); }
+      if (v && !played) { played = true; play(true); }
       else if (!v && timers.length) finish();
     }, 0.4);
     onPageVisibility.push(function (visible) { if (!visible && timers.length) finish(); });
     onMotionChange.push(function (r) { if (r) finish(); });
     if (reduced()) { played = true; finish(); }
-  })();
-
-  /* ---------- Why Valix: one event travels across the three steps, once ---------- */
-  (function equation() {
-    var wrap = $('equation'), dot = $('eq-dot');
-    if (!wrap || !dot) return;
-    var done = false;
-    function place() { dot.style.transform = 'translateX(' + (wrap.clientWidth - 14) + 'px)'; }
-    observe(wrap, function (v) {
-      if (!v || done) return;
-      done = true;
-      place();
-    }, 0.5);
-    window.addEventListener('resize', function () { if (done) place(); });
   })();
 
   /* ---------- Interactive walkthrough: deterministic state machine ---------- */
@@ -180,10 +212,10 @@
     var el = {
       rail: $('stage-rail').querySelectorAll('li'),
       device: $('w-device'), type: $('w-device-type'), devStatus: $('w-device-status'),
-      pulse: $('w-pulse'), headline: $('w-headline'), detail: $('w-detail'), context: $('w-context'),
+      headline: $('w-headline'), detail: $('w-detail'), context: $('w-context'), story: board.querySelector('.story-text'),
       record: $('w-record'), recStatus: $('w-record-status'), live: $('w-live'),
       controls: $('walk-controls'), play: $('w-play'), replay: $('w-replay'), prev: $('w-prev'), next: $('w-next'),
-      chips: board.querySelectorAll('[data-scenario]')
+      chips: board.querySelectorAll('.chip[data-scenario]'), stageButtons: $('stage-rail').querySelectorAll('button[data-stage]')
     };
     var state = { scenario: 'process', stage: 3, wantsPlay: false, inView: false, pageVisible: !doc.hidden, completed: true, autoStarted: false, userDriven: false };
     var timer = null;
@@ -197,8 +229,20 @@
       return item;
     }
 
+    var TONES = { 'status-alert': 'alert', 'status-review': 'review', 'status-done': 'done' };
+    var lastKey = '';
+    function swap(node) {
+      if (!node || reduced()) return;
+      node.classList.remove('swap'); void node.offsetWidth; node.classList.add('swap');
+    }
+
     function render() {
       var sc = SCENARIOS[state.scenario], st = state.stage, data = sc.stages[st];
+      var key = state.scenario + st;
+      board.setAttribute('data-stage', String(st));
+      board.setAttribute('data-scenario', state.scenario);
+      board.setAttribute('data-tone', TONES[data[3]] || 'review');
+      board.classList.toggle('playing', isPlaying());
       Array.prototype.forEach.call(el.rail, function (item, i) {
         item.classList.toggle('is-done', i < st);
         if (i === st) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
@@ -206,9 +250,6 @@
       setText(el.device, sc.device); setText(el.type, sc.type);
       setText(el.devStatus, data[2]); el.devStatus.className = 'status ' + data[3];
       setText(el.headline, data[0]); setText(el.detail, data[1]);
-      var width = el.pulse.parentNode.clientWidth - 20;
-      el.pulse.style.transform = 'translateX(' + Math.max(0, width * st / 3) + 'px)';
-      el.pulse.classList.toggle('is-purple', st === 3);
 
       while (el.context.firstChild) el.context.removeChild(el.context.firstChild);
       if (st === 0) el.context.appendChild(li('Context', 'Gathered during investigation'));
@@ -216,7 +257,11 @@
 
       var values = [sc.device, sc.time, st >= 1 ? sc.summary : 'Pending investigation', st >= 2 ? sc.action : 'Pending', st >= 3 ? 'Ready for review' : 'Not started'];
       var dds = el.record.querySelectorAll('dd');
-      Array.prototype.forEach.call(dds, function (dd, i) { dd.textContent = values[i]; });
+      Array.prototype.forEach.call(dds, function (dd, i) {
+        dd.textContent = values[i];
+        dd.classList.toggle('pending', /^(Pending|Not started)/.test(values[i]));
+      });
+      if (key !== lastKey) { swap(el.story); swap(el.context); lastKey = key; }
       setText(el.recStatus, RECORD_STATUS[st]);
       el.recStatus.className = 'status status-review';
 
@@ -235,6 +280,7 @@
       cancel();
       if (isPlaying()) timer = setTimeout(advance, STEP_MS);
       el.play.textContent = isPlaying() ? 'Pause' : 'Play';
+      board.classList.toggle('playing', isPlaying());
     }
     function advance() {
       timer = null;
@@ -270,6 +316,12 @@
     });
     el.prev.addEventListener('click', function () { state.userDriven = true; state.wantsPlay = false; goTo(Math.max(0, state.stage - 1), true); });
     el.next.addEventListener('click', function () { state.userDriven = true; state.wantsPlay = false; goTo(Math.min(3, state.stage + 1), true); });
+    Array.prototype.forEach.call(el.stageButtons, function (btn) {
+      btn.addEventListener('click', function () {
+        state.userDriven = true; state.wantsPlay = false;
+        goTo(Number(btn.getAttribute('data-stage')), true);
+      });
+    });
     Array.prototype.forEach.call(el.chips, function (chip) {
       chip.addEventListener('click', function () {
         var key = chip.getAttribute('data-scenario');
@@ -296,7 +348,6 @@
     onMotionChange.push(function (r) {
       if (r) { state.wantsPlay = false; state.stage = 3; state.completed = true; render(); reconcile(); }
     });
-    window.addEventListener('resize', function () { render(); });
 
     if (reduced()) { state.autoStarted = true; }
     render();
@@ -342,6 +393,10 @@
     }
     if (!fromHash()) select(tabs[0], {});
     window.addEventListener('hashchange', fromHash);
+    /* Draw the selected illustration the first time the section is seen. */
+    once(doc.querySelector('.sectors'), function () {
+      panels.forEach(function (p) { if (p && !p.hidden) p.classList.add('is-entering'); });
+    }, 0.3);
   })();
 
   /* ---------- Pricing: table and estimator from pricing-config.js ---------- */
@@ -362,6 +417,31 @@
       };
       P.complianceBands.forEach(function (b) { row(b.min + ' to ' + b.max, money(b.price)); });
       row('Over ' + topBand.max, 'Contact sales');
+    }
+    /* Visual step chart of the same bands (the table stays for assistive tech). */
+    var chart = $('band-chart'), bars = [];
+    if (chart) {
+      var maxPrice = topBand.price;
+      var addBar = function (range, price, h, open) {
+        var bar = doc.createElement('div'); bar.className = 'bar' + (open ? ' is-open' : '');
+        var pr = doc.createElement('span'); pr.className = 'price'; pr.textContent = price;
+        var col = doc.createElement('span'); col.className = 'col'; col.style.setProperty('--h', h + '%');
+        var rg = doc.createElement('span'); rg.className = 'range'; rg.textContent = range;
+        bar.appendChild(pr); bar.appendChild(col); bar.appendChild(rg);
+        chart.appendChild(bar); bars.push(bar);
+      };
+      P.complianceBands.forEach(function (b) { addBar(b.min + '–' + b.max, money(b.price), Math.round(100 * b.price / maxPrice), false); });
+      addBar(topBand.max + '+', 'Contact sales', 100, true);
+      chart.setAttribute('data-anim', '');
+      chart.closest('.price-card').classList.add('has-chart');
+      once(chart, function () { chart.classList.add('is-on'); }, 0.4);
+    }
+    function highlight(n) {
+      bars.forEach(function (bar, i) {
+        var b = P.complianceBands[i];
+        var on = n !== null && (b ? (n >= b.min && n <= b.max) : n > topBand.max);
+        bar.classList.toggle('is-active', !!on);
+      });
     }
     var rate = $('protect-rate');
     if (rate) rate.textContent = money(P.protectPerDevice);
@@ -415,6 +495,7 @@
         else { pAmount = nD * P.protectPerDevice; pText = money(pAmount) + ' per month'; }
       } else pText = 'Not included';
       outC.textContent = cText; outP.textContent = pText;
+      highlight(wantC ? nP : null);
 
       var label = 'Estimated total', text;
       if (!wantC && !wantP) text = 'Choose at least one product';
