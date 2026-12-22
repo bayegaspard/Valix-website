@@ -109,7 +109,7 @@
 
   /* ---------- Hero: finite illustrative sequence (about 4 s) ----------
      data-stage on the figure drives the illustration in CSS:
-     0 monitoring, 1 alert, 2 investigating, 3 documented, 4 final frame. */
+     0 monitoring, 1 detect, 2 investigate, 3 respond, 4 evidence (also the final frame). */
   (function hero() {
     var card = $('hero-flow');
     if (!card) return;
@@ -119,24 +119,27 @@
     var STATES = [
       { at: 0, current: -1, status: ['Monitoring', 'status-review'] },
       { at: 450, current: 0, status: ['Alert', 'status-alert'] },
-      { at: 1500, current: 1, status: ['Under review', 'status-review'] },
-      { at: 2800, current: 2, status: ['Evidence ready for review', 'status-done'] },
-      { at: 4000, current: 3, status: ['Evidence ready for review', 'status-done'] }
+      { at: 1400, current: 1, status: ['Under review', 'status-review'] },
+      { at: 2400, current: 2, status: ['Response recorded', 'status-done'] },
+      { at: 3400, current: 3, status: ['Evidence ready for review', 'status-done'] },
+      { at: 4300, current: 4, status: ['Evidence ready for review', 'status-done'] }
     ];
+    var LAST = STATES.length - 1;
     var timers = [], played = false;
 
     function render(s, i) {
-      card.setAttribute('data-stage', String(i));
+      card.setAttribute('data-stage', String(Math.min(i, 4)));
+      var done = s.current >= steps.length;
       Array.prototype.forEach.call(steps, function (li, n) {
-        li.classList.toggle('is-done', n < s.current || s.current === 3);
-        li.classList.toggle('is-current', n === s.current);
-        li.classList.toggle('is-pending', n > s.current && s.current !== 3);
+        li.classList.toggle('is-done', n < s.current || done);
+        li.classList.toggle('is-current', n === s.current && !done);
+        li.classList.toggle('is-pending', n > s.current && !done);
       });
       statusEl.textContent = s.status[0];
       statusEl.className = 'status ' + s.status[1];
     }
     function cancel() { timers.forEach(clearTimeout); timers = []; }
-    function finish() { cancel(); card.classList.remove('pre'); render(STATES[4], 4); replay.hidden = false; }
+    function finish() { cancel(); card.classList.remove('pre'); render(STATES[LAST], LAST); replay.hidden = false; }
     function play(intro) {
       cancel();
       replay.hidden = true;
@@ -149,7 +152,7 @@
       }
       STATES.forEach(function (s, i) {
         if (i === 0) return;
-        timers.push(setTimeout(function () { if (i === 4) finish(); else render(s, i); }, s.at));
+        timers.push(setTimeout(function () { if (i === LAST) finish(); else render(s, i); }, s.at));
       });
     }
 
@@ -212,7 +215,7 @@
     var el = {
       rail: $('stage-rail').querySelectorAll('li'),
       device: $('w-device'), type: $('w-device-type'), devStatus: $('w-device-status'),
-      headline: $('w-headline'), detail: $('w-detail'), context: $('w-context'), story: board.querySelector('.story-text'),
+      headline: $('w-headline'), detail: $('w-detail'), context: $('w-context'), story: board.querySelector('.story-text'), invState: $('w-inv-state'),
       record: $('w-record'), recStatus: $('w-record-status'), live: $('w-live'),
       controls: $('walk-controls'), play: $('w-play'), replay: $('w-replay'), prev: $('w-prev'), next: $('w-next'),
       chips: board.querySelectorAll('.chip[data-scenario]'), stageButtons: $('stage-rail').querySelectorAll('button[data-stage]')
@@ -229,6 +232,7 @@
       return item;
     }
 
+    var INV_STATE = ['Waiting for investigation', 'Context gathered for analyst review', 'Context informs the response', 'Context attached to the record'];
     var TONES = { 'status-alert': 'alert', 'status-review': 'review', 'status-done': 'done' };
     var lastKey = '';
     function swap(node) {
@@ -252,8 +256,12 @@
       setText(el.headline, data[0]); setText(el.detail, data[1]);
 
       while (el.context.firstChild) el.context.removeChild(el.context.firstChild);
-      if (st === 0) el.context.appendChild(li('Context', 'Gathered during investigation'));
-      else sc.context.forEach(function (c) { el.context.appendChild(li(c[0], c[1])); });
+      sc.context.forEach(function (c) {
+        var item = li(c[0], st === 0 ? 'Pending investigation' : c[1]);
+        if (st === 0) item.className = 'pending';
+        el.context.appendChild(item);
+      });
+      if (el.invState) el.invState.textContent = INV_STATE[st];
 
       var values = [sc.device, sc.time, st >= 1 ? sc.summary : 'Pending investigation', st >= 2 ? sc.action : 'Pending', st >= 3 ? 'Ready for review' : 'Not started'];
       var dds = el.record.querySelectorAll('dd');
@@ -431,8 +439,9 @@
         chart.appendChild(bar); bars.push(bar);
       };
       P.complianceBands.forEach(function (b) { addBar(b.min + '–' + b.max, money(b.price), Math.round(100 * b.price / maxPrice), false); });
-      addBar(topBand.max + '+', 'Contact sales', 100, true);
+      addBar('Over ' + topBand.max, 'Contact sales', 100, true);
       chart.setAttribute('data-anim', '');
+      chart.parentNode.hidden = false;
       chart.closest('.price-card').classList.add('has-chart');
       once(chart, function () { chart.classList.add('is-on'); }, 0.4);
     }

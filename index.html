@@ -44,7 +44,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=3.0">
+  <link rel="stylesheet" href="site.css?v=3.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,25 +137,15 @@
 
     <!-- 2. Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <svg class="hero-art" viewBox="0 0 900 520" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-        <!-- Original line drawing of a generic facility: pylon, plant, stack, tanks. Not a real site. -->
-        <path pathLength="1" d="M0 506h900"/>
-        <path pathLength="1" d="M96 506L128 176L160 506M108 380h40M114 300h28M120 236h16M108 380l34-80M148 380l-34-80M114 300l22-64M142 300l-22-64"/>
-        <path pathLength="1" d="M64 216h128M80 260h96M64 216l64-40 64 40"/>
-        <path pathLength="1" d="M64 216C320 300 560 290 900 236M192 216C420 280 640 276 900 262M80 260C330 330 600 320 900 300"/>
-        <path pathLength="1" d="M300 506V392l44-36v36l44-36v36l44-36v36l44-36v36l44-36v36l44-36v36h20v114"/>
-        <path pathLength="1" d="M330 440h40v30h-40zM410 440h40v30h-40zM490 440h40v30h-40z"/>
-        <path pathLength="1" d="M640 506V230h26v276M636 230h34M646 260h14M646 300h14"/>
-        <path pathLength="1" d="M710 506v-92a50 14 0 0 1 100 0v92M710 414a50 14 0 0 0 100 0M710 450h100"/>
-        <path pathLength="1" d="M830 506v-60h50v60M838 446v-14h34v14M855 432v-22"/>
-      </svg>
+      <div class="hero-photo" aria-hidden="true">
+        <img src="images/photo-transmission-dusk.jpg" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker">AI-native endpoint security and compliance</p>
           <h1 id="hero-title">Protect the systems the world depends on.</h1>
-          <p class="lede">Valix brings AI-native endpoint protection and compliance readiness into one connected
-            experience. Investigate threats, respond under your security policies, and collect the evidence you need
-            to demonstrate security readiness, from critical infrastructure and defense to the modern enterprise.</p>
+          <p class="lede">Detect threats on your endpoints, investigate with AI assistance, respond under your
+            policies, and keep the evidence your compliance program needs.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="book-demo.html" data-track="book_demo_click" data-placement="hero" data-intent="demo">Book a demo</a>
             <a class="btn btn-secondary" href="#demo-walkthrough" data-track="walkthrough_anchor" data-placement="hero">See Valix in action</a>
@@ -181,15 +171,23 @@
             <circle cx="280" cy="250" r="150" fill="url(#core-glow)"/>
             <path class="trace" pathLength="1" d="M430 182 C 395 178 360 196 336 222"/>
             <g class="ring">
-              <path class="ring-track" d="M285.86 166.2 A84 84 0 0 1 355.5 286.82"/>
-              <path class="ring-track" d="M349.64 296.97 A84 84 0 0 1 210.36 296.97"/>
-              <path class="ring-track" d="M204.5 286.82 A84 84 0 0 1 274.14 166.2"/>
-              <path class="ring-fill r0" pathLength="1" d="M285.86 166.2 A84 84 0 0 1 355.5 286.82"/>
-              <path class="ring-fill r1" pathLength="1" d="M349.64 296.97 A84 84 0 0 1 210.36 296.97"/>
-              <path class="ring-fill r2" pathLength="1" d="M204.5 286.82 A84 84 0 0 1 274.14 166.2"/>
+              <path class="ring-track" d="M285.86 166.2 A84 84 0 0 1 363.8 244.14"/>
+              <path class="ring-track" d="M363.8 255.86 A84 84 0 0 1 285.86 333.8"/>
+              <path class="ring-track" d="M274.14 333.8 A84 84 0 0 1 196.2 255.86"/>
+              <path class="ring-track" d="M196.2 244.14 A84 84 0 0 1 274.14 166.2"/>
+              <path class="ring-fill r0" pathLength="1" d="M285.86 166.2 A84 84 0 0 1 363.8 244.14"/>
+              <path class="ring-fill r1" pathLength="1" d="M363.8 255.86 A84 84 0 0 1 285.86 333.8"/>
+              <path class="ring-fill r2" pathLength="1" d="M274.14 333.8 A84 84 0 0 1 196.2 255.86"/>
+              <path class="ring-fill r3" pathLength="1" d="M196.2 244.14 A84 84 0 0 1 274.14 166.2"/>
             </g>
             <circle class="core" cx="280" cy="250" r="62" fill="url(#core-grad)"/>
             <g class="core-glyph core-shield"><use href="#i-shield" x="252" y="222" width="56" height="56"/></g>
+            <g class="ring-icons">
+              <g class="ri ri0" transform="translate(339.4 190.6)"><circle r="14"/><use href="#i-signal" x="-8" y="-8" width="16" height="16"/></g>
+              <g class="ri ri1" transform="translate(339.4 309.4)"><circle r="14"/><use href="#i-search" x="-8" y="-8" width="16" height="16"/></g>
+              <g class="ri ri2" transform="translate(220.6 309.4)"><circle r="14"/><use href="#i-shield" x="-8" y="-8" width="16" height="16"/></g>
+              <g class="ri ri3" transform="translate(220.6 190.6)"><circle r="14"/><use href="#i-doc" x="-8" y="-8" width="16" height="16"/></g>
+            </g>
             <g class="nodes">
               <g class="node" style="--i:0" transform="translate(145.6 115.6)"><circle r="24"/><use href="#i-laptop" x="-11" y="-11" width="22" height="22"/></g>
               <g class="node" style="--i:1" transform="translate(313 62.9)"><circle r="24"/><use href="#i-server" x="-11" y="-11" width="22" height="22"/></g>
@@ -210,7 +208,8 @@
             <ol class="flow-steps" id="hero-steps">
               <li class="is-done"><svg aria-hidden="true"><use href="#i-signal"/></svg><b>Detected</b><span class="sr-only">Unusual file activity on the workstation.</span></li>
               <li class="is-done"><svg aria-hidden="true"><use href="#i-search"/></svg><b>Investigated</b><span class="sr-only">Process and file context gathered for your team to review.</span></li>
-              <li class="is-done"><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Documented</b><span class="sr-only">An evidence record is ready for review.</span></li>
+              <li class="is-done"><svg aria-hidden="true"><use href="#i-shield"/></svg><b>Responded</b><span class="sr-only">A response is applied under the policy you choose.</span></li>
+              <li class="is-done"><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Evidence</b><span class="sr-only">An evidence record is ready for review.</span></li>
             </ol>
             <div class="flow-foot">
               <figcaption>Example data. Response actions depend on the policy you choose.</figcaption>
@@ -219,6 +218,7 @@
           </div>
         </figure>
       </div>
+      <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Transmission_Lines_at_Sunset.jpg" rel="noopener">Kkiefuik</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Not a customer site.</p>
     </section>
 
     <!-- 3. Scope strip: factual capability statements until verified proof exists -->
@@ -354,11 +354,26 @@
                 <p class="big" id="w-headline">Evidence record prepared</p>
                 <p id="w-detail">The event, investigation summary and action taken are collected into one record for your team to review.</p>
               </div>
-              <ul class="context-list" id="w-context">
-                <li>Process<small>invoice_viewer.exe, started from a downloaded file</small></li>
-                <li>File activity<small>312 files renamed in a shared folder within 2 minutes</small></li>
-                <li>Reputation<small>Unsigned, first seen on this device</small></li>
-              </ul>
+              <div class="inv" id="w-inv">
+                <div class="inv-head">
+                  <span class="inv-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/></svg></span>
+                  <h3>AI-assisted investigation</h3>
+                  <span class="inv-state" id="w-inv-state">Context attached to the record</span>
+                </div>
+                <div class="inv-body">
+                  <div class="inv-root" aria-hidden="true"><span class="inv-pulse"></span><span class="inv-dot"></span></div>
+                  <svg class="inv-links" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path pathLength="1" d="M0 75 C 55 75 45 25 100 25"/>
+                    <path pathLength="1" d="M0 75 L 100 75"/>
+                    <path pathLength="1" d="M0 75 C 55 75 45 125 100 125"/>
+                  </svg>
+                  <ul class="context-list" id="w-context">
+                    <li>Process<small>invoice_viewer.exe, started from a downloaded file</small></li>
+                    <li>File activity<small>312 files renamed in a shared folder within 2 minutes</small></li>
+                    <li>Reputation<small>Unsigned, first seen on this device</small></li>
+                  </ul>
+                </div>
+              </div>
               <div class="record">
                 <div class="record-head">
                   <svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg>
@@ -417,23 +432,12 @@
             </div>
             <p>Monitor endpoint signals, investigate security events and take supported response actions according to
               your policies.</p>
-            <figure class="ui-shot" data-anim>
-              <div class="ui-frame" aria-hidden="true">
-                <div class="ui-tiles">
-                  <div><b><span data-count="48">48</span> / 48</b><span>agents reporting</span></div>
-                  <div class="tile-alert"><b data-count="2">2</b><span>open alerts</span></div>
-                  <div><b data-count="5">5</b><span>vulnerable apps</span></div>
-                </div>
-                <table class="ui-table">
-                  <thead><tr><th>Endpoint</th><th>Alert</th><th class="hide-xs">State</th></tr></thead>
-                  <tbody>
-                    <tr><td>ENG-WS-07</td><td>Unusual file activity</td><td class="hide-xs"><i class="pill p-review">In review</i></td></tr>
-                    <tr><td>QA-LT-03</td><td>Unexpected script</td><td class="hide-xs"><i class="pill p-done">Contained</i></td></tr>
-                    <tr><td>FS-01</td><td>Outdated archive utility</td><td class="hide-xs"><i class="pill p-flag">Flagged</i></td></tr>
-                  </tbody>
-                </table>
+            <figure class="ui-shot shot-real">
+              <div class="shot-frame">
+                <img src="images/screen-protect-overview.png" width="1280" height="720" loading="lazy" decoding="async"
+                  alt="Valix Protect console overview: detections over the last 24 hours by severity, detections by type, and a summary of which detections Valix AI reviewed.">
               </div>
-              <figcaption>Illustration of the endpoint fleet view with example data, not a product screenshot.</figcaption>
+              <figcaption>Screenshot of the Valix Protect console.</figcaption>
             </figure>
             <ul class="features">
               <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Endpoint fleet and agent health visibility</li>
@@ -520,8 +524,8 @@
           <div class="sector-panels">
             <div class="sector-panel" id="sector-infrastructure" role="tabpanel" aria-labelledby="tab-infra" tabindex="0">
               <figure class="sector-figure">
-                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path pathLength="1" d="M10 170h220M60 170L80 40l20 130M66 120h28M72 80h16M40 60h80M60 60l20-20 20 20M40 60c60 30 120 30 190 10M140 170v-50h70v50M150 120v-16h12v16M188 120v-16h12v16M140 140h70"/><g class="marks"><circle cx="175" cy="152" r="7"/><circle cx="80" cy="100" r="7"/></g></svg></div>
-                <figcaption>Illustration. Not a customer site.</figcaption>
+                <div class="sector-photo"><img src="images/photo-substation.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="An electrical substation with transformers and switchgear behind a fence."></div>
+                <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Outdoor_power_substation.jpg" rel="noopener">Steve Karg</a>, public domain. Not a customer site.</figcaption>
               </figure>
               <div class="sector-copy">
                 <h3>Protect the IT endpoints behind essential services.</h3>
@@ -620,6 +624,11 @@
             <p>Start with a free readiness assessment. Get an estimated score based on your answers, identify areas
               that need attention and discuss your roadmap with Valix.</p>
             <a class="btn btn-primary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="compliance">Get your free CMMC readiness score</a>
+            <figure class="tool-shot">
+              <img src="images/screen-cmmc-readiness.jpg" width="1400" height="831" loading="lazy" decoding="async"
+                alt="The CMMC Readiness Check start page at cmmc.valix.ai: 110 requirements scored with the DoD assessment methodology, starting with your work email.">
+              <figcaption>Screenshot of the free readiness check at cmmc.valix.ai.</figcaption>
+            </figure>
             <p class="small">You'll enter your name, work email and company, then confirm a code we email you. Your
               report is emailed to you, and our team receives your results so we can follow up. Requirements depend
               on your contracts; the estimate is not an official SPRS submission.</p>
@@ -735,7 +744,11 @@
               <span class="product-mark" aria-hidden="true"><svg><use href="#i-review"/></svg></span>
               <div><h3>Valix Compliance</h3><p class="tag-plain">Priced monthly by the number of people on your organization's roster.</p></div>
             </div>
-            <div class="band-chart" id="band-chart" aria-hidden="true"></div>
+            <div class="chart-wrap" aria-hidden="true" hidden>
+              <p class="chart-title">Price per month, by the number of people on your roster</p>
+              <div class="band-chart" id="band-chart"></div>
+              <p class="chart-axis">People on your roster</p>
+            </div>
             <table class="band-table">
               <thead><tr><th scope="col">People on your roster</th><th scope="col">Per month</th></tr></thead>
               <tbody id="band-rows">
@@ -804,11 +817,16 @@
               greater clarity.</p>
           </div>
           <ul class="facts">
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-building"/></svg></span><div><b>Valix Inc.</b><span>49 Potomska Street, New Bedford, MA 02740</span></div></li>
             <li><span class="glyph" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Products</b><span>Valix Protect and Valix Compliance</span></div></li>
-            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-building"/></svg></span><div><b>Headquarters</b><span>49 Potomska Street, New Bedford, MA 02740</span></div></li>
-            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-signal"/></svg></span><div><b>Talk to us</b><span><a href="tel:+17744768407" data-track="phone_click" data-placement="company">+1 (774) 476-8407</a> or <a href="mailto:infos@valix.ai">infos@valix.ai</a></span></div></li>
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-review"/></svg></span><div><b>Live today</b><span><a href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="company">Valix Compliance sign-in</a> and the <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="company">free CMMC readiness check</a></span></div></li>
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-signal"/></svg></span><div><b>Talk to us</b><span><a href="tel:+17744768407" data-track="phone_click" data-placement="company">+1 (774) 476-8407</a>, <a href="mailto:infos@valix.ai">infos@valix.ai</a> or <a href="https://www.linkedin.com/company/valix-ai" rel="noopener" target="_blank">LinkedIn</a></span></div></li>
           </ul>
         </div>
+        <figure class="company-photo">
+          <img src="images/photo-water-treatment.jpg" width="1600" height="1042" loading="lazy" decoding="async" alt="Treatment basins at a drinking water plant on a clear day.">
+          <figcaption>Photo: U.S. Environmental Protection Agency, public domain. Not a customer site.</figcaption>
+        </figure>
         <div class="partner-band" id="partners">
           <span class="partner-art" aria-hidden="true"><svg><use href="#i-network"/></svg></span>
           <div>
@@ -963,7 +981,7 @@
   </footer>
 
   <script src="pricing-config.js?v=1.0" defer></script>
-  <script src="site.js?v=3.0" defer></script>
+  <script src="site.js?v=3.1" defer></script>
 </body>
 
 </html>

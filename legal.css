@@ -4,7 +4,7 @@
 .legal-page {
   --legal-ink: #e4e4e7;
   --legal-muted: #a1a1aa;
-  --legal-faint: #71717a;
+  --legal-faint: #8b8b95;
   --legal-link: #b79cff;
   --legal-rule: rgba(255, 255, 255, 0.08);
   --legal-nav-h: 96px;
@@ -218,3 +218,6 @@
   .legal-body a { color: #000; }
   .legal-body h2 { break-after: avoid; }
 }
+
+/* Footer column titles are h2 for a valid heading order; keep their former look. */
+.link-col .link-col-h { font-size: 0.875rem; font-weight: 700; margin: 0 0 16px; text-transform: uppercase; letter-spacing: 0.05em; line-height: inherit; }
