@@ -379,11 +379,57 @@
             </details>
           </div>
           <figure class="show-visual">
-            <div class="frame">
-              <img src="images/screen-protect-detections.png" width="988" height="556" loading="lazy" decoding="async"
-                alt="Valix Protect console: detections over the last 24 hours by severity, detections by type, and how many detections Valix AI reviewed.">
+            <div class="frame frame-app">
+              <div class="app app-protect s1 s2 s3 s4 s5 s6 s7 s8 s9" id="demo-protect" data-demo="protect" aria-hidden="true">
+                <div class="app-bar"><i></i><i></i><i></i><b>Valix Protect</b><span class="app-chip">Example data</span></div>
+                <div class="app-body">
+                  <nav class="app-nav">
+                  <span><svg aria-hidden="true"><use href="#i-signal"/></svg>Overview</span>
+                  <span class="on"><svg aria-hidden="true"><use href="#i-shield"/></svg>Detections</span>
+                  <span><svg aria-hidden="true"><use href="#i-search"/></svg>Investigations</span>
+                  <span><svg aria-hidden="true"><use href="#i-laptop"/></svg>Assets</span>
+                  <span><svg aria-hidden="true"><use href="#i-doc"/></svg>Software</span>
+                  <span><svg aria-hidden="true"><use href="#i-network"/></svg>Policies</span>
+                  </nav>
+                  <div class="app-main">
+                    <div class="app-head"><b>Detections</b><span class="app-seg"><em>24 h</em><span>7 d</span><span>30 d</span></span></div>
+                    <div class="app-table">
+                      <div class="tr th"><span>Severity</span><span>Detection</span><span>Endpoint</span><span>Valix AI</span><span>Status</span></div>
+                      <div class="tr-new"><div class="tr d-row">
+                        <span><i class="sev sev-high"></i>High</span><span>Unexpected file changes</span><span>ENG-WORKSTATION-07</span>
+                        <span class="sw"><span class="ai-a">Queued</span><span class="ai-b">Reviewing</span><span class="ai-c">Looks suspicious</span></span>
+                        <span class="sw"><span class="st-a pill pill-new">New</span><span class="st-b pill pill-ok">Contained</span></span>
+                      </div></div>
+                      <div class="tr"><span><i class="sev sev-crit"></i>Critical</span><span>Known malware signature</span><span>QA-LAPTOP-03</span><span>Signature match</span><span><span class="pill pill-ok">Quarantined</span></span></div>
+                      <div class="tr"><span><i class="sev sev-med"></i>Medium</span><span>Unusual PowerShell use</span><span>FIN-DESKTOP-12</span><span>Looked safe</span><span><span class="pill">Closed</span></span></div>
+                      <div class="tr"><span><i class="sev sev-med"></i>Medium</span><span>Vulnerable software</span><span>BUILD-SRV-02</span><span>Needs a look</span><span><span class="pill">Open</span></span></div>
+                      <div class="tr"><span><i class="sev sev-low"></i>Low</span><span>New USB storage device</span><span>LAB-PC-21</span><span>Looked safe</span><span><span class="pill">Closed</span></span></div>
+                    </div>
+                    <aside class="drawer">
+                      <div class="dr-head">
+                        <div><b>Unexpected file changes</b><span>ENG-WORKSTATION-07 &middot; Windows 11</span></div>
+                        <span class="sw"><span class="st-a pill pill-new">New</span><span class="st-b pill pill-ok">Contained</span></span>
+                      </div>
+                      <p class="dr-label">Valix AI investigation</p>
+                      <p class="dr-wait"><i class="spin"></i>Reviewing process, file and user context</p>
+                      <ul class="dr-finds">
+                        <li><svg aria-hidden="true"><use href="#i-search"/></svg><span><b>invoice_viewer.exe</b> started from an email attachment</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span><b>312 files</b> renamed in a shared folder in 2 minutes</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-laptop"/></svg><span>No matching activity on other endpoints</span></li>
+                      </ul>
+                      <p class="dr-verdict"><span class="pill pill-warn">Looks suspicious</span><span>Review recommended</span></p>
+                      <div class="dr-act">
+                        <p>Policy <b>Engineering workstations</b> allows stopping the process and quarantining the file.</p>
+                        <span class="sw dr-btn d-act"><span class="btn-a">Stop process and quarantine file</span><span class="btn-b"><svg aria-hidden="true"><use href="#i-check"/></svg>Response recorded</span></span>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+                <span class="cursor"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-3.6 2.6 6 2.6-1.1-2.6-5.9H13z"/></svg></span>
+              </div>
             </div>
-            <figcaption>Valix Protect console, detections view.</figcaption>
+            <p class="sr-only">Animation of the Valix Protect console with example data: a new high-severity detection appears, Valix AI reviews it and finds an email attachment that renamed 312 files, the policy allows stopping the process and quarantining the file, and the response is recorded as contained.</p>
+            <figcaption>Illustrative animation of the Valix Protect console with example data. <button type="button" class="demo-replay" data-for="demo-protect" hidden>Replay</button></figcaption>
           </figure>
         </article>
 
@@ -410,19 +456,44 @@
             </details>
           </div>
           <figure class="show-visual">
-            <div class="frame frame-illus" aria-hidden="true">
-              <div class="ev-head"><b>Evidence review</b><span>Example data</span></div>
-              <table class="ev-table">
-                <thead><tr><th>Requirement</th><th>Evidence</th><th>Status</th></tr></thead>
-                <tbody>
-                  <tr><td>3.1.1</td><td>Access control policy</td><td><i class="tag tag-green">Reviewed</i></td></tr>
-                  <tr><td>3.5.3</td><td>MFA policy export</td><td><i class="tag tag-violet">Ready for review</i></td></tr>
-                  <tr><td>3.14.2</td><td>Endpoint protection report</td><td><i class="tag tag-violet">Ready for review</i></td></tr>
-                  <tr><td>3.6.1</td><td>Incident procedure</td><td><i class="tag tag-amber">Requested</i></td></tr>
-                </tbody>
-              </table>
+            <div class="frame frame-app">
+              <div class="app app-comp s1 s2 s3 s4" id="demo-compliance" data-demo="compliance" aria-hidden="true">
+                <div class="app-bar"><i></i><i></i><i></i><b>Valix Compliance</b><span class="app-chip">Example data</span></div>
+                <div class="app-body">
+                  <nav class="app-nav">
+                  <span><svg aria-hidden="true"><use href="#i-scope"/></svg>Overview</span>
+                  <span class="on"><svg aria-hidden="true"><use href="#i-review"/></svg>Requirements</span>
+                  <span><svg aria-hidden="true"><use href="#i-doc"/></svg>Evidence</span>
+                  <span><svg aria-hidden="true"><use href="#i-lock"/></svg>Policies and SSP</span>
+                  <span><svg aria-hidden="true"><use href="#i-check"/></svg>Plan of action</span>
+                  <span><svg aria-hidden="true"><use href="#i-building"/></svg>Training</span>
+                  </nav>
+                  <div class="app-main">
+                    <div class="app-head"><b>CMMC Level 2 readiness</b></div>
+                    <div class="kpis">
+                      <div class="kpi"><span>Requirements with evidence</span><b><span class="sw"><span class="k-a">68</span><span class="k-b">69</span></span> of 110</b><i class="kbar"><i></i></i></div>
+                      <div class="kpi"><span>Waiting for your review</span><b><span class="sw"><span class="r-a">2</span><span class="r-b">3</span><span class="r-c">2</span></span> items</b></div>
+                    </div>
+                    <div class="app-table ctable">
+                      <div class="tr th"><span>Requirement</span><span>Evidence</span><span>Source</span><span>Status</span></div>
+                      <div class="tr"><span>3.1.1</span><span>Access control policy</span><span>Policy library</span><span><span class="pill pill-ok">Reviewed</span></span></div>
+                      <div class="tr"><span>3.5.3</span><span>MFA policy export</span><span>Uploaded</span><span><span class="pill pill-vio">Ready for review</span></span></div>
+                      <div class="tr"><span>3.6.1</span><span>Incident response procedure</span><span>&mdash;</span><span><span class="pill pill-warn">Requested</span></span></div>
+                      <div class="tr c-row">
+                        <span>3.14.2</span><span>Endpoint protection report</span>
+                        <span class="sw"><span class="so-a">&mdash;</span><span class="so-b"><svg aria-hidden="true"><use href="#i-shield"/></svg>Valix Protect</span></span>
+                        <span class="sw"><span class="cs-a pill pill-warn">Requested</span><span class="cs-b"><span class="pill pill-vio">Ready for review</span><span class="mark d-mark">Mark reviewed</span></span><span class="cs-c pill pill-ok">Reviewed</span></span>
+                      </div>
+                      <div class="tr"><span>3.13.11</span><span>Encryption settings record</span><span>&mdash;</span><span><span class="pill pill-warn">Requested</span></span></div>
+                    </div>
+                    <div class="toast"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>New evidence from Valix Protect</b>Endpoint protection report for 3.14.2</span></div>
+                  </div>
+                </div>
+                <span class="cursor"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-3.6 2.6 6 2.6-1.1-2.6-5.9H13z"/></svg></span>
+              </div>
             </div>
-            <figcaption>Illustrative compliance workflow, not a product screenshot.</figcaption>
+            <p class="sr-only">Animation of a compliance workspace with example data: an endpoint protection report arrives from Valix Protect as evidence for requirement 3.14.2, the count of requirements with evidence rises from 68 to 69 of 110, and a team member marks the evidence as reviewed.</p>
+            <figcaption>Illustrative compliance workflow with example data, not a product screenshot. <button type="button" class="demo-replay" data-for="demo-compliance" hidden>Replay</button></figcaption>
           </figure>
         </article>
 
@@ -688,7 +759,8 @@
           </div>
           <ul class="facts">
             <li><span class="glyph" aria-hidden="true"><svg><use href="#i-building"/></svg></span><div><b>Valix Inc.</b><span>49 Potomska Street, New Bedford, MA 02740</span></div></li>
-            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Products</b><span>Valix Protect and Valix Compliance</span></div></li>
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Our team</b><span>Built by PhDs and security leaders with experience at Qualcomm, Nokia and TikTok</span></div></li>
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#i-network"/></svg></span><div><b>Startup programs</b><span>Accepted to C10 Labs, Microsoft for Startups and Google Cloud for Startups</span></div></li>
             <li><span class="glyph" aria-hidden="true"><svg><use href="#i-review"/></svg></span><div><b>Live today</b><span><a href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="company">Valix Compliance sign-in</a> and the <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="company">free CMMC readiness check</a></span></div></li>
             <li><span class="glyph" aria-hidden="true"><svg><use href="#i-signal"/></svg></span><div><b>Talk to us</b><span><a href="tel:+17744768407" data-track="phone_click" data-placement="company">+1 (774) 476-8407</a>, <a href="mailto:infos@valix.ai">infos@valix.ai</a> or <a href="https://www.linkedin.com/company/valix-ai" rel="noopener" target="_blank">LinkedIn</a></span></div></li>
           </ul>

@@ -289,6 +289,71 @@
     show(0); syncButton();
   })();
 
+  /* ---------- Product animations: play once when seen, end on the full frame ---------- */
+  (function demos() {
+    // [ms, action]: 's<n>' adds a step class, '@selector' moves the pointer, '!' taps.
+    var TIMELINES = {
+      protect: [[500, 's1'], [1500, '@.d-row'], [2300, '!'], [2350, 's2'], [2700, 's3'], [3100, 's4'], [4500, 's5'],
+        [5800, 's6'], [6300, 's7'], [6900, '@.d-act'], [7800, '!'], [7850, 's8'], [8300, 's9']],
+      compliance: [[600, 's1'], [1900, 's2'], [3000, 's3'], [3700, '@.d-mark'], [4600, '!'], [4650, 's4']]
+    };
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-demo]'), function (app) {
+      var tl = TIMELINES[app.getAttribute('data-demo')];
+      if (!tl) return;
+      var steps = tl.filter(function (e) { return /^s\d+$/.test(e[1]); }).map(function (e) { return e[1]; });
+      var cursor = app.querySelector('.cursor');
+      var replay = doc.querySelector('.demo-replay[data-for="' + app.id + '"]');
+      var timer = null, i = 0, t0 = 0;
+
+      function finish() {
+        clearTimeout(timer); timer = null;
+        steps.forEach(function (c) { app.classList.add(c); });
+        app.classList.remove('running');
+        cursor.classList.remove('on', 'tap');
+      }
+      function moveTo(sel) {
+        var target = app.querySelector(sel);
+        if (!target) return;
+        var a = app.getBoundingClientRect(), r = target.getBoundingClientRect();
+        var x = r.left - a.left + Math.min(r.width * 0.5, 80), y = r.top - a.top + r.height * 0.55;
+        if (!cursor.classList.contains('on')) {
+          cursor.style.transition = 'none';
+          cursor.style.transform = 'translate(' + (a.width * 0.92) + 'px,' + (a.height * 0.95) + 'px)';
+          void cursor.offsetWidth;
+          cursor.style.transition = '';
+          cursor.classList.add('on');
+        }
+        cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      }
+      function next() {
+        if (i >= tl.length) { timer = setTimeout(finish, 900); return; }
+        var ev = tl[i];
+        timer = setTimeout(function () {
+          var act = ev[1];
+          if (act.charAt(0) === 's') app.classList.add(act);
+          else if (act.charAt(0) === '@') moveTo(act.slice(1));
+          else if (act === '!') { cursor.classList.remove('tap'); void cursor.offsetWidth; cursor.classList.add('tap'); }
+          i += 1; next();
+        }, Math.max(0, ev[0] - (performance.now() - t0)));
+      }
+      function play() {
+        clearTimeout(timer);
+        steps.forEach(function (c) { app.classList.remove(c); });
+        cursor.classList.remove('on', 'tap');
+        app.classList.add('running');
+        i = 0; t0 = performance.now(); next();
+      }
+
+      if (replay) {
+        replay.hidden = false;
+        replay.addEventListener('click', function () { play(); track('product_demo_replay', { placement: app.getAttribute('data-demo') }); });
+      }
+      if (!reduced()) once(app, play, 0.6);
+      onPageVisibility.push(function () { if (doc.hidden && timer) finish(); });
+      onMotionChange.push(function (r) { if (r) finish(); });
+    });
+  })();
+
   /* ---------- Industry selector: WAI-ARIA tabs, user-driven only ---------- */
   (function sectors() {
     var list = doc.querySelector('.sector-tabs');
