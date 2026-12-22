@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MNZVNCG2');</script>
+  <!-- End Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLR09LQH6C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-KLR09LQH6C');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a demo | Valix AI</title>
+  <meta name="description"
+    content="See how Valix protects your devices and gets you ready for CMMC Level 2. A 30-minute call with the Valix team.">
+  <link rel="canonical" href="https://valix.ai/book-demo">
+  <link rel="icon" type="image/jpeg" href="images/favico.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=1.0">
+</head>
+
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNZVNCG2" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Valix AI home"><img src="logo.svg" alt="Valix AI" width="102" height="40"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html#how-it-works">Product</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#partners">Partners</a>
+        <a href="index.html#company">Company</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+17744768407" data-track="phone_click">(774) 476-8407</a>
+        <a href="https://compliance.valix.ai/login" data-track="sign_in_click">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="form-page">
+    <div class="wrap form-grid">
+      <div>
+        <h1>Book a demo</h1>
+        <p class="lede" id="lede" style="margin-top:20px">A 30-minute call with the Valix team. We'll show you Valix Protect and
+          your path to CMMC Level 2, using a demo company, and answer your questions.</p>
+        <ol class="what-next">
+          <li><div><b>Tell us about your company</b>Five questions, under a minute.</div></li>
+          <li><div><b>We reply the same business day</b>with times that work for a call.</div></li>
+          <li><div><b>On the call</b>you see the product and leave with a plan and a price.</div></li>
+        </ol>
+        <p class="small" style="margin-top:32px">Prefer to call? <a href="tel:+17744768407" data-track="phone_click">(774) 476-8407</a><br>
+          Not ready to talk? <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-track-label="demo_page">Get your free readiness score</a> first.</p>
+      </div>
+
+      <div class="form-card paper" id="demo-card">
+        <!-- TODO: replace with the embedded scheduling link (Calendly or similar) once chosen (brief section 7). -->
+        <form id="demo-form" action="https://formspree.io/f/xdawgbgj" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Demo request from valix.ai">
+          <input type="hidden" name="form" value="book-demo">
+          <input type="hidden" name="topic" id="topic" value="demo">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="employees">Number of employees</label>
+            <select id="employees" name="employees" required>
+              <option value="">Choose one</option>
+              <option>1 to 50</option>
+              <option>51 to 100</option>
+              <option>101 to 150</option>
+              <option>151 to 200</option>
+              <option>201 to 250</option>
+              <option>Over 250</option>
+            </select>
+          </div>
+          <fieldset>
+            <legend>Do you have a CMMC requirement in a current or upcoming contract?</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="cmmc_requirement" value="Yes" required> Yes</label>
+              <label><input type="radio" name="cmmc_requirement" value="No"> No</label>
+              <label><input type="radio" name="cmmc_requirement" value="Not sure"> Not sure</label>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary" type="submit">Request a demo</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="small" style="margin:12px 0 0">We use your details only to arrange the call. See our
+            <a href="privacy.html">Privacy Policy</a>.</p>
+        </form>
+        <div class="form-done" id="form-done" hidden tabindex="-1">
+          <h2>Request received.</h2>
+          <p style="margin-top:12px">We'll email you the same business day with times for a call. While you wait, see
+            where you stand today.</p>
+          <a class="btn btn-primary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-track-label="demo_done">Get your free readiness score</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="margin-top:0">
+        <span>&copy; 2026 Valix AI. 49 Potomska Street, New Bedford, MA 02740</span>
+        <nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js?v=1.0" defer></script>
+  <script>
+    (function () {
+      var form = document.getElementById('demo-form');
+      var status = document.getElementById('form-status');
+      var params = new URLSearchParams(location.search);
+      if (params.get('topic') === 'partner') {
+        document.getElementById('topic').value = 'partner';
+        document.querySelector('h1').textContent = 'Become a partner';
+        document.title = 'Become a partner | Valix AI';
+        document.getElementById('lede').textContent = 'For MSPs and primes who support or depend on small defense suppliers. Tell us about your customers or suppliers and we will set up a call about bringing Valix to them.';
+        form.querySelector('[name=_subject]').value = 'Partner inquiry from valix.ai';
+        form.querySelector('button[type=submit]').textContent = 'Send partner inquiry';
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          status.className = 'form-status error';
+          status.textContent = 'Fill in every field, including the CMMC question, then send again.';
+          var bad = form.querySelector(':invalid');
+          if (bad) bad.focus();
+          return;
+        }
+        var btn = form.querySelector('button[type=submit]');
+        var label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Sending...';
+        status.className = 'form-status'; status.textContent = '';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) {
+            if (!r.ok) throw new Error('status ' + r.status);
+            if (typeof gtag === 'function') gtag('event', 'demo_request_submit', { event_label: document.getElementById('topic').value });
+            form.hidden = true;
+            var done = document.getElementById('form-done');
+            done.hidden = false; done.focus();
+          })
+          .catch(function () {
+            btn.disabled = false; btn.textContent = label;
+            status.className = 'form-status error';
+            status.innerHTML = 'Your request did not send. Try again, or call us at <a href="tel:+17744768407">(774) 476-8407</a>.';
+          });
+      });
+    })();
+  </script>
+</body>
+
+</html>
