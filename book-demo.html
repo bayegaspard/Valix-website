@@ -2,24 +2,9 @@
 <html lang="en">
 
 <head>
-  <script>document.documentElement.classList.add('js');</script>
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-MNZVNCG2');</script>
-  <!-- End Google Tag Manager -->
+  <script src="boot.js?v=1.0"></script>
+  <script src="analytics.js?v=1.0"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLR09LQH6C"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-KLR09LQH6C');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book a demo | Valix AI</title>
@@ -34,7 +19,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=8.8">
+  <link rel="stylesheet" href="site.css?v=9.0">
 </head>
 
 <body class="home">
@@ -104,20 +89,22 @@
           <input type="hidden" name="utm_source" id="f-utm-source" value="">
           <input type="hidden" name="utm_medium" id="f-utm-medium" value="">
           <input type="hidden" name="utm_campaign" id="f-utm-campaign" value="">
+          <!-- Spam trap: people never see or fill this; Formspree drops any submission that does. -->
+          <div class="hp-field" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input type="text" id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 
           <div class="field">
             <label for="f-name">Full name</label>
-            <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+            <input type="text" id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="f-name-err">
             <p class="field-error" id="f-name-err"></p>
           </div>
           <div class="field">
             <label for="f-email">Work email</label>
-            <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-err">
+            <input type="email" id="f-email" name="email" autocomplete="email" maxlength="254" required aria-describedby="f-email-err">
             <p class="field-error" id="f-email-err"></p>
           </div>
           <div class="field">
             <label for="f-company">Company</label>
-            <input type="text" id="f-company" name="company" autocomplete="organization" required aria-describedby="f-company-err">
+            <input type="text" id="f-company" name="company" autocomplete="organization" maxlength="160" required aria-describedby="f-company-err">
             <p class="field-error" id="f-company-err"></p>
           </div>
 

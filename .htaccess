@@ -1,9 +1,105 @@
-# Serve pages without the .html ending: /terms serves terms.html,
-# /privacy serves privacy.html. Folders and real files are untouched.
+# Valix website: Apache configuration and security hardening.
+# Works on Apache 2.4 with AllowOverride All (typical shared and cPanel hosting).
+# Every block is wrapped in <IfModule> so a missing module never causes a 500.
+
+# ---------------------------------------------------------------------------
+# 1. No directory listings, no content negotiation guessing, no server banner.
+# ---------------------------------------------------------------------------
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ServerSignature Off
+AddDefaultCharset UTF-8
+
+# Unknown and forbidden paths both show the branded 404, so a visitor cannot
+# tell a protected file from a missing one.
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # -------------------------------------------------------------------------
+  # 2. Static site: allow only GET and HEAD (blocks TRACE, PUT, DELETE, etc.).
+  #    The demo form posts straight to Formspree, never to this server.
+  # -------------------------------------------------------------------------
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+  RewriteRule .* - [R=405,L]
+
+  # -------------------------------------------------------------------------
+  # 3. Force HTTPS. Skips local testing, and trusts a proxy such as Cloudflare
+  #    that already terminated HTTPS (prevents redirect loops).
+  # -------------------------------------------------------------------------
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # -------------------------------------------------------------------------
+  # 4. Hide everything that is not meant to be public: dotfiles and folders
+  #    (.git, .env, .htaccess), source, docs, backups and archives.
+  #    /.well-known/ stays open for certificates and security.txt.
+  # -------------------------------------------------------------------------
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+  RewriteRule (^|/)(_headers|README|LICENSE|Makefile|package(-lock)?\.json|composer\.(json|lock))$ - [R=404,NC,L]
+  RewriteRule \.(md|markdown|py|pyc|sh|bash|php|phps|pl|rb|cgi|ini|conf|cfg|config|env|log|sql|sqlite|db|bak|backup|old|orig|save|swp|swo|tmp|dist|yml|yaml|toml|lock|zip|tar|gz|tgz|7z|rar|map)$ - [R=404,NC,L]
+  RewriteRule ~$ - [R=404,L]
+
+  # -------------------------------------------------------------------------
+  # 5. Retired page: the old waitlist moves permanently to the demo page.
+  # -------------------------------------------------------------------------
+  RewriteRule ^waitlist(\.html)?$ /book-demo [R=301,L]
+
+  # -------------------------------------------------------------------------
+  # 6. Clean URLs: /terms serves terms.html, /privacy serves privacy.html.
+  # -------------------------------------------------------------------------
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^([^.]+)$ $1.html [L]
+</IfModule>
+
+# Belt and braces if mod_rewrite is ever off: still refuse hidden and source files.
+<FilesMatch "^(\.|_headers$)|\.(md|py|sh|php|ini|conf|env|log|sql|bak|old|orig|swp|zip|tar|gz|map)$">
+  Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------------------------
+# 7. Security headers. "always" also applies them to error pages and redirects.
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # The strongest XSS defence: only scripts from this site and Google
+  # Analytics/Tag Manager may run. No inline scripts, no eval, no plugins,
+  # no framing, forms post only here or to Formspree.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://formspree.io https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net; frame-src https://www.googletagmanager.com; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+
+  # HTTPS only, for two years, on HTTPS responses.
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains" "expr=%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'"
+
+  # Do not reveal the stack.
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # Caching: pages revalidate every visit; versioned assets (?v=) cache long.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|svg|png|jpe?g|webp|gif|ico|woff2?|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# Correct types for the files this site serves.
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+  AddType application/javascript .js
+  AddType text/css .css
+  AddType application/manifest+json .webmanifest
 </IfModule>

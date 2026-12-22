@@ -1327,3 +1327,12 @@ html:not(.js) .scene { grid-area: auto; }
 .home .form-card .field-error, .home .form-card .form-status.is-error { color: #fca5a5; }
 .footer-credit { font-size: .8125rem; color: var(--muted-on-ink); }
 .footer-credit a { color: inherit; }
+
+/* Form spam trap (Formspree _gotcha): kept off-screen, out of tab order. */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* 404 page */
+.not-found { min-height: 62vh; display: grid; align-items: center; }
+.not-found h1 { max-width: 18ch; }
+.not-found .lede { max-width: 52ch; margin-top: 18px; }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
