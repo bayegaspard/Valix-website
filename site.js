@@ -72,8 +72,8 @@
       if (t0 === null) t0 = t;
       var k = Math.max(0, Math.min(1, (t - t0) / DUR));
       var eased = 1 - Math.pow(1 - k, 3);
-      node.textContent = String(Math.round(end * eased));
-      if (k < 1) requestAnimationFrame(frame); else node.textContent = String(end);
+      node.textContent = Math.round(end * eased).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(frame); else node.textContent = end.toLocaleString('en-US');
     }
     node.textContent = '0';
     requestAnimationFrame(frame);
@@ -116,17 +116,17 @@
     if (!card) return;
     var steps = card.querySelectorAll('.flow-steps li');
     var statusEl = $('hero-status');
-    var ctrl = $('hero-ctrl'), toggle = $('hero-toggle'), replayBtn = $('hero-replay');
+    var ctrl = $('hero-ctrl'), toggle = $('hero-toggle'), actionEl = $('hero-action');
     // One 18-second cycle drives the orbit, the card and the status together.
     // Timings are presentation defaults, not product speed measurements.
     var CYCLE = 18000;
     var STATES = [
-      { at: 0, stage: 0, current: -1, status: ['Monitoring', 'status-review'] },
-      { at: 2000, stage: 1, current: 0, status: ['Event detected', 'status-alert'] },
-      { at: 5000, stage: 2, current: 1, status: ['Under investigation', 'status-review'] },
-      { at: 9000, stage: 3, current: 2, status: ['Response recorded', 'status-done'] },
-      { at: 13000, stage: 4, current: 4, status: ['Evidence ready for review', 'status-done'] },
-      { at: 17000, stage: 0, current: -1, status: ['Monitoring', 'status-review'] }
+      { at: 0, stage: 0, current: -1, status: ['Protected', 'status-safe'], action: 'Watching 5 endpoints' },
+      { at: 2000, stage: 1, current: 0, status: ['Detected', 'status-alert'], action: 'Unusual file changes in a shared folder' },
+      { at: 5000, stage: 2, current: 1, status: ['Investigating', 'status-review'], action: 'Checking process and file activity' },
+      { at: 9000, stage: 3, current: 2, status: ['Contained', 'status-done'], action: 'Process stopped and file quarantined' },
+      { at: 13000, stage: 4, current: 4, status: ['Protected', 'status-safe'], action: 'Evidence recorded for your team' },
+      { at: 17000, stage: 0, current: -1, status: ['Protected', 'status-safe'], action: 'Watching 5 endpoints' }
     ];
     var FINAL = STATES[4];
     var t = { elapsed: 0, since: 0, timer: null, running: false, userPaused: false, inView: false, started: false, cycles: 0 };
@@ -146,6 +146,10 @@
       });
       if (statusEl.textContent !== s.status[0]) statusEl.textContent = s.status[0];
       statusEl.className = 'status ' + s.status[1];
+      if (actionEl.textContent !== s.action) {
+        actionEl.textContent = s.action;
+        actionEl.classList.remove('swap'); void actionEl.offsetWidth; actionEl.classList.add('swap');
+      }
     }
     function now() { return performance.now(); }
     function position() { return t.running ? t.elapsed + (now() - t.since) : t.elapsed; }
@@ -186,10 +190,8 @@
     function reconcile() { if (canAuto()) run(); else halt(); syncButton(); }
     function syncButton() {
       var playing = t.running || (canAuto());
-      var use = toggle.querySelector('use'), label = toggle.querySelector('span');
-      use.setAttribute('href', playing ? '#i-pause' : '#i-play');
+      toggle.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
       var word = playing ? 'Pause' : (t.userPaused ? 'Resume' : 'Play');
-      label.textContent = word;
       toggle.setAttribute('aria-label', word + ' the example animation');
     }
 
@@ -203,14 +205,6 @@
       }
       syncButton();
     });
-    replayBtn.addEventListener('click', function () {
-      clearTimeout(t.timer); t.timer = null;
-      t.running = false; t.elapsed = 0; t.userPaused = false;
-      card.classList.remove('paused');
-      render(STATES[0]);
-      run(); syncButton();
-      track('hero_replay', {});
-    });
     observe(card, function (v) { t.inView = v; if (t.started || !reduced()) reconcile(); }, 0.25);
     onPageVisibility.push(function () { reconcile(); });
     onMotionChange.push(function (r) { if (r) { halt(); t.elapsed = FINAL.at; render(FINAL); syncButton(); } else reconcile(); });
@@ -223,15 +217,16 @@
   (function story() {
     var root = $('story');
     if (!root) return;
-    var STEP_MS = 3500;
+    var STEP_MS = 3400, HOLD_MS = 2600;
     var buttons = root.querySelectorAll('.story-steps button');
     var items = root.querySelectorAll('.story-steps li');
     var scenes = root.querySelectorAll('.scene');
-    var play = $('story-play'), replay = $('story-replay'), live = $('story-live');
-    var st = { step: 0, playing: false, timer: null, inView: false, finished: false };
+    var lines = root.querySelectorAll('.agent-log li');
+    var btn = $('story-toggle'), live = $('story-live');
+    var st = { step: 0, timer: null, inView: false, userPaused: false, running: false, due: 0, left: 0 };
     root.style.setProperty('--story-step', STEP_MS + 'ms');
 
-    function show(n) {
+    function show(n, animate) {
       st.step = n;
       root.setAttribute('data-step', String(n));
       Array.prototype.forEach.call(buttons, function (b, k) {
@@ -239,40 +234,65 @@
         items[k].classList.toggle('is-done', k < n);
       });
       Array.prototype.forEach.call(scenes, function (sc, k) { sc.classList.toggle('is-active', k === n); });
+      var shown = 0, KEEP = 6;
+      Array.prototype.forEach.call(lines, function (li) { if (+li.getAttribute('data-s') <= n) shown += 1; });
+      var k = 0;
+      root.querySelector('.agent-log').classList.toggle('is-full', shown > KEEP);
+      Array.prototype.forEach.call(lines, function (li) {
+        var s = +li.getAttribute('data-s');
+        if (s <= n) k += 1;
+        li.classList.toggle('gone', s <= n && k <= shown - KEEP);
+        li.classList.toggle('on', s <= n);
+        li.classList.remove('new');
+        if (animate && s === n) { void li.offsetWidth; li.classList.add('new'); }
+      });
     }
     function clear() { clearTimeout(st.timer); st.timer = null; }
-    function syncButton() {
-      var use = play.querySelector('use'), label = play.querySelector('span');
-      use.setAttribute('href', st.playing ? '#i-pause' : '#i-play');
-      label.textContent = st.playing ? 'Pause' : 'Play';
-      root.classList.toggle('playing', st.playing);
-      root.classList.toggle('paused', st.playing && !st.inView);
-    }
-    function schedule() {
+    function arm(ms) {
       clear();
-      if (!st.playing || !st.inView || doc.hidden) return;
+      st.due = performance.now() + ms;
       st.timer = setTimeout(function () {
-        if (st.step < scenes.length - 1) { show(st.step + 1); schedule(); }
-        else { st.playing = false; st.finished = true; syncButton(); track('walkthrough_complete', { scenario: 'process' }); }
-      }, STEP_MS);
+        var n = st.step + 1;
+        if (n >= scenes.length) n = 0;
+        show(n, true);
+        arm(n === scenes.length - 1 ? STEP_MS + HOLD_MS : STEP_MS);
+      }, ms);
     }
-    function start(fromTop) {
-      if (fromTop || st.finished) { st.finished = false; show(0); }
-      st.playing = true;
-      // restart the progress bar for the current step
-      var cur = buttons[st.step]; cur.removeAttribute('aria-current'); void cur.offsetWidth; cur.setAttribute('aria-current', 'step');
-      syncButton(); schedule();
+    function sync() {
+      root.classList.toggle('playing', st.running);
+      root.classList.toggle('paused', !st.running);
+      if (!btn) return;
+      var paused = !st.running && st.userPaused;
+      btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' walkthrough');
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
     }
-
-    root.querySelector('.story-ctrl').hidden = false;
-    play.addEventListener('click', function () {
-      if (st.playing) { st.playing = false; clear(); syncButton(); }
-      else { start(false); track('walkthrough_start', { scenario: 'process' }); }
+    function update() {
+      if (reduced()) { clear(); st.running = false; show(scenes.length - 1, false); btn.hidden = true; sync(); return; }
+      btn.hidden = false;
+      var want = st.inView && !doc.hidden && !st.userPaused;
+      if (want && !st.running) {
+        st.running = true;
+        arm(st.left || (st.step === scenes.length - 1 ? STEP_MS + HOLD_MS : STEP_MS));
+        st.left = 0;
+      } else if (!want && st.running) {
+        st.running = false;
+        st.left = Math.max(0, st.due - performance.now());
+        clear();
+      }
+      sync();
+    }
+    btn.addEventListener('click', function () {
+      st.userPaused = st.running;
+      if (!st.userPaused && st.left === 0 && st.step === scenes.length - 1) { show(0, true); }
+      update();
+      track('walkthrough_toggle', { state: st.userPaused ? 'pause' : 'play' });
     });
-    replay.addEventListener('click', function () { start(true); track('walkthrough_start', { scenario: 'process' }); });
     Array.prototype.forEach.call(buttons, function (b, k) {
       b.addEventListener('click', function () {
-        st.playing = false; st.finished = k === scenes.length - 1; clear(); show(k); syncButton();
+        st.userPaused = true; st.left = 0;
+        clear(); st.running = false;
+        show(k, false); sync();
         live.textContent = 'Step ' + (k + 1) + ' of 4: ' + scenes[k].querySelector('h3').textContent + '.';
       });
       b.addEventListener('keydown', function (e) {
@@ -283,74 +303,84 @@
         buttons[n].focus(); buttons[n].click();
       });
     });
-    observe(root, function (v) { st.inView = v; syncButton(); if (st.playing) schedule(); else clear(); }, 0.3);
-    onPageVisibility.push(function () { if (st.playing) schedule(); });
+    observe(root, function (v) { st.inView = v; update(); }, 0.3);
+    onPageVisibility.push(update);
+    onMotionChange.push(update);
     window.addEventListener('pagehide', clear);
-    show(0); syncButton();
+    show(0, false); update();
   })();
 
   /* ---------- Product animations: play once when seen, end on the full frame ---------- */
   (function demos() {
     // [ms, action]: 's<n>' adds a step class, '@selector' moves the pointer, '!' taps.
     var TIMELINES = {
-      protect: [[500, 's1'], [1500, '@.d-row'], [2300, '!'], [2350, 's2'], [2700, 's3'], [3100, 's4'], [4500, 's5'],
-        [5800, 's6'], [6300, 's7'], [6900, '@.d-act'], [7800, '!'], [7850, 's8'], [8300, 's9']],
-      compliance: [[600, 's1'], [1900, 's2'], [3000, 's3'], [3700, '@.d-mark'], [4600, '!'], [4650, 's4']]
+      protect: [[500, 's1'], [1600, 's2'], [2000, 's3'], [2400, 's4'], [3900, 's5'], [5200, 's6'], [6000, 's7'], [6900, 's8'], [7900, 's9']],
+      compliance: [[600, 's1'], [2000, 's2'], [3800, 's3'], [5000, 's4']]
     };
+    var HOLD = 3200; /* final frame stays up before the loop restarts */
     Array.prototype.forEach.call(doc.querySelectorAll('[data-demo]'), function (app) {
       var tl = TIMELINES[app.getAttribute('data-demo')];
       if (!tl) return;
-      var steps = tl.filter(function (e) { return /^s\d+$/.test(e[1]); }).map(function (e) { return e[1]; });
-      var cursor = app.querySelector('.cursor');
-      var replay = doc.querySelector('.demo-replay[data-for="' + app.id + '"]');
-      var timer = null, i = 0, t0 = 0;
+      var steps = tl.map(function (e) { return e[1]; });
+      var end = tl[tl.length - 1][0] + HOLD;
+      var btn = doc.querySelector('.demo-toggle[data-for="' + app.id + '"]');
+      var timer = null, i = 0, elapsed = 0, t0 = 0;
+      var running = false, userPaused = false, inView = false;
 
-      function finish() {
-        clearTimeout(timer); timer = null;
+      function finalFrame() {
         steps.forEach(function (c) { app.classList.add(c); });
         app.classList.remove('running');
-        cursor.classList.remove('on', 'tap');
       }
-      function moveTo(sel) {
-        var target = app.querySelector(sel);
-        if (!target) return;
-        var a = app.getBoundingClientRect(), r = target.getBoundingClientRect();
-        var x = r.left - a.left + Math.min(r.width * 0.5, 80), y = r.top - a.top + r.height * 0.55;
-        if (!cursor.classList.contains('on')) {
-          cursor.style.transition = 'none';
-          cursor.style.transform = 'translate(' + (a.width * 0.92) + 'px,' + (a.height * 0.95) + 'px)';
-          void cursor.offsetWidth;
-          cursor.style.transition = '';
-          cursor.classList.add('on');
-        }
-        cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      }
-      function next() {
-        if (i >= tl.length) { timer = setTimeout(finish, 900); return; }
-        var ev = tl[i];
-        timer = setTimeout(function () {
-          var act = ev[1];
-          if (act.charAt(0) === 's') app.classList.add(act);
-          else if (act.charAt(0) === '@') moveTo(act.slice(1));
-          else if (act === '!') { cursor.classList.remove('tap'); void cursor.offsetWidth; cursor.classList.add('tap'); }
-          i += 1; next();
-        }, Math.max(0, ev[0] - (performance.now() - t0)));
-      }
-      function play() {
-        clearTimeout(timer);
+      function reset() {
         steps.forEach(function (c) { app.classList.remove(c); });
-        cursor.classList.remove('on', 'tap');
         app.classList.add('running');
-        i = 0; t0 = performance.now(); next();
+        i = 0; elapsed = 0;
       }
-
-      if (replay) {
-        replay.hidden = false;
-        replay.addEventListener('click', function () { play(); track('product_demo_replay', { placement: app.getAttribute('data-demo') }); });
+      function step() {
+        var due = i < tl.length ? tl[i][0] : end;
+        timer = setTimeout(function () {
+          if (i >= tl.length) { reset(); t0 = performance.now(); step(); return; }
+          app.classList.add(tl[i][1]);
+          i += 1; step();
+        }, Math.max(0, due - (performance.now() - t0)));
       }
-      if (!reduced()) once(app, play, 0.6);
-      onPageVisibility.push(function () { if (doc.hidden && timer) finish(); });
-      onMotionChange.push(function (r) { if (r) finish(); });
+      function start() {
+        if (running) return;
+        running = true;
+        if (!app.classList.contains('running')) reset();
+        t0 = performance.now() - elapsed; step();
+        app.classList.remove('paused');
+        sync();
+      }
+      function stop() {
+        if (!running) return;
+        running = false;
+        clearTimeout(timer); timer = null;
+        elapsed = performance.now() - t0;
+        app.classList.add('paused');
+        sync();
+      }
+      function update() {
+        if (reduced()) { stop(); elapsed = 0; finalFrame(); app.classList.remove('paused'); if (btn) btn.hidden = true; return; }
+        if (btn) btn.hidden = false;
+        if (inView && !doc.hidden && !userPaused) start(); else stop();
+      }
+      function sync() {
+        if (!btn) return;
+        var paused = !running && userPaused;
+        btn.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + btn.getAttribute('data-name') + ' animation');
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        btn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+      }
+      if (btn) btn.addEventListener('click', function () {
+        userPaused = running;
+        update(); sync();
+        track('product_demo_toggle', { placement: app.getAttribute('data-demo'), state: userPaused ? 'pause' : 'play' });
+      });
+      observe(app, function (v) { inView = v; update(); }, 0.35);
+      onPageVisibility.push(update);
+      onMotionChange.push(update);
+      update();
     });
   })();
 
@@ -400,127 +430,55 @@
     }, 0.3);
   })();
 
-  /* ---------- Pricing: table and estimator from pricing-config.js ---------- */
+  /* ---------- Pricing: live plan prices from pricing-config.js ---------- */
   (function pricing() {
     var P = window.VALIX_PRICING;
-    var form = $('estimator');
-    if (!P || !form) return;
+    if (!P) return;
     var money = function (n) { return '$' + n.toLocaleString('en-US'); };
-    var topBand = P.complianceBands[P.complianceBands.length - 1];
+    var bands = P.complianceBands, first = bands[0], top = bands[bands.length - 1];
+    var rate = P.protectPerDevice;
+    var pr = $('protect-rate'), cf = $('comp-from');
+    if (pr) pr.textContent = money(rate);
+    if (cf) cf.textContent = money(first.price);
 
-    var tbody = $('band-rows');
-    if (tbody) {
-      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
-      var row = function (a, b) {
-        var tr = doc.createElement('tr');
-        [a, b].forEach(function (t) { var td = doc.createElement('td'); td.textContent = t; tr.appendChild(td); });
-        tbody.appendChild(tr);
-      };
-      P.complianceBands.forEach(function (b) { row(b.min + ' to ' + b.max, money(b.price)); });
-      row('Over ' + topBand.max, 'Contact sales');
+    var devN = $('calc-devices-n'), pplN = $('calc-people-n');
+    if (!devN || !pplN) return;
+    var used = false;
+    function clamp(v, lo, hi) { v = Math.round(Number(String(v).replace(/,/g, ''))); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo; }
+    function pop(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    function bandFor(n) { for (var i = 0; i < bands.length; i++) if (n >= bands[i].min && n <= bands[i].max) return bands[i]; return null; }
+    var state = { dev: 50, ppl: 40 };
+    function render(changed) {
+      var d = state.dev, n = state.ppl, pTotal = d * rate;
+      if (pr.textContent !== money(pTotal)) { pr.textContent = money(pTotal); if (changed === 'dev') pop(pr); }
+      $('protect-unit').textContent = 'per month';
+      $('protect-label').textContent = money(rate) + ' per device, AI investigation included';
+      var band = bandFor(n), cText = band ? money(band.price) : 'Custom';
+      $('comp-label').textContent = band ? 'Price band for ' + band.min + ' to ' + band.max + ' people' : 'More than ' + top.max + ' people: we quote your team';
+      $('comp-unit').textContent = band ? 'per month' : '';
+      cf.classList.toggle('is-custom', !band);
+      if (cf.textContent !== cText) { cf.textContent = cText; if (changed === 'ppl') pop(cf); }
+      var out = $('both-out'), line = $('both-total');
+      if (band) { line.firstChild.textContent = 'Both products: '; out.textContent = money(pTotal + band.price); line.lastChild.textContent = ' per month'; }
+      else { line.firstChild.textContent = 'Valix Protect: '; out.textContent = money(pTotal); line.lastChild.textContent = ' per month, plus a Valix Compliance quote'; }
+      if (changed) pop(out);
+      if (changed && !used) { used = true; track('pricing_calculator_use', {}); }
     }
-    /* Visual step chart of the same bands (the table stays for assistive tech). */
-    var chart = $('band-chart'), bars = [];
-    if (chart) {
-      var maxPrice = topBand.price;
-      var addBar = function (range, price, h, open) {
-        var bar = doc.createElement('div'); bar.className = 'bar' + (open ? ' is-open' : '');
-        var pr = doc.createElement('span'); pr.className = 'price'; pr.textContent = price;
-        var col = doc.createElement('span'); col.className = 'col'; col.style.setProperty('--h', h + '%');
-        var rg = doc.createElement('span'); rg.className = 'range'; rg.textContent = range;
-        bar.appendChild(pr); bar.appendChild(col); bar.appendChild(rg);
-        chart.appendChild(bar); bars.push(bar);
-      };
-      P.complianceBands.forEach(function (b) { addBar(b.min + '–' + b.max, money(b.price), Math.round(100 * b.price / maxPrice), false); });
-      addBar('Over ' + topBand.max, 'Contact sales', 100, true);
-      chart.setAttribute('data-anim', '');
-      chart.parentNode.hidden = false;
-      chart.closest('.price-card').classList.add('has-chart');
-      once(chart, function () { chart.classList.add('is-on'); }, 0.4);
+    function wire(num, key) {
+      num.addEventListener('input', function () { if (num.value === '') return; state[key] = clamp(num.value, 1, 100000); render(key); });
+      num.addEventListener('blur', function () { num.value = state[key]; });
     }
-    function highlight(n) {
-      bars.forEach(function (bar, i) {
-        var b = P.complianceBands[i];
-        var on = n !== null && (b ? (n >= b.min && n <= b.max) : n > topBand.max);
-        bar.classList.toggle('is-active', !!on);
+    wire(devN, 'dev'); wire(pplN, 'ppl');
+    Array.prototype.forEach.call(doc.querySelectorAll('.step-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var num = $(btn.getAttribute('data-for')), key = num === devN ? 'dev' : 'ppl', st = +btn.getAttribute('data-step');
+        var v = state[key];
+        // Steps land on round numbers: 40 + 10 = 50, 1 + 10 = 10.
+        v = st > 0 ? Math.floor(v / st) * st + st : Math.ceil(v / -st) * -st + st;
+        state[key] = clamp(v, 1, 100000); num.value = state[key]; render(key);
       });
-    }
-    var rate = $('protect-rate');
-    if (rate) rate.textContent = money(P.protectPerDevice);
-
-    var useC = $('est-use-compliance'), useP = $('est-use-protect');
-    var people = $('est-people'), devices = $('est-devices');
-    var outC = $('est-compliance'), outP = $('est-protect'), total = $('est-total'), totalLabel = $('est-total-label');
-    var used = false, MAX = 100000;
-
-    function check(input, min, noun, showEmpty) {
-      var err = $(input.id + '-err');
-      var raw = input.value.trim().replace(/,/g, '');
-      var msg = '', value = null;
-      if (raw === '') msg = showEmpty ? 'Enter the number of ' + noun + '.' : '';
-      else if (!/^\d+$/.test(raw)) msg = 'Use a whole number, like 40.';
-      else {
-        value = Number(raw);
-        if (value < min) msg = min === 1 ? 'Enter at least 1.' : 'Enter 0 or more.';
-        else if (value > MAX) msg = 'For more than 100,000, talk to our team for a quote.';
-      }
-      err.textContent = msg;
-      if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
-      return msg === '' && raw !== '' ? value : null;
-    }
-    function bandFor(n) {
-      for (var i = 0; i < P.complianceBands.length; i++) {
-        var b = P.complianceBands[i];
-        if (n >= b.min && n <= b.max) return b;
-      }
-      return null;
-    }
-    function update(showEmpty, fromUser) {
-      var wantC = useC.checked, wantP = useP.checked;
-      people.disabled = !wantC; devices.disabled = !wantP;
-      if (!wantC) { $('est-people-err').textContent = ''; people.removeAttribute('aria-invalid'); }
-      if (!wantP) { $('est-devices-err').textContent = ''; devices.removeAttribute('aria-invalid'); }
-      var nP = wantC ? check(people, 1, 'people', showEmpty) : null;
-      var nD = wantP ? check(devices, 0, 'devices', showEmpty) : null;
-      var cText = '-', pText = '-', cAmount = null, pAmount = null, custom = false, valid = true;
-
-      if (wantC) {
-        if (nP === null) { valid = false; cText = 'Enter a valid number'; }
-        else {
-          var band = bandFor(nP);
-          if (band) { cAmount = band.price; cText = money(band.price) + ' per month'; }
-          else { custom = true; cText = 'Contact sales'; }
-        }
-      } else cText = 'Not included';
-      if (wantP) {
-        if (nD === null) { valid = false; pText = 'Enter a valid number'; }
-        else { pAmount = nD * P.protectPerDevice; pText = money(pAmount) + ' per month'; }
-      } else pText = 'Not included';
-      outC.textContent = cText; outP.textContent = pText;
-      highlight(wantC ? nP : null);
-
-      var label = 'Estimated total', text;
-      if (!wantC && !wantP) text = 'Choose at least one product';
-      else if (!valid) text = 'Fix the highlighted field';
-      else if (custom) {
-        label = wantP ? 'Known subtotal' : 'Estimated total';
-        text = wantP ? money(pAmount) + ' / month for Valix Protect. Compliance: contact sales' : 'Compliance: contact sales';
-      } else text = money((cAmount || 0) + (pAmount || 0)) + ' / month';
-      totalLabel.textContent = label;
-      var isText = !valid || custom || (!wantC && !wantP);
-      total.classList.toggle('is-text', isText);
-      if (total.textContent !== text) {
-        total.textContent = text;
-        if (fromUser && !isText) { total.classList.remove('flash'); void total.offsetWidth; total.classList.add('flash'); }
-      }
-      if (fromUser && valid && !used && (wantC || wantP)) { used = true; track('pricing_calculator_use', {}); }
-    }
-    [people, devices].forEach(function (inp) {
-      inp.addEventListener('input', function () { update(false, true); });
-      inp.addEventListener('blur', function () { update(true, false); });
     });
-    [useC, useP].forEach(function (c) { c.addEventListener('change', function () { update(false, true); }); });
-    form.addEventListener('submit', function (e) { e.preventDefault(); update(true, true); });
-    update(false, false);
+    $('calc-devices').hidden = false; $('calc-people').hidden = false; $('both-total').hidden = false;
+    render(null);
   })();
 })();

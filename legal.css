@@ -221,3 +221,22 @@
 
 /* Footer column titles are h2 for a valid heading order; keep their former look. */
 .link-col .link-col-h { font-size: 0.875rem; font-weight: 700; margin: 0 0 16px; text-transform: uppercase; letter-spacing: 0.05em; line-height: inherit; }
+
+/* ---------- Valix brand theme (matches the homepage) ---------- */
+.legal-page { --lg-ink: #0d0920; background: radial-gradient(60% 40% at 85% 0%, rgba(105, 52, 237, .18), transparent 70%), #0d0920; color: #eeeafb;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; }
+.legal-page .global-nav { background: rgba(13, 9, 32, .85); border-bottom: 1px solid rgba(196, 181, 253, .14); }
+@supports (backdrop-filter: blur(8px)) { .legal-page .global-nav { backdrop-filter: blur(14px); } }
+.legal-page .nav-links a, .legal-page .sales-link { color: #fff; font-weight: 600; font-size: .9375rem; }
+.legal-page .nav-links a:hover, .legal-page .sales-link:hover { color: #c4b5fd; }
+.legal-page .btn-primary { border-radius: 10px; background: #7c3aed; box-shadow: none; font-weight: 600; }
+.legal-page .btn-primary:hover { background: #6d28d9; }
+.legal-page h1, .legal-page h2 { font-family: 'Archivo', 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: -0.02em; color: #fff; }
+.legal-page h1 { font-weight: 800; }
+.legal-page .legal-header { background: transparent; border-bottom: 1px solid rgba(196, 181, 253, .1); }
+.legal-page .legal-effective { color: #b3a9d9; }
+.legal-page .legal-body p, .legal-page .legal-body li { color: #d9d3f2; }
+.legal-page .legal-body a { color: #c4b5fd; }
+.legal-page .legal-toc a { color: #b3a9d9; }
+.legal-page .legal-toc a[aria-current], .legal-page .legal-toc a.active { color: #fff; border-color: #a78bfa; }
+.legal-page .footer { background: #0d0920; border-top: 1px solid rgba(196, 181, 253, .12); }
