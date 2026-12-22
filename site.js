@@ -30,9 +30,10 @@
   function observe(el, fn, threshold) {
     if (!el) return;
     if (!('IntersectionObserver' in window)) { fn(true); return; }
+    var min = threshold || 0.3;
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { fn(e.isIntersecting); });
-    }, { threshold: threshold || 0.3 }).observe(el);
+      entries.forEach(function (e) { fn(e.isIntersecting && e.intersectionRatio >= min - 0.01); });
+    }, { threshold: [0, min, 1] }).observe(el);
   }
 
   /* ---------- Analytics: fixed, non-personal parameters only ---------- */
@@ -115,250 +116,177 @@
     if (!card) return;
     var steps = card.querySelectorAll('.flow-steps li');
     var statusEl = $('hero-status');
-    var replay = $('hero-replay');
+    var ctrl = $('hero-ctrl'), toggle = $('hero-toggle'), replayBtn = $('hero-replay');
+    // One 18-second cycle drives the orbit, the card and the status together.
+    // Timings are presentation defaults, not product speed measurements.
+    var CYCLE = 18000;
     var STATES = [
-      { at: 0, current: -1, status: ['Monitoring', 'status-review'] },
-      { at: 450, current: 0, status: ['Alert', 'status-alert'] },
-      { at: 1400, current: 1, status: ['Under review', 'status-review'] },
-      { at: 2400, current: 2, status: ['Response recorded', 'status-done'] },
-      { at: 3400, current: 3, status: ['Evidence ready for review', 'status-done'] },
-      { at: 4300, current: 4, status: ['Evidence ready for review', 'status-done'] }
+      { at: 0, stage: 0, current: -1, status: ['Monitoring', 'status-review'] },
+      { at: 2000, stage: 1, current: 0, status: ['Event detected', 'status-alert'] },
+      { at: 5000, stage: 2, current: 1, status: ['Under investigation', 'status-review'] },
+      { at: 9000, stage: 3, current: 2, status: ['Response recorded', 'status-done'] },
+      { at: 13000, stage: 4, current: 4, status: ['Evidence ready for review', 'status-done'] },
+      { at: 17000, stage: 0, current: -1, status: ['Monitoring', 'status-review'] }
     ];
-    var LAST = STATES.length - 1;
-    var timers = [], played = false;
+    var FINAL = STATES[4];
+    var t = { elapsed: 0, since: 0, timer: null, running: false, userPaused: false, inView: false, started: false, cycles: 0 };
 
-    function render(s, i) {
-      card.setAttribute('data-stage', String(Math.min(i, 4)));
+    function stateAt(ms) {
+      var s = STATES[0];
+      for (var k = 0; k < STATES.length; k++) if (ms >= STATES[k].at) s = STATES[k];
+      return s;
+    }
+    function render(s) {
+      if (card.getAttribute('data-stage') !== String(s.stage)) card.setAttribute('data-stage', String(s.stage));
       var done = s.current >= steps.length;
       Array.prototype.forEach.call(steps, function (li, n) {
         li.classList.toggle('is-done', n < s.current || done);
         li.classList.toggle('is-current', n === s.current && !done);
         li.classList.toggle('is-pending', n > s.current && !done);
       });
-      statusEl.textContent = s.status[0];
+      if (statusEl.textContent !== s.status[0]) statusEl.textContent = s.status[0];
       statusEl.className = 'status ' + s.status[1];
     }
-    function cancel() { timers.forEach(clearTimeout); timers = []; }
-    function finish() { cancel(); card.classList.remove('pre'); render(STATES[LAST], LAST); replay.hidden = false; }
-    function play(intro) {
-      cancel();
-      replay.hidden = true;
-      if (reduced()) { finish(); return; }
-      render(STATES[0], 0);
-      if (intro) {
-        card.classList.add('pre');
-        void card.offsetWidth;
+    function now() { return performance.now(); }
+    function position() { return t.running ? t.elapsed + (now() - t.since) : t.elapsed; }
+    // Timers can fire a fraction of a millisecond before their target, so one
+    // position reading (with a small tolerance) drives both render and schedule.
+    var EPS = 8;
+    function schedule(pos) {
+      clearTimeout(t.timer); t.timer = null;
+      if (!t.running) return;
+      var next = CYCLE;
+      for (var k = 0; k < STATES.length; k++) if (STATES[k].at > pos) { next = STATES[k].at; break; }
+      t.timer = setTimeout(tick, Math.max(0, next - pos));
+    }
+    function tick() {
+      var pos = position() + EPS;
+      if (pos >= CYCLE) { t.cycles += 1; t.elapsed = Math.max(0, pos - CYCLE - EPS); t.since = now(); pos = t.elapsed + EPS; card.setAttribute('data-cycle', String(t.cycles)); }
+      render(stateAt(pos));
+      schedule(pos);
+    }
+    function run() {
+      if (t.running) return;
+      t.running = true; t.since = now();
+      card.classList.remove('paused');
+      if (!t.started) {
+        t.started = true;
+        card.classList.add('pre'); void card.offsetWidth;
         requestAnimationFrame(function () { card.classList.remove('pre'); });
       }
-      STATES.forEach(function (s, i) {
-        if (i === 0) return;
-        timers.push(setTimeout(function () { if (i === LAST) finish(); else render(s, i); }, s.at));
-      });
+      tick();
+    }
+    function halt() {
+      if (!t.running) return;
+      t.elapsed = position(); t.running = false;
+      clearTimeout(t.timer); t.timer = null;
+      card.classList.add('paused');
+    }
+    function canAuto() { return t.inView && !doc.hidden && !t.userPaused && !reduced(); }
+    function reconcile() { if (canAuto()) run(); else halt(); syncButton(); }
+    function syncButton() {
+      var playing = t.running || (canAuto());
+      var use = toggle.querySelector('use'), label = toggle.querySelector('span');
+      use.setAttribute('href', playing ? '#i-pause' : '#i-play');
+      var word = playing ? 'Pause' : (t.userPaused ? 'Resume' : 'Play');
+      label.textContent = word;
+      toggle.setAttribute('aria-label', word + ' the example animation');
     }
 
-    replay.addEventListener('click', function () { play(false); track('hero_replay', {}); });
-    observe(card, function (v) {
-      if (v && !played) { played = true; play(true); }
-      else if (!v && timers.length) finish();
-    }, 0.4);
-    onPageVisibility.push(function (visible) { if (!visible && timers.length) finish(); });
-    onMotionChange.push(function (r) { if (r) finish(); });
-    if (reduced()) { played = true; finish(); }
+    ctrl.hidden = false;
+    toggle.addEventListener('click', function () {
+      if (t.running) { t.userPaused = true; halt(); track('hero_pause', {}); }
+      else {
+        t.userPaused = false;
+        if (reduced() || !t.inView || doc.hidden) { run(); } else reconcile();
+        track('hero_resume', {});
+      }
+      syncButton();
+    });
+    replayBtn.addEventListener('click', function () {
+      clearTimeout(t.timer); t.timer = null;
+      t.running = false; t.elapsed = 0; t.userPaused = false;
+      card.classList.remove('paused');
+      render(STATES[0]);
+      run(); syncButton();
+      track('hero_replay', {});
+    });
+    observe(card, function (v) { t.inView = v; if (t.started || !reduced()) reconcile(); }, 0.25);
+    onPageVisibility.push(function () { reconcile(); });
+    onMotionChange.push(function (r) { if (r) { halt(); t.elapsed = FINAL.at; render(FINAL); syncButton(); } else reconcile(); });
+    window.addEventListener('pagehide', function () { clearTimeout(t.timer); });
+    if (reduced()) { t.elapsed = FINAL.at; render(FINAL); }
+    syncButton();
   })();
 
-  /* ---------- Interactive walkthrough: deterministic state machine ---------- */
-  (function walkthrough() {
-    var board = $('walk');
-    if (!board) return;
-    var STAGES = ['Detect', 'Investigate', 'Respond', 'Document'];
-    var RECORD_STATUS = ['Event recorded', 'Investigation context available', 'Response recorded', 'Relevant evidence available for review'];
-    var SCENARIOS = {
-      process: {
-        device: 'ENG-WORKSTATION-07', type: 'Windows workstation, engineering', time: '10:42 (example)',
-        summary: 'Unusual file activity by an unsigned process',
-        action: 'Illustrative containment, approved by an analyst',
-        context: [['Process', 'invoice_viewer.exe, started from a downloaded file'], ['File activity', '312 files renamed in a shared folder within 2 minutes'], ['Reputation', 'Unsigned, first seen on this device']],
-        stages: [
-          ['Unusual file activity', 'A process began renaming many files in a shared folder.', 'Alert', 'status-alert'],
-          ['Process and file context gathered', 'Valix gathers the related process, file and reputation details so an analyst can review the evidence behind the alert.', 'Under investigation', 'status-review'],
-          ['Policy: supervised', 'An analyst reviews the recommended action and approves it. Illustrative action: containment, with the process stopped and the file quarantined.', 'Contained (illustrative)', 'status-done'],
-          ['Evidence record prepared', 'The event, investigation summary and action taken are collected into one record for your team to review.', 'Response recorded', 'status-done']
-        ]
-      },
-      script: {
-        device: 'QA-LAPTOP-03', type: 'macOS laptop, quality', time: '14:05 (example)',
-        summary: 'Shell script launched by a document viewer',
-        action: 'Illustrative: script stopped pending review',
-        context: [['Script', 'Shell script launched by a document viewer'], ['Network', 'Outbound connection to an unfamiliar domain'], ['Change record', 'No matching IT change ticket']],
-        stages: [
-          ['Unexpected script', 'A document viewer launched a shell script, which then tried to reach an unfamiliar domain.', 'Alert', 'status-alert'],
-          ['Script and network context gathered', 'Valix links the script to the application that launched it and to its network activity, so an analyst can judge it.', 'Under investigation', 'status-review'],
-          ['Policy: supervised', 'An analyst reviews the evidence and approves the recommended action. Illustrative action: the script is stopped while the team reviews it.', 'Stopped (illustrative)', 'status-done'],
-          ['Evidence record prepared', 'The event, investigation summary and action taken are collected into one record for your team to review.', 'Response recorded', 'status-done']
-        ]
-      },
-      vuln: {
-        device: 'FILESERVER-01', type: 'Linux server, shared files', time: '09:15 (example)',
-        summary: 'Outdated archive utility with a published vulnerability',
-        action: 'Flagged for remediation',
-        context: [['Package', 'Archive utility, outdated version (example)'], ['Exposure', 'Installed on a shared file server'], ['Fix', 'Vendor update available']],
-        stages: [
-          ['Vulnerable software version', 'The software inventory shows an archive utility version with a published vulnerability.', 'Finding', 'status-alert'],
-          ['Exposure context gathered', 'Valix shows where the software is installed and whether a vendor update is available.', 'Under review', 'status-review'],
-          ['Flagged for remediation', 'This is a finding, not an attack, so nothing is contained. It is flagged for your team to patch.', 'Flagged for remediation', 'status-review'],
-          ['Finding recorded', 'The finding and its remediation status are recorded so your team can track it to closure.', 'Remediation tracked', 'status-review']
-        ]
-      }
-    };
-    var STEP_MS = 2000;
+  /* ---------- Incident story: user-started, one scene at a time ---------- */
+  (function story() {
+    var root = $('story');
+    if (!root) return;
+    var STEP_MS = 3500;
+    var buttons = root.querySelectorAll('.story-steps button');
+    var items = root.querySelectorAll('.story-steps li');
+    var scenes = root.querySelectorAll('.scene');
+    var play = $('story-play'), replay = $('story-replay'), live = $('story-live');
+    var st = { step: 0, playing: false, timer: null, inView: false, finished: false };
+    root.style.setProperty('--story-step', STEP_MS + 'ms');
 
-    var el = {
-      rail: $('stage-rail').querySelectorAll('li'),
-      device: $('w-device'), type: $('w-device-type'), devStatus: $('w-device-status'),
-      headline: $('w-headline'), detail: $('w-detail'), context: $('w-context'), story: board.querySelector('.story-text'), invState: $('w-inv-state'),
-      record: $('w-record'), recStatus: $('w-record-status'), live: $('w-live'),
-      controls: $('walk-controls'), play: $('w-play'), replay: $('w-replay'), prev: $('w-prev'), next: $('w-next'),
-      chips: board.querySelectorAll('.chip[data-scenario]'), stageButtons: $('stage-rail').querySelectorAll('button[data-stage]')
-    };
-    var state = { scenario: 'process', stage: 3, wantsPlay: false, inView: false, pageVisible: !doc.hidden, completed: true, autoStarted: false, userDriven: false };
-    var timer = null;
-
-    function cancel() { clearTimeout(timer); timer = null; }
-    function setText(node, text) { node.textContent = text; }
-    function li(label, value) {
-      var item = doc.createElement('li');
-      item.appendChild(doc.createTextNode(label));
-      var s = doc.createElement('small'); s.textContent = value; item.appendChild(s);
-      return item;
-    }
-
-    var INV_STATE = ['Waiting for investigation', 'Context gathered for analyst review', 'Context informs the response', 'Context attached to the record'];
-    var TONES = { 'status-alert': 'alert', 'status-review': 'review', 'status-done': 'done' };
-    var lastKey = '';
-    function swap(node) {
-      if (!node || reduced()) return;
-      node.classList.remove('swap'); void node.offsetWidth; node.classList.add('swap');
-    }
-
-    function render() {
-      var sc = SCENARIOS[state.scenario], st = state.stage, data = sc.stages[st];
-      var key = state.scenario + st;
-      board.setAttribute('data-stage', String(st));
-      board.setAttribute('data-scenario', state.scenario);
-      board.setAttribute('data-tone', TONES[data[3]] || 'review');
-      board.classList.toggle('playing', isPlaying());
-      Array.prototype.forEach.call(el.rail, function (item, i) {
-        item.classList.toggle('is-done', i < st);
-        if (i === st) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+    function show(n) {
+      st.step = n;
+      root.setAttribute('data-step', String(n));
+      Array.prototype.forEach.call(buttons, function (b, k) {
+        if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        items[k].classList.toggle('is-done', k < n);
       });
-      setText(el.device, sc.device); setText(el.type, sc.type);
-      setText(el.devStatus, data[2]); el.devStatus.className = 'status ' + data[3];
-      setText(el.headline, data[0]); setText(el.detail, data[1]);
-
-      while (el.context.firstChild) el.context.removeChild(el.context.firstChild);
-      sc.context.forEach(function (c) {
-        var item = li(c[0], st === 0 ? 'Pending investigation' : c[1]);
-        if (st === 0) item.className = 'pending';
-        el.context.appendChild(item);
-      });
-      if (el.invState) el.invState.textContent = INV_STATE[st];
-
-      var values = [sc.device, sc.time, st >= 1 ? sc.summary : 'Pending investigation', st >= 2 ? sc.action : 'Pending', st >= 3 ? 'Ready for review' : 'Not started'];
-      var dds = el.record.querySelectorAll('dd');
-      Array.prototype.forEach.call(dds, function (dd, i) {
-        dd.textContent = values[i];
-        dd.classList.toggle('pending', /^(Pending|Not started)/.test(values[i]));
-      });
-      if (key !== lastKey) { swap(el.story); swap(el.context); lastKey = key; }
-      setText(el.recStatus, RECORD_STATUS[st]);
-      el.recStatus.className = 'status status-review';
-
-      el.prev.disabled = st === 0;
-      el.next.disabled = st === 3;
-      el.play.disabled = state.completed;
-      el.play.textContent = isPlaying() ? 'Pause' : 'Play';
+      Array.prototype.forEach.call(scenes, function (sc, k) { sc.classList.toggle('is-active', k === n); });
     }
-    function announce() {
-      var sc = SCENARIOS[state.scenario];
-      el.live.textContent = 'Step ' + (state.stage + 1) + ' of 4, ' + STAGES[state.stage] + ': ' + sc.stages[state.stage][0] + '.';
+    function clear() { clearTimeout(st.timer); st.timer = null; }
+    function syncButton() {
+      var use = play.querySelector('use'), label = play.querySelector('span');
+      use.setAttribute('href', st.playing ? '#i-pause' : '#i-play');
+      label.textContent = st.playing ? 'Pause' : 'Play';
+      root.classList.toggle('playing', st.playing);
+      root.classList.toggle('paused', st.playing && !st.inView);
     }
-    function isPlaying() { return state.wantsPlay && state.inView && state.pageVisible && !state.completed; }
-
-    function reconcile() {
-      cancel();
-      if (isPlaying()) timer = setTimeout(advance, STEP_MS);
-      el.play.textContent = isPlaying() ? 'Pause' : 'Play';
-      board.classList.toggle('playing', isPlaying());
+    function schedule() {
+      clear();
+      if (!st.playing || !st.inView || doc.hidden) return;
+      st.timer = setTimeout(function () {
+        if (st.step < scenes.length - 1) { show(st.step + 1); schedule(); }
+        else { st.playing = false; st.finished = true; syncButton(); track('walkthrough_complete', { scenario: 'process' }); }
+      }, STEP_MS);
     }
-    function advance() {
-      timer = null;
-      if (state.stage < 3) state.stage += 1;
-      if (state.stage === 3) {
-        state.completed = true; state.wantsPlay = false;
-        if (state.userDriven) track('walkthrough_complete', { scenario: state.scenario });
-      }
-      render();
-      reconcile();
-    }
-    function goTo(stage, userAction) {
-      state.stage = stage;
-      state.completed = stage === 3;
-      if (state.completed && state.userDriven && userAction) track('walkthrough_complete', { scenario: state.scenario });
-      render();
-      if (userAction) announce();
-      reconcile();
+    function start(fromTop) {
+      if (fromTop || st.finished) { st.finished = false; show(0); }
+      st.playing = true;
+      // restart the progress bar for the current step
+      var cur = buttons[st.step]; cur.removeAttribute('aria-current'); void cur.offsetWidth; cur.setAttribute('aria-current', 'step');
+      syncButton(); schedule();
     }
 
-    el.controls.hidden = false;
-    el.play.addEventListener('click', function () {
-      state.userDriven = true;
-      if (isPlaying()) { state.wantsPlay = false; }
-      else { state.wantsPlay = true; track('walkthrough_start', { scenario: state.scenario }); }
-      reconcile();
+    root.querySelector('.story-ctrl').hidden = false;
+    play.addEventListener('click', function () {
+      if (st.playing) { st.playing = false; clear(); syncButton(); }
+      else { start(false); track('walkthrough_start', { scenario: 'process' }); }
     });
-    el.replay.addEventListener('click', function () {
-      state.userDriven = true;
-      state.wantsPlay = !reduced();
-      track('walkthrough_start', { scenario: state.scenario });
-      goTo(0, true);
-    });
-    el.prev.addEventListener('click', function () { state.userDriven = true; state.wantsPlay = false; goTo(Math.max(0, state.stage - 1), true); });
-    el.next.addEventListener('click', function () { state.userDriven = true; state.wantsPlay = false; goTo(Math.min(3, state.stage + 1), true); });
-    Array.prototype.forEach.call(el.stageButtons, function (btn) {
-      btn.addEventListener('click', function () {
-        state.userDriven = true; state.wantsPlay = false;
-        goTo(Number(btn.getAttribute('data-stage')), true);
+    replay.addEventListener('click', function () { start(true); track('walkthrough_start', { scenario: 'process' }); });
+    Array.prototype.forEach.call(buttons, function (b, k) {
+      b.addEventListener('click', function () {
+        st.playing = false; st.finished = k === scenes.length - 1; clear(); show(k); syncButton();
+        live.textContent = 'Step ' + (k + 1) + ' of 4: ' + scenes[k].querySelector('h3').textContent + '.';
+      });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = Math.max(0, Math.min(buttons.length - 1, k + d));
+        buttons[n].focus(); buttons[n].click();
       });
     });
-    Array.prototype.forEach.call(el.chips, function (chip) {
-      chip.addEventListener('click', function () {
-        var key = chip.getAttribute('data-scenario');
-        if (!SCENARIOS[key]) return;
-        Array.prototype.forEach.call(el.chips, function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        state.scenario = key;
-        state.userDriven = true;
-        state.wantsPlay = !reduced();
-        track('walkthrough_start', { scenario: key });
-        el.live.textContent = SCENARIOS[key].device + ': ' + SCENARIOS[key].stages[0][0] + '.';
-        goTo(0, false);
-      });
-    });
-
-    observe(board, function (v) {
-      state.inView = v;
-      if (v && !state.autoStarted) {
-        state.autoStarted = true;
-        if (!reduced()) { state.stage = 0; state.completed = false; state.wantsPlay = true; render(); }
-      }
-      reconcile();
-    }, 0.35);
-    onPageVisibility.push(function (visible) { state.pageVisible = visible; reconcile(); });
-    onMotionChange.push(function (r) {
-      if (r) { state.wantsPlay = false; state.stage = 3; state.completed = true; render(); reconcile(); }
-    });
-
-    if (reduced()) { state.autoStarted = true; }
-    render();
+    observe(root, function (v) { st.inView = v; syncButton(); if (st.playing) schedule(); else clear(); }, 0.3);
+    onPageVisibility.push(function () { if (st.playing) schedule(); });
+    window.addEventListener('pagehide', clear);
+    show(0); syncButton();
   })();
 
   /* ---------- Industry selector: WAI-ARIA tabs, user-driven only ---------- */
