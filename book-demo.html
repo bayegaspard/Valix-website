@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <!-- Google Tag Manager -->
   <script>(function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({
@@ -23,104 +24,209 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book a demo | Valix AI</title>
   <meta name="description"
-    content="See how Valix protects your devices and gets you ready for CMMC Level 2. A 30-minute call with the Valix team.">
+    content="Tell us about your environment and see the Valix Protect and Valix Compliance workflows that matter to you, using safe demo data.">
   <link rel="canonical" href="https://valix.ai/book-demo">
+  <meta property="og:title" content="Book a demo | Valix AI">
+  <meta property="og:image" content="https://valix.ai/og-image.png">
   <link rel="icon" type="image/jpeg" href="images/favico.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=1.0">
+  <link rel="stylesheet" href="site.css?v=2.0">
 </head>
 
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNZVNCG2" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Valix AI home"><img src="logo.svg" alt="Valix AI" width="102" height="40"></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="index.html#how-it-works">Product</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="index.html#partners">Partners</a>
-        <a href="index.html#company">Company</a>
-      </nav>
-      <div class="header-actions">
-        <a href="tel:+17744768407" data-track="phone_click">(774) 476-8407</a>
-        <a href="https://compliance.valix.ai/login" data-track="sign_in_click">Sign in</a>
+      <div class="header-bar">
+        <a class="brand" href="/" aria-label="Valix AI home"><img src="logo.svg" alt="Valix AI" width="102" height="40"></a>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html#platform">Platform</a>
+          <a href="index.html#solutions">Solutions</a>
+          <a href="index.html#compliance">Compliance</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#company">Company</a>
+        </nav>
+        <div class="header-actions">
+          <a class="plain" href="tel:+17744768407" data-track="phone_click" data-placement="demo_header">+1 (774) 476-8407</a>
+          <a class="plain" href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="demo_header">Sign in</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Main">
+        <ul>
+          <li><a href="index.html#platform">Platform</a></li>
+          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#compliance">Compliance</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#company">Company</a></li>
+          <li><a href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="menu">Sign in</a></li>
+          <li><a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="menu">Free CMMC readiness score</a></li>
+          <li><a href="tel:+17744768407" data-track="phone_click" data-placement="menu">Call +1 (774) 476-8407</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main" class="form-page">
     <div class="wrap form-grid">
-      <div>
-        <h1>Book a demo</h1>
-        <p class="lede" id="lede" style="margin-top:20px">A 30-minute call with the Valix team. We'll show you Valix Protect and
-          your path to CMMC Level 2, using a demo company, and answer your questions.</p>
-        <ol class="what-next">
-          <li><div><b>Tell us about your company</b>Five questions, under a minute.</div></li>
-          <li><div><b>We reply the same business day</b>with times that work for a call.</div></li>
-          <li><div><b>On the call</b>you see the product and leave with a plan and a price.</div></li>
-        </ol>
-        <p class="small" style="margin-top:32px">Prefer to call? <a href="tel:+17744768407" data-track="phone_click">(774) 476-8407</a><br>
-          Not ready to talk? <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-track-label="demo_page">Get your free readiness score</a> first.</p>
+      <div class="form-intro">
+        <h1 id="page-title">See Valix in action for your organization.</h1>
+        <p class="lede" id="page-lede">Tell us a little about your environment. We'll discuss your endpoint-security
+          priorities, review relevant product workflows and explore a practical next step.</p>
+        <h2 class="kicker" style="font:600 1rem var(--font-body);color:var(--white);margin-top:8px">What to expect</h2>
+        <ul class="expect" id="expect">
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Review your endpoint environment and security priorities.</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>See the relevant Valix Protect and Valix Compliance workflows using safe demo data.</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Discuss deployment fit, pricing and next steps.</span></li>
+        </ul>
+        <p class="small">Prefer to talk now? Call <a href="tel:+17744768407" data-track="phone_click" data-placement="demo_intro">+1 (774) 476-8407</a>
+          or email <a href="mailto:infos@valix.ai">infos@valix.ai</a>.<br>
+          Working toward CMMC? <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="demo_intro">Get your free readiness score</a> first.</p>
       </div>
 
-      <div class="form-card paper" id="demo-card">
-        <!-- TODO: replace with the embedded scheduling link (Calendly or similar) once chosen (brief section 7). -->
-        <form id="demo-form" action="https://formspree.io/f/xdawgbgj" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="Demo request from valix.ai">
-          <input type="hidden" name="form" value="book-demo">
-          <input type="hidden" name="topic" id="topic" value="demo">
+      <div class="form-card">
+        <form id="lead-form" action="https://formspree.io/f/xdawgbgj" method="POST">
+          <input type="hidden" name="_subject" id="f-subject" value="Demo request from valix.ai">
+          <input type="hidden" name="topic" id="f-topic" value="demo">
+          <input type="hidden" name="landing_path" id="f-path" value="">
+          <input type="hidden" name="utm_source" id="f-utm-source" value="">
+          <input type="hidden" name="utm_medium" id="f-utm-medium" value="">
+          <input type="hidden" name="utm_campaign" id="f-utm-campaign" value="">
+
           <div class="field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" autocomplete="name" required>
+            <label for="f-name">Full name</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field-error" id="f-name-err"></p>
           </div>
           <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="f-email">Work email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-err">
+            <p class="field-error" id="f-email-err"></p>
           </div>
           <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" autocomplete="organization" required>
+            <label for="f-company">Company</label>
+            <input type="text" id="f-company" name="company" autocomplete="organization" required aria-describedby="f-company-err">
+            <p class="field-error" id="f-company-err"></p>
           </div>
-          <div class="field">
-            <label for="employees">Number of employees</label>
-            <select id="employees" name="employees" required>
-              <option value="">Choose one</option>
-              <option>1 to 50</option>
-              <option>51 to 100</option>
-              <option>101 to 150</option>
-              <option>151 to 200</option>
-              <option>201 to 250</option>
-              <option>Over 250</option>
-            </select>
-          </div>
-          <fieldset>
-            <legend>Do you have a CMMC requirement in a current or upcoming contract?</legend>
-            <div class="radio-row">
-              <label><input type="radio" name="cmmc_requirement" value="Yes" required> Yes</label>
-              <label><input type="radio" name="cmmc_requirement" value="No"> No</label>
-              <label><input type="radio" name="cmmc_requirement" value="Not sure"> Not sure</label>
+
+          <!-- Buyer questions (demo, technical, pricing) -->
+          <fieldset class="variant" id="v-buyer">
+            <div class="field">
+              <label for="f-role">Role <span class="opt">(optional)</span></label>
+              <select id="f-role" name="role">
+                <option value="">Choose one</option>
+                <option>CISO or security leader</option>
+                <option>CIO or IT leader</option>
+                <option>IT manager or administrator</option>
+                <option>Operations leader</option>
+                <option>Owner or executive</option>
+                <option>Compliance lead</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-industry">Industry</label>
+              <select id="f-industry" name="industry" required aria-describedby="f-industry-err">
+                <option value="">Choose one</option>
+                <option value="infrastructure">Infrastructure or utilities</option>
+                <option value="defense">Defense or aerospace</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="healthcare">Healthcare or regulated</option>
+                <option value="enterprise">Enterprise or technology</option>
+                <option value="msp">MSP or partner</option>
+                <option value="other">Other</option>
+              </select>
+              <p class="field-error" id="f-industry-err"></p>
+            </div>
+            <fieldset aria-describedby="f-priority-err">
+              <legend>What is your priority?</legend>
+              <div class="choice-row">
+                <label><input type="radio" name="priority" value="endpoint" required> Endpoint security</label>
+                <label><input type="radio" name="priority" value="readiness"> CMMC or readiness</label>
+                <label><input type="radio" name="priority" value="both"> Both</label>
+                <label><input type="radio" name="priority" value="explore"> Explore deployment or other</label>
+              </div>
+              <p class="field-error" id="f-priority-err"></p>
+            </fieldset>
+            <div class="field">
+              <label for="f-size">Endpoints to protect <span class="opt">(optional)</span></label>
+              <select id="f-size" name="endpoints">
+                <option value="">Choose one</option>
+                <option>Fewer than 50</option>
+                <option>50 to 250</option>
+                <option>251 to 1,000</option>
+                <option>More than 1,000</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-context">Anything we should know? <span class="opt">(optional)</span></label>
+              <textarea id="f-context" name="context" maxlength="1000" aria-describedby="f-context-hint"></textarea>
+              <p class="hint" id="f-context-hint">Keep it general. Don't include CUI, health information, passwords, logs,
+                incident details, confidential procurement information or facility details.</p>
             </div>
           </fieldset>
-          <button class="btn btn-primary" type="submit">Request a demo</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <p class="small" style="margin:12px 0 0">We use your details only to arrange the call. See our
+
+          <!-- Partner questions; disabled unless ?topic=partner so they never block or leak into other requests -->
+          <fieldset class="variant" id="v-partner" hidden disabled>
+            <div class="field">
+              <label for="f-ptype">Partner type</label>
+              <select id="f-ptype" name="partner_type" required aria-describedby="f-ptype-err">
+                <option value="">Choose one</option>
+                <option>MSP or MSSP</option>
+                <option>Prime or contractor</option>
+                <option>Advisor or consultant</option>
+                <option>Technology partner</option>
+                <option>Other</option>
+              </select>
+              <p class="field-error" id="f-ptype-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-focus">Focus or market <span class="opt">(optional)</span></label>
+              <input type="text" id="f-focus" name="partner_focus" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="f-orgs">Organizations you support <span class="opt">(optional, approximate)</span></label>
+              <select id="f-orgs" name="organizations_supported">
+                <option value="">Choose one</option>
+                <option>1 to 10</option>
+                <option>11 to 50</option>
+                <option>51 to 200</option>
+                <option>More than 200</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-objective">What would you like from a partnership? <span class="opt">(optional)</span></label>
+              <textarea id="f-objective" name="partner_objective" maxlength="1000" aria-describedby="f-objective-hint"></textarea>
+              <p class="hint" id="f-objective-hint">Keep it general. Don't include client names, CUI, health
+                information, passwords, logs or other restricted data.</p>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-primary" type="submit" id="f-submit">Request a demo</button>
+          <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+          <p class="hint" style="margin-top:12px">We use your details to respond to your request. See our
             <a href="privacy.html">Privacy Policy</a>.</p>
         </form>
-        <div class="form-done" id="form-done" hidden tabindex="-1">
-          <h2>Request received.</h2>
-          <p style="margin-top:12px">We'll email you the same business day with times for a call. While you wait, see
-            where you stand today.</p>
-          <a class="btn btn-primary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-track-label="demo_done">Get your free readiness score</a>
+
+        <div class="form-done" id="f-done" hidden tabindex="-1">
+          <h2 id="f-done-title">Request received.</h2>
+          <p id="f-done-text">Our team will contact you to arrange a call.</p>
+          <a class="btn btn-primary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="demo_done">Get your free CMMC readiness score</a>
+          <p class="hint" style="margin-top:16px"><a href="/">Back to the homepage</a></p>
         </div>
       </div>
     </div>
@@ -129,55 +235,16 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-bottom" style="margin-top:0">
-        <span>&copy; 2026 Valix AI. 49 Potomska Street, New Bedford, MA 02740</span>
-        <nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+        <p>Valix supports security operations and assessment readiness. It does not guarantee certification, contract
+          awards or prevention of every threat.</p>
+        <p>&copy; <span id="year">2026</span> Valix AI, 49 Potomska Street, New Bedford, MA 02740.
+          <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a>.</p>
       </div>
     </div>
   </footer>
 
-  <script src="site.js?v=1.0" defer></script>
-  <script>
-    (function () {
-      var form = document.getElementById('demo-form');
-      var status = document.getElementById('form-status');
-      var params = new URLSearchParams(location.search);
-      if (params.get('topic') === 'partner') {
-        document.getElementById('topic').value = 'partner';
-        document.querySelector('h1').textContent = 'Become a partner';
-        document.title = 'Become a partner | Valix AI';
-        document.getElementById('lede').textContent = 'For MSPs and primes who support or depend on small defense suppliers. Tell us about your customers or suppliers and we will set up a call about bringing Valix to them.';
-        form.querySelector('[name=_subject]').value = 'Partner inquiry from valix.ai';
-        form.querySelector('button[type=submit]').textContent = 'Send partner inquiry';
-      }
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!form.checkValidity()) {
-          status.className = 'form-status error';
-          status.textContent = 'Fill in every field, including the CMMC question, then send again.';
-          var bad = form.querySelector(':invalid');
-          if (bad) bad.focus();
-          return;
-        }
-        var btn = form.querySelector('button[type=submit]');
-        var label = btn.textContent;
-        btn.disabled = true; btn.textContent = 'Sending...';
-        status.className = 'form-status'; status.textContent = '';
-        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-          .then(function (r) {
-            if (!r.ok) throw new Error('status ' + r.status);
-            if (typeof gtag === 'function') gtag('event', 'demo_request_submit', { event_label: document.getElementById('topic').value });
-            form.hidden = true;
-            var done = document.getElementById('form-done');
-            done.hidden = false; done.focus();
-          })
-          .catch(function () {
-            btn.disabled = false; btn.textContent = label;
-            status.className = 'form-status error';
-            status.innerHTML = 'Your request did not send. Try again, or call us at <a href="tel:+17744768407">(774) 476-8407</a>.';
-          });
-      });
-    })();
-  </script>
+  <script src="site.js?v=2.0" defer></script>
+  <script src="book-demo.js?v=1.0" defer></script>
 </body>
 
 </html>

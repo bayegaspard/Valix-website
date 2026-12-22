@@ -1,369 +1,443 @@
-/* Valix AI homepage behavior. Vanilla JS, no dependencies.
-   Animations explain the product, run only while visible, animate only
-   transform and opacity, and show a still final frame when the visitor
-   prefers reduced motion. */
+/* Valix AI site behavior. Vanilla JS, no dependencies, no build step.
+   Rules (redesign spec section 6):
+   - Content is complete in the HTML; scripts only enhance it.
+   - Each demonstration is one deterministic state machine with one timer,
+     cancelled whenever the section leaves view or the tab is hidden.
+   - prefers-reduced-motion shows final frames and is honored when it changes.
+   - Dynamic text uses textContent, never innerHTML. */
 (function () {
   'use strict';
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fmt = new Intl.NumberFormat('en-US');
-  var money = function (n) { return '$' + fmt.format(n); };
-
-  /* ---------- Analytics: any element with data-track ---------- */
-  function track(name, label) {
-    var params = { event_category: 'engagement', event_label: label || '' };
-    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  var doc = document;
+  var $ = function (id) { return doc.getElementById(id); };
+  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduced = function () { return !!(motionQuery && motionQuery.matches); };
+  var onMotionChange = [];
+  if (motionQuery) {
+    var fire = function () { onMotionChange.forEach(function (fn) { fn(reduced()); }); };
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', fire);
+    else if (motionQuery.addListener) motionQuery.addListener(fire);
   }
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-track]');
-    if (el) track(el.getAttribute('data-track'), el.getAttribute('data-track-label'));
+  var onPageVisibility = [];
+  doc.addEventListener('visibilitychange', function () {
+    onPageVisibility.forEach(function (fn) { fn(!doc.hidden); });
   });
 
-  /* ---------- Mobile menu ---------- */
-  var header = document.querySelector('.site-header');
-  var toggle = document.querySelector('.nav-toggle');
-  if (header && toggle) {
-    toggle.addEventListener('click', function () {
-      var open = header.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
-    header.addEventListener('click', function (e) {
-      if (e.target.closest('.nav a, .header-actions a') && header.classList.contains('open')) toggle.click();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && header.classList.contains('open')) { toggle.click(); toggle.focus(); }
-    });
-  }
-
-  var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* Run fn(true) when el enters the viewport and fn(false) when it leaves. */
-  function whenVisible(el, fn, threshold) {
+  /* Observe an element; fn(isVisible) runs on every change. */
+  function observe(el, fn, threshold) {
     if (!el) return;
     if (!('IntersectionObserver' in window)) { fn(true); return; }
     new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { fn(en.isIntersecting); });
-    }, { threshold: threshold || 0.25 }).observe(el);
+      entries.forEach(function (e) { fn(e.isIntersecting); });
+    }, { threshold: threshold || 0.3 }).observe(el);
   }
 
-  /* ---------- 6.1 Hero: attack stopped, evidence logged ---------- */
+  /* ---------- Analytics: fixed, non-personal parameters only ---------- */
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  window.valixTrack = track;
+  doc.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    var params = {};
+    if (el.dataset.placement) params.placement = el.dataset.placement;
+    if (el.dataset.intent) params.intent = el.dataset.intent;
+    track(el.dataset.track, params);
+  });
+
+  var yearEl = $('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Mobile menu ---------- */
+  (function menu() {
+    var header = doc.querySelector('.site-header');
+    var toggle = doc.querySelector('.menu-toggle');
+    var panel = $('mobile-menu');
+    if (!header || !toggle || !panel) return;
+    function set(open, returnFocus) {
+      header.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (!open && returnFocus) toggle.focus();
+    }
+    toggle.addEventListener('click', function () { set(!header.classList.contains('open'), false); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false, false); });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('open')) set(false, true);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1060 && header.classList.contains('open')) set(false, false);
+    });
+  })();
+
+  /* ---------- Hero: finite illustrative sequence (about 4 s) ---------- */
   (function hero() {
-    var fig = document.getElementById('hero-diagram');
-    if (!fig) return;
-    var NS = 'http://www.w3.org/2000/svg';
-    var CENTER = { x: 210, y: 165 };
-    var devices = [
-      { x: 62, y: 58, kind: 'laptop', label: 'Engineering' },
-      { x: 210, y: 36, kind: 'laptop', label: 'Front office' },
-      { x: 358, y: 58, kind: 'server', label: 'File server' },
-      { x: 386, y: 186, kind: 'pc', label: 'CNC cell' },
-      { x: 320, y: 292, kind: 'laptop', label: 'Quality' },
-      { x: 100, y: 292, kind: 'laptop', label: 'Purchasing' },
-      { x: 34, y: 186, kind: 'pc', label: 'Shop floor' }
+    var card = $('hero-flow');
+    if (!card) return;
+    var steps = card.querySelectorAll('.flow-steps li');
+    var statusEl = $('hero-status');
+    var replay = $('hero-replay');
+    var STATES = [
+      { at: 0, current: -1, status: ['Monitoring', 'status-review'] },
+      { at: 400, current: 0, status: ['Alert', 'status-alert'] },
+      { at: 1400, current: 1, status: ['Under review', 'status-review'] },
+      { at: 2800, current: 2, status: ['Evidence ready for review', 'status-done'] },
+      { at: 4200, current: 3, status: ['Evidence ready for review', 'status-done'] }
     ];
-    var scenarios = [
-      { dev: 4, from: { x: 430, y: 340 }, title: 'Suspicious process', action: 'Contained: process stopped, file quarantined', control: '3.14.2 Malicious code protection', conf: 96, sprs: 3 },
-      { dev: 1, from: { x: 210, y: -20 }, title: 'Phishing payload', action: 'Contained: payload quarantined, forensics collected', control: '3.14.6 Monitor for attacks', conf: 93, sprs: 5 },
-      { dev: 2, from: { x: 440, y: 0 }, title: 'Ransomware behavior', action: 'Contained: process stopped, forensics collected', control: '3.6.1 Incident handling', conf: 98, sprs: 5 },
-      { dev: 6, from: { x: -20, y: 240 }, title: 'Unpatched software', action: 'Flagged: vulnerable version found', control: '3.11.2 Scan for vulnerabilities', conf: 99, sprs: 3 }
-    ];
+    var timers = [], played = false, inView = false;
 
-    var linksG = document.getElementById('net-links');
-    var devG = document.getElementById('net-devices');
-    var rings = [], links = [];
-
-    function el(tag, attrs, parent) {
-      var n = document.createElementNS(NS, tag);
-      for (var k in attrs) n.setAttribute(k, attrs[k]);
-      if (parent) parent.appendChild(n);
-      return n;
-    }
-    devices.forEach(function (d) {
-      links.push(el('line', { x1: CENTER.x, y1: CENTER.y, x2: d.x, y2: d.y, 'class': 'net-link' }, linksG));
-      var g = el('g', { transform: 'translate(' + d.x + ' ' + d.y + ')' }, devG);
-      el('circle', { r: 22, fill: '#140b2e' }, g);
-      rings.push(el('circle', { r: 22, 'class': 'dev-ring' }, g));
-      if (d.kind === 'laptop') {
-        el('rect', { x: -10, y: -8, width: 20, height: 13, rx: 2, 'class': 'dev-body' }, g);
-        el('rect', { x: -13, y: 6, width: 26, height: 3, rx: 1, 'class': 'dev-body' }, g);
-      } else if (d.kind === 'server') {
-        el('rect', { x: -9, y: -11, width: 18, height: 8, rx: 1.5, 'class': 'dev-body' }, g);
-        el('rect', { x: -9, y: -1, width: 18, height: 8, rx: 1.5, 'class': 'dev-body' }, g);
-        el('rect', { x: -9, y: 9, width: 18, height: 3, rx: 1, 'class': 'dev-body' }, g);
-      } else {
-        el('rect', { x: -11, y: -10, width: 22, height: 15, rx: 2, 'class': 'dev-body' }, g);
-        el('rect', { x: -4, y: 6, width: 8, height: 4, 'class': 'dev-body' }, g);
-      }
-      var t = el('text', { y: 36, 'text-anchor': 'middle', 'class': 'dev-label' }, g);
-      t.textContent = d.label;
-    });
-
-    var attack = document.getElementById('attack');
-    var halo = document.getElementById('attack-halo');
-    var lock = document.getElementById('lock');
-    var callout = document.getElementById('callout');
-    var cTitle = document.getElementById('callout-title');
-    var cStatus = document.getElementById('callout-status');
-    var confFill = document.getElementById('conf-fill');
-    var confLabel = document.getElementById('conf-label');
-    var sprsEl = document.getElementById('sprs-val');
-    var list = document.getElementById('controls-list');
-    var countEl = document.getElementById('threat-count');
-
-    var BASE_SPRS = 62, sprs = BASE_SPRS, threats = 10214;
-    var step = 0, timers = [], running = false, rafId = 0;
-
-    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
-    function clearTimers() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(rafId); }
-    function place(node, x, y, s) {
-      node.setAttribute('transform', 'translate(' + x + ' ' + y + ')' + (s != null ? ' scale(' + s + ')' : ''));
-    }
-    function calloutPos(d) {
-      var x = d.x > 210 ? d.x - 262 : d.x + 26;
-      x = Math.min(Math.max(x, 4), 176);
-      var y = Math.min(Math.max(d.y - 70, 4), 262);
-      place(callout, x, y);
-    }
-    function tween(ms, onFrame, done) {
-      var start = performance.now();
-      (function frame(now) {
-        var t = Math.max(0, Math.min((now - start) / ms, 1));
-        onFrame(1 - Math.pow(1 - t, 3));
-        if (t < 1) rafId = requestAnimationFrame(frame); else if (done) done();
-      })(start);
-    }
-    function addControl(text) {
-      var li = document.createElement('li');
-      li.className = 'new';
-      li.innerHTML = '<svg class="tick" width="14" height="14"><use href="#i-check"/></svg>';
-      li.appendChild(document.createTextNode(text));
-      list.insertBefore(li, list.firstChild);
-      while (list.children.length > 4) list.removeChild(list.lastChild);
-    }
-    function reset() {
-      rings.forEach(function (r) { r.classList.remove('alert', 'safe'); });
-      links.forEach(function (l) { l.classList.remove('live'); });
-      attack.style.opacity = 0; halo.style.opacity = 0;
-      lock.classList.remove('show'); callout.classList.remove('show');
-      confFill.style.transform = 'scaleX(0)'; confLabel.textContent = '0%';
-    }
-
-    function finalFrame(sc) {
-      var d = devices[sc.dev];
-      rings[sc.dev].classList.add('safe');
-      links[sc.dev].classList.add('live');
-      place(lock, d.x + 17, d.y - 17); lock.classList.add('show');
-      cTitle.textContent = sc.title; cStatus.textContent = sc.action;
-      calloutPos(d); callout.classList.add('show');
-      confFill.style.transform = 'scaleX(' + sc.conf / 100 + ')'; confLabel.textContent = sc.conf + '%';
-      addControl(sc.control);
-      sprsEl.textContent = String(BASE_SPRS + sc.sprs);
-    }
-
-    function run() {
-      var sc = scenarios[step % scenarios.length];
-      var d = devices[sc.dev];
-      reset();
-      if (step % scenarios.length === 0) { sprs = BASE_SPRS; sprsEl.textContent = String(sprs); }
-      // 1.0s attack arrives
-      later(1000, function () {
-        cTitle.textContent = sc.title; cStatus.textContent = 'Investigating...';
-        attack.style.opacity = 1;
-        tween(1400, function (t) {
-          place(attack, sc.from.x + (d.x - sc.from.x) * t, sc.from.y + (d.y - sc.from.y) * t);
-        });
+    function render(s) {
+      Array.prototype.forEach.call(steps, function (li, i) {
+        li.classList.toggle('is-done', i < s.current || s.current === 3);
+        li.classList.toggle('is-current', i === s.current);
+        li.classList.toggle('is-pending', i > s.current && s.current !== 3);
       });
-      // 2.5s ring flashes, link to shield, investigation with confidence
-      later(2500, function () {
-        rings[sc.dev].classList.add('alert');
-        links[sc.dev].classList.add('live');
-        calloutPos(d); callout.classList.add('show');
-        confFill.style.transform = 'scaleX(' + sc.conf / 100 + ')';
-        var c0 = performance.now();
-        (function count(now) {
-          var t = Math.max(0, Math.min((now - c0) / 1200, 1));
-          confLabel.textContent = Math.round(sc.conf * (1 - Math.pow(1 - t, 3))) + '%';
-          if (t < 1) requestAnimationFrame(count);
-        })(c0);
+      statusEl.textContent = s.status[0];
+      statusEl.className = 'status ' + s.status[1];
+    }
+    function cancel() { timers.forEach(clearTimeout); timers = []; }
+    function finish() { cancel(); render(STATES[4]); replay.hidden = false; }
+    function play() {
+      cancel();
+      replay.hidden = true;
+      if (reduced()) { finish(); return; }
+      STATES.forEach(function (s, i) {
+        timers.push(setTimeout(function () { if (i === 4) finish(); else render(s); }, s.at));
       });
-      // 4.0s contained: pulse freezes and collapses, lock appears
-      later(4000, function () {
-        place(halo, d.x, d.y); halo.style.opacity = 1;
-        tween(600, function (t) {
-          place(attack, d.x, d.y, 1 - t);
-          place(halo, d.x, d.y, 1 + t);
-          halo.style.opacity = 1 - t;
-        });
-        rings[sc.dev].classList.remove('alert'); rings[sc.dev].classList.add('safe');
-        place(lock, d.x + 17, d.y - 17); lock.classList.add('show');
-        cStatus.textContent = sc.action;
-      });
-      // 5.5s evidence lands, SPRS ticks up
-      later(5500, function () {
-        addControl(sc.control);
-        sprs += sc.sprs;
-        sprsEl.textContent = String(sprs);
-      });
-      // 7.0s counter increments
-      later(7000, function () { threats += 1; countEl.textContent = fmt.format(threats); });
-      // 10s loop with the next device and attack type
-      later(10000, function () { step += 1; if (running) run(); });
     }
 
-    if (reduced) { finalFrame(scenarios[0]); return; }
-    whenVisible(fig, function (visible) {
-      if (visible && !running) { running = true; run(); }
-      else if (!visible && running) { running = false; clearTimers(); }
-    }, 0.2);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden && running) { running = false; clearTimers(); }
-    });
+    replay.addEventListener('click', function () { play(); track('hero_replay', {}); });
+    observe(card, function (v) {
+      inView = v;
+      if (v && !played) { played = true; play(); }
+      else if (!v && timers.length) finish();
+    }, 0.4);
+    onPageVisibility.push(function (visible) { if (!visible && timers.length) finish(); });
+    onMotionChange.push(function (r) { if (r) finish(); });
+    if (reduced()) { played = true; finish(); }
   })();
 
-  /* ---------- 6.2 Detect, Respond, Prove ---------- */
-  (function steps() {
-    var wrap = document.getElementById('steps');
-    if (!wrap) return;
-    var items = wrap.querySelectorAll('.step');
-    var dot = document.getElementById('flow-dot');
-    var played = false;
-    function activate(i) {
-      items[i].classList.add('active');
-      if (dot) {
-        var track = dot.parentNode.getBoundingClientRect().width;
-        var pos = [1 / 6, 3 / 6, 5 / 6][i] * track - 6;
-        dot.style.transform = 'translateX(' + pos + 'px)';
-        if (i >= 1) dot.classList.add('contained');
-      }
-    }
-    if (reduced) { [0, 1, 2].forEach(activate); return; }
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      // Stacked on small screens: each step plays as it scrolls into view.
-      Array.prototype.forEach.call(items, function (item, i) {
-        whenVisible(item, function (visible) { if (visible) activate(i); }, 0.6);
-      });
-      return;
-    }
-    whenVisible(wrap, function (visible) {
-      if (!visible || played) return;
-      played = true;
-      activate(0);
-      setTimeout(function () { activate(1); }, 1300);
-      setTimeout(function () { activate(2); }, 2600);
-    }, 0.35);
-  })();
-
-  /* ---------- 6.3 Proof numbers count up once ---------- */
-  document.querySelectorAll('[data-count]').forEach(function (node) {
-    var target = Number(node.getAttribute('data-count'));
-    var suffix = node.getAttribute('data-suffix') || '';
-    if (reduced) return; // final values are already in the HTML
+  /* ---------- Why Valix: one event travels across the three steps, once ---------- */
+  (function equation() {
+    var wrap = $('equation'), dot = $('eq-dot');
+    if (!wrap || !dot) return;
     var done = false;
-    node.textContent = '0' + suffix;
-    whenVisible(node, function (visible) {
-      if (!visible || done) return;
+    function place() { dot.style.transform = 'translateX(' + (wrap.clientWidth - 14) + 'px)'; }
+    observe(wrap, function (v) {
+      if (!v || done) return;
       done = true;
-      var start = performance.now();
-      (function frame(now) {
-        var t = Math.max(0, Math.min((now - start) / 1200, 1));
-        node.textContent = fmt.format(Math.round(target * (1 - Math.pow(1 - t, 3)))) + suffix;
-        if (t < 1) requestAnimationFrame(frame);
-      })(start);
+      place();
     }, 0.5);
-  });
+    window.addEventListener('resize', function () { if (done) place(); });
+  })();
 
-  /* ---------- Product tour tabs (WAI-ARIA tabs pattern) ---------- */
-  var dialPlayed = false;
-  function playDial() {
-    if (dialPlayed) return;
-    dialPlayed = true;
-    var fill = document.getElementById('dial-fill');
-    var num = document.getElementById('dial-num');
-    var items = document.querySelectorAll('#dial-checklist li');
-    var C = 2 * Math.PI * 84, MIN = -203, MAX = 110, from = -42, to = 88;
-    var frac = function (s) { return (s - MIN) / (MAX - MIN); };
-    fill.style.strokeDasharray = C;
-    fill.style.strokeDashoffset = C * (1 - frac(from));
-    if (reduced) {
-      fill.style.strokeDashoffset = C * (1 - frac(to)); num.textContent = to;
-      items.forEach(function (li) { li.classList.add('done'); });
-      return;
-    }
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { fill.style.strokeDashoffset = C * (1 - frac(to)); });
-    });
-    var start = performance.now();
-    (function frame(now) {
-      var t = Math.max(0, Math.min((now - start) / 1600, 1));
-      num.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(frame);
-    })(start);
-    items.forEach(function (li, i) { setTimeout(function () { li.classList.add('done'); }, 250 + i * 280); });
-  }
-
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) tab.focus();
-    if (tab.id === 'tab-sprs') playDial();
-    track('product_tour_tab', tab.id);
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { select(tab, false); });
-    tab.addEventListener('keydown', function (e) {
-      var next = null;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === 'Home') next = tabs[0];
-      if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (next) { e.preventDefault(); select(next, true); }
-    });
-  });
-
-  /* ---------- Pricing calculator (must match src/lib/compliance-bands.ts and protect-pricing.ts) ---------- */
-  var BANDS = [
-    { max: 50, price: 1000 }, { max: 100, price: 1500 }, { max: 150, price: 2000 },
-    { max: 200, price: 2500 }, { max: 250, price: 3000 }
-  ];
-  var PROTECT_PER_DEVICE = 10;
-  var pIn = document.getElementById('calc-people'), pRange = document.getElementById('calc-people-range');
-  var dIn = document.getElementById('calc-devices'), dRange = document.getElementById('calc-devices-range');
-  if (pIn && dIn) {
-    var outC = document.getElementById('calc-compliance');
-    var outP = document.getElementById('calc-protect');
-    var outT = document.getElementById('calc-total');
-    var used = false;
-    var clampInt = function (v, min) { v = Math.floor(Number(v)); return isFinite(v) && v >= min ? v : min; };
-    var update = function () {
-      var people = clampInt(pIn.value, 1), devicesN = clampInt(dIn.value, 0);
-      var band = null;
-      for (var i = 0; i < BANDS.length; i++) if (people <= BANDS[i].max) { band = BANDS[i]; break; }
-      var protect = devicesN * PROTECT_PER_DEVICE;
-      outP.textContent = money(protect);
-      if (band) {
-        outC.textContent = money(band.price);
-        outT.textContent = money(band.price + protect);
-      } else {
-        outC.textContent = 'Talk to sales';
-        outT.textContent = money(protect) + ' + plan';
+  /* ---------- Interactive walkthrough: deterministic state machine ---------- */
+  (function walkthrough() {
+    var board = $('walk');
+    if (!board) return;
+    var STAGES = ['Detect', 'Investigate', 'Respond', 'Document'];
+    var RECORD_STATUS = ['Event recorded', 'Investigation context available', 'Response recorded', 'Relevant evidence available for review'];
+    var SCENARIOS = {
+      process: {
+        device: 'ENG-WORKSTATION-07', type: 'Windows workstation, engineering', time: '10:42 (example)',
+        summary: 'Unusual file activity by an unsigned process',
+        action: 'Illustrative containment, approved by an analyst',
+        context: [['Process', 'invoice_viewer.exe, started from a downloaded file'], ['File activity', '312 files renamed in a shared folder within 2 minutes'], ['Reputation', 'Unsigned, first seen on this device']],
+        stages: [
+          ['Unusual file activity', 'A process began renaming many files in a shared folder.', 'Alert', 'status-alert'],
+          ['Process and file context gathered', 'Valix gathers the related process, file and reputation details so an analyst can review the evidence behind the alert.', 'Under investigation', 'status-review'],
+          ['Policy: supervised', 'An analyst reviews the recommended action and approves it. Illustrative action: containment, with the process stopped and the file quarantined.', 'Contained (illustrative)', 'status-done'],
+          ['Evidence record prepared', 'The event, investigation summary and action taken are collected into one record for your team to review.', 'Response recorded', 'status-done']
+        ]
+      },
+      script: {
+        device: 'QA-LAPTOP-03', type: 'macOS laptop, quality', time: '14:05 (example)',
+        summary: 'Shell script launched by a document viewer',
+        action: 'Illustrative: script stopped pending review',
+        context: [['Script', 'Shell script launched by a document viewer'], ['Network', 'Outbound connection to an unfamiliar domain'], ['Change record', 'No matching IT change ticket']],
+        stages: [
+          ['Unexpected script', 'A document viewer launched a shell script, which then tried to reach an unfamiliar domain.', 'Alert', 'status-alert'],
+          ['Script and network context gathered', 'Valix links the script to the application that launched it and to its network activity, so an analyst can judge it.', 'Under investigation', 'status-review'],
+          ['Policy: supervised', 'An analyst reviews the evidence and approves the recommended action. Illustrative action: the script is stopped while the team reviews it.', 'Stopped (illustrative)', 'status-done'],
+          ['Evidence record prepared', 'The event, investigation summary and action taken are collected into one record for your team to review.', 'Response recorded', 'status-done']
+        ]
+      },
+      vuln: {
+        device: 'FILESERVER-01', type: 'Linux server, shared files', time: '09:15 (example)',
+        summary: 'Outdated archive utility with a published vulnerability',
+        action: 'Flagged for remediation',
+        context: [['Package', 'Archive utility, outdated version (example)'], ['Exposure', 'Installed on a shared file server'], ['Fix', 'Vendor update available']],
+        stages: [
+          ['Vulnerable software version', 'The software inventory shows an archive utility version with a published vulnerability.', 'Finding', 'status-alert'],
+          ['Exposure context gathered', 'Valix shows where the software is installed and whether a vendor update is available.', 'Under review', 'status-review'],
+          ['Flagged for remediation', 'This is a finding, not an attack, so nothing is contained. It is flagged for your team to patch.', 'Flagged for remediation', 'status-review'],
+          ['Finding recorded', 'The finding and its remediation status are recorded so your team can track it to closure.', 'Remediation tracked', 'status-review']
+        ]
       }
-      if (!reduced) { outT.classList.remove('bump'); void outT.offsetWidth; outT.classList.add('bump'); }
-      if (!used) { used = true; track('pricing_calculator_use', ''); }
     };
-    var link = function (num, range) {
-      range.addEventListener('input', function () { num.value = range.value; update(); });
-      num.addEventListener('input', function () {
-        if (num.value !== '') range.value = Math.min(Number(num.value), Number(range.max));
-        update();
+    var STEP_MS = 2000;
+
+    var el = {
+      rail: $('stage-rail').querySelectorAll('li'),
+      device: $('w-device'), type: $('w-device-type'), devStatus: $('w-device-status'),
+      pulse: $('w-pulse'), headline: $('w-headline'), detail: $('w-detail'), context: $('w-context'),
+      record: $('w-record'), recStatus: $('w-record-status'), live: $('w-live'),
+      controls: $('walk-controls'), play: $('w-play'), replay: $('w-replay'), prev: $('w-prev'), next: $('w-next'),
+      chips: board.querySelectorAll('[data-scenario]')
+    };
+    var state = { scenario: 'process', stage: 3, wantsPlay: false, inView: false, pageVisible: !doc.hidden, completed: true, autoStarted: false, userDriven: false };
+    var timer = null;
+
+    function cancel() { clearTimeout(timer); timer = null; }
+    function setText(node, text) { node.textContent = text; }
+    function li(label, value) {
+      var item = doc.createElement('li');
+      item.appendChild(doc.createTextNode(label));
+      var s = doc.createElement('small'); s.textContent = value; item.appendChild(s);
+      return item;
+    }
+
+    function render() {
+      var sc = SCENARIOS[state.scenario], st = state.stage, data = sc.stages[st];
+      Array.prototype.forEach.call(el.rail, function (item, i) {
+        item.classList.toggle('is-done', i < st);
+        if (i === st) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
       });
-    };
-    link(pIn, pRange); link(dIn, dRange);
-  }
+      setText(el.device, sc.device); setText(el.type, sc.type);
+      setText(el.devStatus, data[2]); el.devStatus.className = 'status ' + data[3];
+      setText(el.headline, data[0]); setText(el.detail, data[1]);
+      var width = el.pulse.parentNode.clientWidth - 20;
+      el.pulse.style.transform = 'translateX(' + Math.max(0, width * st / 3) + 'px)';
+      el.pulse.classList.toggle('is-purple', st === 3);
+
+      while (el.context.firstChild) el.context.removeChild(el.context.firstChild);
+      if (st === 0) el.context.appendChild(li('Context', 'Gathered during investigation'));
+      else sc.context.forEach(function (c) { el.context.appendChild(li(c[0], c[1])); });
+
+      var values = [sc.device, sc.time, st >= 1 ? sc.summary : 'Pending investigation', st >= 2 ? sc.action : 'Pending', st >= 3 ? 'Ready for review' : 'Not started'];
+      var dds = el.record.querySelectorAll('dd');
+      Array.prototype.forEach.call(dds, function (dd, i) { dd.textContent = values[i]; });
+      setText(el.recStatus, RECORD_STATUS[st]);
+      el.recStatus.className = 'status status-review';
+
+      el.prev.disabled = st === 0;
+      el.next.disabled = st === 3;
+      el.play.disabled = state.completed;
+      el.play.textContent = isPlaying() ? 'Pause' : 'Play';
+    }
+    function announce() {
+      var sc = SCENARIOS[state.scenario];
+      el.live.textContent = 'Step ' + (state.stage + 1) + ' of 4, ' + STAGES[state.stage] + ': ' + sc.stages[state.stage][0] + '.';
+    }
+    function isPlaying() { return state.wantsPlay && state.inView && state.pageVisible && !state.completed; }
+
+    function reconcile() {
+      cancel();
+      if (isPlaying()) timer = setTimeout(advance, STEP_MS);
+      el.play.textContent = isPlaying() ? 'Pause' : 'Play';
+    }
+    function advance() {
+      timer = null;
+      if (state.stage < 3) state.stage += 1;
+      if (state.stage === 3) {
+        state.completed = true; state.wantsPlay = false;
+        if (state.userDriven) track('walkthrough_complete', { scenario: state.scenario });
+      }
+      render();
+      reconcile();
+    }
+    function goTo(stage, userAction) {
+      state.stage = stage;
+      state.completed = stage === 3;
+      if (state.completed && state.userDriven && userAction) track('walkthrough_complete', { scenario: state.scenario });
+      render();
+      if (userAction) announce();
+      reconcile();
+    }
+
+    el.controls.hidden = false;
+    el.play.addEventListener('click', function () {
+      state.userDriven = true;
+      if (isPlaying()) { state.wantsPlay = false; }
+      else { state.wantsPlay = true; track('walkthrough_start', { scenario: state.scenario }); }
+      reconcile();
+    });
+    el.replay.addEventListener('click', function () {
+      state.userDriven = true;
+      state.wantsPlay = !reduced();
+      track('walkthrough_start', { scenario: state.scenario });
+      goTo(0, true);
+    });
+    el.prev.addEventListener('click', function () { state.userDriven = true; state.wantsPlay = false; goTo(Math.max(0, state.stage - 1), true); });
+    el.next.addEventListener('click', function () { state.userDriven = true; state.wantsPlay = false; goTo(Math.min(3, state.stage + 1), true); });
+    Array.prototype.forEach.call(el.chips, function (chip) {
+      chip.addEventListener('click', function () {
+        var key = chip.getAttribute('data-scenario');
+        if (!SCENARIOS[key]) return;
+        Array.prototype.forEach.call(el.chips, function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        state.scenario = key;
+        state.userDriven = true;
+        state.wantsPlay = !reduced();
+        track('walkthrough_start', { scenario: key });
+        el.live.textContent = SCENARIOS[key].device + ': ' + SCENARIOS[key].stages[0][0] + '.';
+        goTo(0, false);
+      });
+    });
+
+    observe(board, function (v) {
+      state.inView = v;
+      if (v && !state.autoStarted) {
+        state.autoStarted = true;
+        if (!reduced()) { state.stage = 0; state.completed = false; state.wantsPlay = true; render(); }
+      }
+      reconcile();
+    }, 0.35);
+    onPageVisibility.push(function (visible) { state.pageVisible = visible; reconcile(); });
+    onMotionChange.push(function (r) {
+      if (r) { state.wantsPlay = false; state.stage = 3; state.completed = true; render(); reconcile(); }
+    });
+    window.addEventListener('resize', function () { render(); });
+
+    if (reduced()) { state.autoStarted = true; }
+    render();
+  })();
+
+  /* ---------- Industry selector: WAI-ARIA tabs, user-driven only ---------- */
+  (function sectors() {
+    var list = doc.querySelector('.sector-tabs');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return $(t.getAttribute('aria-controls')); });
+    list.hidden = false;
+    function select(tab, opts) {
+      opts = opts || {};
+      tabs.forEach(function (t, i) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+        panels[i].classList.toggle('is-entering', on && !!opts.user);
+      });
+      if (opts.focus) tab.focus();
+      if (opts.user) track('product_tour_tab', { area: 'solutions', segment: tab.getAttribute('aria-controls').replace('sector-', '') });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, { user: true }); });
+      tab.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') n = tabs[0];
+        else if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, { focus: true, user: true }); }
+      });
+    });
+    function fromHash() {
+      var id = (location.hash || '').slice(1);
+      var idx = panels.findIndex(function (p) { return p && p.id === id; });
+      if (idx === -1) return false;
+      select(tabs[idx], {});
+      $('solutions').scrollIntoView({ block: 'start' });
+      return true;
+    }
+    if (!fromHash()) select(tabs[0], {});
+    window.addEventListener('hashchange', fromHash);
+  })();
+
+  /* ---------- Pricing: table and estimator from pricing-config.js ---------- */
+  (function pricing() {
+    var P = window.VALIX_PRICING;
+    var form = $('estimator');
+    if (!P || !form) return;
+    var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+    var topBand = P.complianceBands[P.complianceBands.length - 1];
+
+    var tbody = $('band-rows');
+    if (tbody) {
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      var row = function (a, b) {
+        var tr = doc.createElement('tr');
+        [a, b].forEach(function (t) { var td = doc.createElement('td'); td.textContent = t; tr.appendChild(td); });
+        tbody.appendChild(tr);
+      };
+      P.complianceBands.forEach(function (b) { row(b.min + ' to ' + b.max, money(b.price)); });
+      row('Over ' + topBand.max, 'Contact sales');
+    }
+    var rate = $('protect-rate');
+    if (rate) rate.textContent = money(P.protectPerDevice);
+
+    var useC = $('est-use-compliance'), useP = $('est-use-protect');
+    var people = $('est-people'), devices = $('est-devices');
+    var outC = $('est-compliance'), outP = $('est-protect'), total = $('est-total'), totalLabel = $('est-total-label');
+    var used = false, MAX = 100000;
+
+    function check(input, min, noun, showEmpty) {
+      var err = $(input.id + '-err');
+      var raw = input.value.trim().replace(/,/g, '');
+      var msg = '', value = null;
+      if (raw === '') msg = showEmpty ? 'Enter the number of ' + noun + '.' : '';
+      else if (!/^\d+$/.test(raw)) msg = 'Use a whole number, like 40.';
+      else {
+        value = Number(raw);
+        if (value < min) msg = min === 1 ? 'Enter at least 1.' : 'Enter 0 or more.';
+        else if (value > MAX) msg = 'For more than 100,000, talk to our team for a quote.';
+      }
+      err.textContent = msg;
+      if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return msg === '' && raw !== '' ? value : null;
+    }
+    function bandFor(n) {
+      for (var i = 0; i < P.complianceBands.length; i++) {
+        var b = P.complianceBands[i];
+        if (n >= b.min && n <= b.max) return b;
+      }
+      return null;
+    }
+    function update(showEmpty, fromUser) {
+      var wantC = useC.checked, wantP = useP.checked;
+      people.disabled = !wantC; devices.disabled = !wantP;
+      if (!wantC) { $('est-people-err').textContent = ''; people.removeAttribute('aria-invalid'); }
+      if (!wantP) { $('est-devices-err').textContent = ''; devices.removeAttribute('aria-invalid'); }
+      var nP = wantC ? check(people, 1, 'people', showEmpty) : null;
+      var nD = wantP ? check(devices, 0, 'devices', showEmpty) : null;
+      var cText = '-', pText = '-', cAmount = null, pAmount = null, custom = false, valid = true;
+
+      if (wantC) {
+        if (nP === null) { valid = false; cText = 'Enter a valid number'; }
+        else {
+          var band = bandFor(nP);
+          if (band) { cAmount = band.price; cText = money(band.price) + ' per month'; }
+          else { custom = true; cText = 'Contact sales'; }
+        }
+      } else cText = 'Not included';
+      if (wantP) {
+        if (nD === null) { valid = false; pText = 'Enter a valid number'; }
+        else { pAmount = nD * P.protectPerDevice; pText = money(pAmount) + ' per month'; }
+      } else pText = 'Not included';
+      outC.textContent = cText; outP.textContent = pText;
+
+      var label = 'Estimated total', text;
+      if (!wantC && !wantP) text = 'Choose at least one product';
+      else if (!valid) text = 'Fix the highlighted field';
+      else if (custom) {
+        label = wantP ? 'Known subtotal' : 'Estimated total';
+        text = wantP ? money(pAmount) + ' / month for Valix Protect. Compliance: contact sales' : 'Compliance: contact sales';
+      } else text = money((cAmount || 0) + (pAmount || 0)) + ' / month';
+      totalLabel.textContent = label;
+      var isText = !valid || custom || (!wantC && !wantP);
+      total.classList.toggle('is-text', isText);
+      if (total.textContent !== text) {
+        total.textContent = text;
+        if (fromUser && !isText) { total.classList.remove('flash'); void total.offsetWidth; total.classList.add('flash'); }
+      }
+      if (fromUser && valid && !used && (wantC || wantP)) { used = true; track('pricing_calculator_use', {}); }
+    }
+    [people, devices].forEach(function (inp) {
+      inp.addEventListener('input', function () { update(false, true); });
+      inp.addEventListener('blur', function () { update(true, false); });
+    });
+    [useC, useP].forEach(function (c) { c.addEventListener('change', function () { update(false, true); }); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); update(true, true); });
+    update(false, false);
+  })();
 })();
