@@ -29,7 +29,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=9.1">
+  <link rel="stylesheet" href="site.css?v=9.2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -147,7 +147,7 @@
         <div class="hero-copy">
           <h1 id="hero-title">Protect the systems the world depends on.</h1>
           <p class="hero-tag">Defend continuously. Certify faster.</p>
-          <p class="lede">AI-native endpoint protection and compliance for critical infrastructure. One agent stops attacks and proves compliance.</p>
+          <p class="lede">AI-native endpoint protection and compliance for defense suppliers, critical infrastructure and growing businesses. One agent stops attacks and proves compliance.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="book-demo.html" data-track="book_demo_click" data-placement="hero" data-intent="demo">Book a demo</a>
             <a class="btn btn-secondary" href="#demo-walkthrough" data-track="walkthrough_anchor" data-placement="hero">See Valix in action</a>
@@ -157,7 +157,7 @@
         <figure class="fleet" id="hero-flow" data-stage="4" aria-labelledby="hero-flow-label">
           <p class="sr-only" id="hero-flow-label">Illustrative security workflow</p>
           <div class="fleet-map" aria-hidden="true">
-            <div class="fm-head"><span>Your endpoints</span><span class="fm-live"><i></i>Live</span></div>
+            <div class="fm-head"><span>Your devices</span><span class="fm-live"><i></i>Live</span></div>
             <ul class="fm-grid">
               <li class="dev" style="--i:0"><span class="dev-os"><svg><use href="#os-win"/></svg></span><b>FIN-PC-12</b><span class="dev-st"><span class="ds"><i class="dot"></i>Healthy</span></span></li>
               <li class="dev" style="--i:1"><span class="dev-os"><svg><use href="#os-mac"/></svg></span><b>QA-MAC-03</b><span class="dev-st"><span class="ds"><i class="dot"></i>Healthy</span></span></li>
@@ -201,7 +201,37 @@
         <span class="ts-div" aria-hidden="true"></span>
         <p class="ts-label">Backed by</p>
         <ul class="ts-logos ts-programs"><li>C10 Labs</li><li>Microsoft for Startups</li><li>Google Cloud for Startups</li></ul>
-        <p class="ts-stat"><b>300+</b> endpoints protected at defense manufacturers</p>
+        <p class="ts-stat"><b>300+</b> devices protected at defense manufacturers</p>
+      </div>
+    </section>
+
+    <!-- Who it's for: stakes and outcome per buyer -->
+    <section class="section on-paper who-section" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="who-title">Built for teams like yours.</h2></div>
+        <ul class="who">
+          <li>
+            <span class="g-ic"><svg aria-hidden="true"><use href="#i-plane"/></svg></span>
+            <p class="who-k">Defense contractors</p>
+            <h3>Keep your DoD contracts.</h3>
+            <p>CMMC requirements are now appearing in DoD contracts. Find your gaps, draft your security plan and plans of action, and protect the computers assessors check.</p>
+            <a class="btn btn-secondary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="who_defense">Get your free CMMC score</a>
+          </li>
+          <li>
+            <span class="g-ic"><svg aria-hidden="true"><use href="#i-building"/></svg></span>
+            <p class="who-k">Small and mid-size businesses</p>
+            <h3>Stop ransomware before it spreads.</h3>
+            <p>The Valix AI agent watches every computer, investigates each alert for you and contains attacks under your rules, from $10 per device a month.</p>
+            <a class="btn btn-secondary" href="book-demo.html?industry=enterprise" data-track="book_demo_click" data-placement="who_smb" data-intent="demo">Book a demo</a>
+          </li>
+          <li>
+            <span class="g-ic"><svg aria-hidden="true"><use href="#i-pylon"/></svg></span>
+            <p class="who-k">Critical infrastructure</p>
+            <h3>Protect the IT behind essential services.</h3>
+            <p>Secure the workstations and servers your operators rely on, with response rules that fit your change control, and keep the record regulators ask for.</p>
+            <a class="btn btn-secondary" href="book-demo.html?industry=infrastructure" data-track="book_demo_click" data-placement="who_infra" data-intent="demo">Discuss your deployment</a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -228,19 +258,19 @@
             <div class="scene is-active" data-scene="0">
               <div class="scene-copy">
                 <h3>Detect the threat</h3>
-                <p>Valix AI spots unexpected file changes on an engineering workstation, opens a case and starts investigating.</p>
+                <p>Valix AI sees a computer suddenly renaming hundreds of files, a common sign of ransomware. It opens a case and starts investigating.</p>
               </div>
             </div>
             <div class="scene" data-scene="1">
               <div class="scene-copy">
                 <h3>Investigate on its own</h3>
-                <p>It checks the process, the files it touched and every other endpoint, then reaches a verdict with the evidence attached.</p>
+                <p>It checks which program did it, which files it touched and whether any other computer is affected, then decides with the evidence attached.</p>
               </div>
             </div>
             <div class="scene" data-scene="2">
               <div class="scene-copy">
                 <h3>Contain it under your policy</h3>
-                <p>Your endpoint policy allows this response, so the agent stops the process, quarantines the file and confirms it worked.</p>
+                <p>Your rules allow an automatic response, so the agent stops the program, locks away the file and confirms the attack has stopped.</p>
               </div>
             </div>
             <div class="scene" data-scene="3">
@@ -288,7 +318,7 @@
       <div class="wrap">
         <div class="section-head split">
           <h2 id="why-title">The only platform that protects and proves compliance in one.</h2>
-          <p class="lede">One agent on every device stops attacks, and the same activity becomes audit evidence for CMMC, HIPAA, SOC 2 and PCI DSS. Built and priced for lean security teams.</p>
+          <p class="lede">One agent on every device stops attacks, and the same activity becomes audit evidence for CMMC, HIPAA, SOC 2 and PCI DSS. Built and priced for small IT and security teams.</p>
         </div>
         <div class="mx-wrap">
           <table class="mx">
@@ -305,7 +335,7 @@
             <tbody>
               <tr><th scope="row">Stops attacks on the device</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td></tr>
               <tr><th scope="row">Proves compliance</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="sr-only">Yes</span></span></td></tr>
-              <tr><th scope="row">Built and priced for lean teams</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td></tr>
+              <tr><th scope="row">Built and priced for small teams</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td></tr>
             </tbody>
           </table>
           <p class="mx-legend" aria-hidden="true"><span><svg><use href="#i-yes"/></svg>Yes</span><span><svg><use href="#i-part"/></svg>Partial</span><span><svg><use href="#i-no"/></svg>No</span></p>
@@ -332,13 +362,12 @@
           <div class="show-copy">
             <h3 id="protect-title">Valix Protect</h3>
             <p class="show-sub">AI-native endpoint protection</p>
-            <p>Detect suspicious activity on supported endpoints, investigate with AI assistance, and take supported response
-              actions under your security policies.</p>
+            <p>Spot attacks on your computers and servers, let AI investigate them, and respond automatically under your rules.</p>
             <ul class="caps">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Endpoint fleet, agent health and vulnerable software in one view</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI-assisted investigation with evidence you can review</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quarantine and process actions under your policies, where supported</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Process, file and security event context for every detection</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every computer and server, its health and outdated software in one view</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI investigation of every alert, with evidence you can review</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Stop programs and lock away files under your rules, where supported</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full detail on what ran, what changed and why it was flagged</li>
             </ul>
             <ul class="mini-stats">
               <li><b>10,000+</b><span>threats stopped or investigated</span></li>
@@ -414,8 +443,8 @@
             <ul class="caps">
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Readiness for CMMC, NIST SP 800-171, HIPAA, SOC 2 and PCI DSS</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evidence collection and control mapping, where supported</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Readiness scores and gap tracking, including CMMC SPRS estimates</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Draft policies, SSPs and plans of action for your review</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Readiness scores and gap tracking, including your estimated SPRS score for DoD</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Draft policies, your system security plan (SSP) and plans of action (POA&amp;M) for your review</li>
             </ul>
             <div class="btn-row show-cta">
               <a class="btn btn-primary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="compliance_product">Get your free CMMC readiness score</a>
@@ -818,7 +847,7 @@
   </footer>
 
   <script src="pricing-config.js?v=1.0" defer></script>
-  <script src="site.js?v=7.1" defer></script>
+  <script src="site.js?v=7.2" defer></script>
 </body>
 
 </html>

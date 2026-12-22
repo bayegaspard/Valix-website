@@ -121,12 +121,12 @@
     // Timings are presentation defaults, not product speed measurements.
     var CYCLE = 18000;
     var STATES = [
-      { at: 0, stage: 0, current: -1, status: ['Protected', 'status-safe'], action: 'Watching 5 endpoints' },
+      { at: 0, stage: 0, current: -1, status: ['Protected', 'status-safe'], action: 'Watching 5 devices' },
       { at: 2000, stage: 1, current: 0, status: ['Detected', 'status-alert'], action: 'Unusual file changes in a shared folder' },
       { at: 5000, stage: 2, current: 1, status: ['Investigating', 'status-review'], action: 'Checking process and file activity' },
       { at: 9000, stage: 3, current: 2, status: ['Contained', 'status-done'], action: 'Process stopped and file quarantined' },
       { at: 13000, stage: 4, current: 4, status: ['Protected', 'status-safe'], action: 'Evidence recorded for your team' },
-      { at: 17000, stage: 0, current: -1, status: ['Protected', 'status-safe'], action: 'Watching 5 endpoints' }
+      { at: 17000, stage: 0, current: -1, status: ['Protected', 'status-safe'], action: 'Watching 5 devices' }
     ];
     var FINAL = STATES[4];
     var t = { elapsed: 0, since: 0, timer: null, running: false, userPaused: false, inView: false, started: false, cycles: 0 };
