@@ -29,7 +29,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=9.6">
+  <link rel="stylesheet" href="site.css?v=9.8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,6 +73,7 @@
     <symbol id="i-desktop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></g></symbol>
     <symbol id="i-signal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g></symbol>
     <symbol id="i-review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g></symbol>
@@ -469,19 +470,18 @@
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">Capability</span></th>
-                <th scope="col" class="mx-v"><span class="mx-brand"><i class="orb"></i>Valix AI</span></th>
-                <th scope="col"><span class="lg">Endpoint security tools</span><span class="sm" aria-hidden="true">Endpoint tools</span></th>
-                <th scope="col"><span class="lg">Compliance software</span><span class="sm" aria-hidden="true">Compliance software</span></th>
-                <th scope="col"><span class="lg">Compliance consultants</span><span class="sm" aria-hidden="true">Consultants</span></th>
+                <th scope="col" class="mx-v"><span class="mx-brand"><i class="orb"></i>Valix AI</span><span class="mx-sub">Protect + Compliance</span></th>
+                <th scope="col"><span class="mx-h"><span class="mx-hi"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="lg">Endpoint security tools</span><span class="sm" aria-hidden="true">Endpoint tools</span></span></th>
+                <th scope="col"><span class="mx-h"><span class="mx-hi"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="lg">Compliance software</span><span class="sm" aria-hidden="true">Compliance software</span></span></th>
+                <th scope="col"><span class="mx-h"><span class="mx-hi"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="lg">Compliance consultants</span><span class="sm" aria-hidden="true">Consultants</span></span></th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Stops attacks on the device</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td></tr>
-              <tr><th scope="row">Proves compliance</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="sr-only">Yes</span></span></td></tr>
-              <tr><th scope="row">Built and priced for small teams</th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="sr-only">Yes</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="sr-only">Partial</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="sr-only">No</span></span></td></tr>
+              <tr><th scope="row"><span class="mx-rl">Stops attacks on the device</span><span class="mx-rd">Detects, investigates and responds on your computers and servers.</span></th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td></tr>
+              <tr><th scope="row"><span class="mx-rl">Proves compliance</span><span class="mx-rd">Gap tracking, evidence and audit documents for your frameworks.</span></th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="mk-t">Partial</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="mk-t">Yes</span></span></td></tr>
+              <tr><th scope="row"><span class="mx-rl">Built and priced for small teams</span><span class="mx-rd">Published per-device pricing, with AI investigation included.</span></th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="mk-t">Partial</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="mk-t">Partial</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td></tr>
             </tbody>
           </table>
-          <p class="mx-legend" aria-hidden="true"><span><svg><use href="#i-yes"/></svg>Yes</span><span><svg><use href="#i-part"/></svg>Partial</span><span><svg><use href="#i-no"/></svg>No</span></p>
         </div>
       </div>
     </section>
