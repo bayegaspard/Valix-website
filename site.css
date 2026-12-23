@@ -1370,7 +1370,6 @@ html:not(.js) .scene { grid-area: auto; }
 @media (max-width: 900px) { .who { grid-template-columns: 1fr; } }
 
 /* Playbook pass: hero eyebrow and price line, 4-up outcomes, section CTA. */
-.hero-eyebrow { margin: 0 0 18px; font: 600 1rem var(--font-body); color: #c4b5fd; }
 .hero-price { margin: 14px 0 0; font-size: .9375rem; color: #cfc8ea; }
 .hero-price b { color: #fff; font-weight: 700; }
 .gets-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; }
