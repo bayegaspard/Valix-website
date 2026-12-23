@@ -29,7 +29,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=9.4">
+  <link rel="stylesheet" href="site.css?v=9.6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -196,13 +196,26 @@
     <!-- 3. Scope strip: factual capability statements until verified proof exists -->
     <section class="proof proof-slim" id="traction" aria-label="Customers and deployments">
       <div class="wrap trust-strip">
-        <p class="ts-label">Trusted by</p>
-        <ul class="ts-logos"><li>ProtoXYZ</li><li>The Rubber Group</li></ul>
+        <div class="ts-group">
+          <p class="ts-label">Trusted by</p>
+          <ul class="ts-logos ts-customers">
+            <li><img src="images/logos/protoxyz.png" alt="ProtoXYZ" width="409" height="120" loading="lazy" decoding="async" class="lg-proto"></li>
+            <li><img src="images/logos/the-rubber-group.png" alt="The Rubber Group" width="317" height="120" loading="lazy" decoding="async" class="lg-trg"></li>
+          </ul>
+        </div>
         <span class="ts-div" aria-hidden="true"></span>
-        <p class="ts-label">Startup programs</p>
-        <ul class="ts-logos ts-programs"><li>C10 Labs</li><li>Microsoft for Startups</li><li>Google Cloud for Startups</li></ul>
-        <p class="ts-stat"><b>300+</b> devices protected at defense manufacturers</p>
-        <p class="ts-stat ts-team">Built by operators with DoD cybersecurity experience</p>
+        <div class="ts-group">
+          <p class="ts-label">Startup programs</p>
+          <ul class="ts-logos ts-programs">
+            <li><img src="images/logos/c10-labs.svg" alt="C10 Labs" width="267" height="24" loading="lazy" decoding="async" class="lg-c10"></li>
+            <li><img src="images/logos/microsoft-for-startups.png" alt="Microsoft for Startups" width="281" height="120" loading="lazy" decoding="async" class="lg-ms"></li>
+            <li><img src="images/logos/google-cloud-for-startups.png" alt="Google Cloud for Startups" width="557" height="120" loading="lazy" decoding="async" class="lg-gc"></li>
+          </ul>
+        </div>
+        <div class="ts-stats">
+          <p class="ts-stat"><b>300+</b> devices protected at defense manufacturers</p>
+          <p class="ts-stat ts-team">Built by operators with DoD cybersecurity experience</p>
+        </div>
       </div>
     </section>
 
@@ -314,7 +327,6 @@
           <div class="show-copy">
             <h3 id="protect-title">Valix Protect</h3>
             <p class="show-sub">AI-powered endpoint protection</p>
-            <p>Spot attacks on your computers and servers, let AI investigate them, and respond automatically under your rules.</p>
             <ul class="caps">
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every computer and server, its health and outdated software in one view</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI investigation of every alert, with evidence you can review</li>
@@ -448,7 +460,7 @@
             <p class="sr-only">Animation of the Valix Compliance Readiness Center with example data: new evidence arrives from Valix Protect, the Valix AI agent checks it against requirement 3.14.2, protection from malicious code, and marks it met and verified. The SPRS score estimate rises from 102 to 107 of 110, requirements met rise from 105 to 106, and one plan of action item closes.</p>
           </figure>
         </article>
-        <p class="show-note">Valix does not certify you or guarantee that a control is satisfied. Your team and your assessor decide whether evidence meets applicable requirements. The free readiness score is a planning estimate based on your answers, not an official SPRS submission. Your report is emailed to you, and our team follows up.</p>
+        <p class="show-note">Valix does not certify you or guarantee that a control is met; your team and assessor decide. The free readiness score is an estimate based on your answers, not an official SPRS submission. Results are emailed to you and our team follows up.</p>
 
         <h3 class="mx-title">How Valix compares.</h3>
         <div class="mx-wrap">
