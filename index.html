@@ -2,1801 +2,817 @@
 <html lang="en">
 
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-MNZVNCG2');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
+  <script src="boot.js?v=1.0" data-motion></script>
+  <script src="analytics.js?v=1.0"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLR09LQH6C"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-KLR09LQH6C');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Valix | AI CISO for Regulated SMBs</title>
+  <title>Valix AI | AI-Powered Endpoint Protection and Compliance Readiness</title>
   <meta name="description"
-    content="Your AI CISO for Regulated SMBs. Automate CMMC, HIPAA, PCI DSS, and SOC 2 compliance.">
+    content="Protect your computers and servers with AI that detects suspicious activity, investigates alerts and responds under your security policies. Endpoint protection and compliance readiness for businesses with lean IT teams. $10 per device per month.">
+  <link rel="canonical" href="https://valix.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Valix AI">
+  <meta property="og:url" content="https://valix.ai/">
+  <meta property="og:title" content="Valix AI | AI-powered endpoint protection and compliance readiness">
+  <meta property="og:description"
+    content="Protect your business, reduce your security workload and simplify compliance. AI investigation included at $10 per device per month.">
+  <meta property="og:image" content="https://valix.ai/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Valix AI: AI-powered endpoint protection and compliance readiness.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Valix AI: AI-powered endpoint protection and compliance readiness.">
   <link rel="icon" type="image/jpeg" href="images/favico.jpeg">
-  <link rel="stylesheet" href="styles-elegant.css?v=54.0">
-  <style>
-    /* --- GLOBAL DESIGN SYSTEM --- */
-    html,
-    body {
-      overflow-x: hidden !important;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
-
-    .container {
-      margin: 0 auto !important;
-      width: 100% !important;
-      max-width: 1200px !important;
-      padding: 0 24px !important;
-      box-sizing: border-box !important;
-    }
-
-    h2 {
-      font-size: clamp(2.25rem, 5vw, 3.5rem) !important;
-      font-weight: 800 !important;
-      color: #ffffff !important;
-      text-align: center !important;
-      margin-bottom: 24px !important;
-      letter-spacing: -0.02em !important;
-    }
-
-    h3 {
-      font-size: 1.5rem !important;
-      font-weight: 700 !important;
-      margin-bottom: 12px !important;
-    }
-
-    .pricing-grid {
-      display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important;
-      gap: 32px !important;
-      max-width: 1600px !important;
-      margin: 0 auto !important;
-      align-items: stretch !important;
-    }
-
-    @media (max-width: 1300px) {
-      .pricing-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 24px !important;
-      }
-    }
-
-    .section-subhead {
-      font-size: 1.25rem !important;
-      color: var(--text-gray) !important;
-      text-align: center !important;
-      max-width: 800px !important;
-      margin: 0 auto 64px !important;
-      line-height: 1.6 !important;
-    }
-
-    section {
-      padding: 60px 0 !important;
-      /* Unified tighter spacing to remove gaps */
-    }
-
-    /* --- PREMIUM OFFER CARD - FIXED POPUP --- */
-    .offer-card-container {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      max-width: 280px;
-      width: 90%;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(100px);
-      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .offer-card-container.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    /* Modal Backdrop for Mobile */
-    .popup-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      z-index: 9998;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.4s ease;
-    }
-
-    .popup-backdrop.visible {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .offer-card {
-      position: relative;
-      width: 100%;
-      padding: 36px 24px 24px;
-      text-align: center;
-      border: 1px solid rgba(192, 132, 252, 0.85);
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(15, 12, 41, 0.98), rgba(48, 12, 82, 0.98));
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(20px);
-      color: white !important;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .close-popup {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-      z-index: 10;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .close-popup:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .offer-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-      transform: rotate(45deg);
-      animation: shimmer 5s infinite;
-    }
-
-    @keyframes shimmer {
-      0% {
-        transform: translateX(-100%) rotate(45deg);
-      }
-
-      100% {
-        transform: translateX(100%) rotate(45deg);
-      }
-    }
-
-    .offer-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: #c084fc;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(124, 58, 237, 0.4);
-    }
-
-    .crown {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 44px;
-      height: 44px;
-      transform: translate(-50%, -50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #a855f7, #5b21b6);
-      border: 2px solid #e9d5ff;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
-      font-size: 20px;
-      z-index: 5;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #e9d5ff !important;
-      margin-bottom: 8px;
-    }
-
-    .offer-main {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    .percent {
-      font-size: 56px;
-      font-weight: 950;
-      line-height: 0.8;
-      letter-spacing: -0.05em;
-      background: linear-gradient(180deg, #ffffff 30%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .off {
-      font-size: 24px;
-      font-weight: 950;
-      text-transform: uppercase;
-      color: #c084fc !important;
-    }
-
-    .subline {
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #fff !important;
-      margin-top: 4px;
-    }
-
-    .offer-footer {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      margin-top: 32px;
-      color: rgba(233, 213, 255, 0.8) !important;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .offer-divider {
-      width: 1px;
-      height: 14px;
-      background: rgba(192, 132, 252, 0.4);
-    }
-
-    /* --- LAYOUT HARDENING --- */
-    @media (min-width: 969px) {
-      .hero-zoom-visual {
-        transform: scale(1.45);
-        transform-origin: right center;
-        margin-left: 40px;
-      }
-
-      .feature-asymmetric-grid {
-        grid-template-columns: 4.5fr 5.5fr !important;
-        gap: 100px !important;
-      }
-    }
-
-    @media (max-width: 968px) {
-      .mobile-utility-bar {
-        display: flex !important;
-        background: #000;
-        padding: 10px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      .global-nav {
-        background: rgba(0, 0, 0, 0.9) !important;
-        backdrop-filter: blur(15px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      .global-nav .container {
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        height: 72px !important;
-        padding: 0 20px !important;
-      }
-
-      .nav-links,
-      .sign-in-link,
-      .sales-link {
-        /* Phone number is already shown in the mobile utility bar above,
-           so hide the redundant nav link to free space for a larger logo. */
-        display: none !important;
-      }
-
-      .nav-right {
-        gap: 12px !important;
-      }
-
-      .nav-right .btn {
-        width: auto !important;
-        padding: 10px 20px !important;
-        font-size: 0.875rem !important;
-        border-radius: 99px !important;
-      }
-
-      .logo-img {
-        height: 44px !important;
-      }
-
-      section {
-        padding: 40px 0 !important;
-      }
-
-      .pricing-toggle {
-        flex-direction: column !important;
-        gap: 16px !important;
-        text-align: center !important;
-      }
-
-      .toggle-label {
-        font-size: 1rem !important;
-        display: block !important;
-        position: relative !important;
-      }
-
-      .discount-pill {
-        position: relative !important;
-        top: 0 !important;
-        right: 0 !important;
-        margin: 8px auto 0 !important;
-        display: block !important;
-        width: fit-content !important;
-        transform: none !important;
-      }
-
-      .hero {
-        padding-top: 100px !important;
-      }
-
-      .hero-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 20px !important;
-      }
-
-      .hero-content {
-        display: contents !important;
-      }
-
-      .hero-kicker {
-        order: 1;
-        margin-bottom: 8px !important;
-      }
-
-      .hero-punchy {
-        order: 2;
-        margin-top: 0 !important;
-        margin-bottom: 12px !important;
-      }
-
-      .hero-subhead {
-        order: 3;
-        margin-bottom: 24px !important;
-      }
-
-      .hero-visual {
-        order: 4;
-        margin-top: 10px !important;
-        overflow: hidden !important;
-      }
-
-      .hero-actions {
-        order: 5;
-        margin-top: 32px !important;
-        margin-bottom: 40px !important;
-        width: 100%;
-        justify-content: center;
-      }
-
-      .feature-showcase-img {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 20px 0 !important;
-        border-radius: 8px !important;
-        transform: scale(1.05);
-        /* Subtle zoom without extreme cropping */
-      }
-
-      .pricing-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 32px !important;
-        width: 100% !important;
-      }
-
-      .feature-row-grid,
-      .footer-grid,
-      .stats-grid,
-      .testimonial-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 40px !important;
-        text-align: center !important;
-        align-items: center !important;
-      }
-
-      .container {
-        padding: 0 20px !important;
-      }
-
-      .hero-grid,
-      .pricing-grid,
-      .feature-row-grid {
-        width: 100% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        text-align: center !important;
-      }
-
-      .offer-card-container {
-        bottom: auto !important;
-        right: auto !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -40%) !important;
-        max-width: 320px !important;
-      }
-
-      .offer-card-container.visible {
-        transform: translate(-50%, -50%) !important;
-      }
-
-      .percent {
-        font-size: 72px;
-      }
-
-      .off {
-        font-size: 32px;
-      }
-
-      .subline {
-        font-size: 20px;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=9.8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Valix AI",
+    "url": "https://valix.ai/",
+    "logo": "https://valix.ai/logo.png",
+    "telephone": "+1-774-476-8407",
+    "email": "infos@valix.ai",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "49 Potomska Street",
+      "addressLocality": "New Bedford",
+      "addressRegion": "MA",
+      "postalCode": "02740",
+      "addressCountry": "US"
+    },
+    "sameAs": ["https://www.linkedin.com/company/valix-ai"]
+  }
+  </script>
 </head>
 
-<body>
-  <!-- Google Tag Manager (noscript) -->
+<body class="home">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNZVNCG2" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
-  <!-- Mobile Utility Bar -->
-  <div class="mobile-utility-bar" style="display: none;">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-      <a href="tel:+17744768407"
-        style="color: #a1a1a6; text-decoration: none; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em;">
-        QUESTIONS? TALK TO AN EXPERT: +1 (774) 476 8407
-      </a>
-      <a href="#" class="sign-in-link" style="color: #a1a1a6; text-decoration: none; font-size: 0.7rem; font-weight: 500;">
-        SIGN IN
-      </a>
-    </div>
-  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="g-done" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#b5ff24"/></linearGradient></defs>
+    <!-- Platform marks: Apple and Linux paths from Simple Icons (CC0); Windows drawn to the Windows 11 logo geometry. Used only to show platform support. -->
+    <symbol id="os-win" viewBox="0 0 24 24"><path fill="currentColor" d="M1 1h10.4v10.4H1zM12.6 1H23v10.4H12.6zM1 12.6h10.4V23H1zM12.6 12.6H23V23H12.6z"/></symbol>
+    <symbol id="os-mac" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="os-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#g-done)"/><path class="tick" d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="#0d1a10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="24"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 12.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ff5a6e" fill-opacity=".16"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="#ff5a6e" stroke-width="1.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#ff6b7d" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-part" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#f5b84b" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="#f5b84b"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></g></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></g></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g></symbol>
+    <symbol id="i-scope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></g></symbol>
+    <symbol id="i-pylon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 5h20"/><path d="M3 3v2"/><path d="M7 3v2"/><path d="M17 3v2"/><path d="M21 3v2"/><path d="m19 5-7 7-7-7"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></g></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></g></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></g></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></g></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></g></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></g></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></g></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></g></symbol>
+  </svg>
 
-  <!-- Navigation -->
-  <nav class="global-nav">
-    <div class="container nav-container">
-      <div class="nav-left">
-        <a href="index.html">
-          <img src="logo.svg" alt="Valix" class="logo-img">
-        </a>
-        <div class="nav-links">
-          <a href="#pricing">Plans & Pricing</a>
-          <a href="#features">Features</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 1. Header -->
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-bar">
+        <a class="brand" href="/" aria-label="Valix AI home"><img src="logo.svg" alt="Valix AI" width="102" height="40"></a>
+        <nav class="nav" aria-label="Main">
+          <a href="#platform">Platform</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#compliance">Compliance</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#company">Company</a>
+        </nav>
+        <div class="header-actions">
+          <a class="plain" href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="header">Sign in</a>
+          <a class="btn btn-primary btn-small" href="book-demo.html" data-track="book_demo_click" data-placement="header" data-intent="demo">Book a demo</a>
         </div>
+        <a class="btn btn-primary btn-small header-cta-mobile" href="book-demo.html" data-track="book_demo_click" data-placement="header_mobile" data-intent="demo">Book a demo</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Menu</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <div class="nav-right" style="display: flex; align-items: center; gap: 24px;">
-        <a href="tel:+17744768407" class="sales-link" style="white-space: nowrap; font-size: 0.95rem;">Talk to Sales:
-          +1 (774) 476 8407</a>
-        <a href="#" class="sign-in-link">Sign In</a>
-        <a href="#pricing" class="btn btn-primary">Buy Now</a>
-      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Main">
+        <ul>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#company">Company</a></li>
+          <li><a href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="menu">Sign in</a></li>
+          <li><a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="menu">Free CMMC readiness score</a></li>
+          <li><a href="tel:+17744768407" data-track="phone_click" data-placement="menu">Call +1 (774) 476-8407</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
+  <main id="main">
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <p class="hero-kicker">THE #1 AI-NATIVE CISO FOR SMBS</p>
-        <h1 class="hero-punchy">Enterprise-grade security and compliance for regulated SMBs</h1>
-        <p class="hero-subhead">Automate CMMC, HIPAA, PCI DSS, and SOC 2 compliance, monitor threats 24/7, and protect
-          your IP– all without hiring a security team.</p>
-        <div class="hero-actions" style="margin-top: 24px;">
-          <a href="https://compliance.valix.ai" class="btn btn-primary"
-            style="font-size: 0.95rem; padding: 10px 22px; border-radius: 8px; box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35);">Get
-            a Free Gap Analysis</a>
-        </div>
+    <!-- 2. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true">
+        <img src="images/photo-transmission-dusk.jpg" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
       </div>
-      <div class="hero-visual" style="display: flex; align-items: center; position: relative;">
-        <!-- Irresistible Offer Card -->
-        <img src="images/9a7258cf-020f-4bb2-89a2-e1e08cc3198c.png" alt="Valix Dashboard Preview"
-          class="hero-zoom-visual" style="width: 100%; max-width: 900px; height: auto; object-fit: contain;">
-      </div>
-    </div>
-    </div>
-
-    <!-- QBO Style Stats Bar inside Hero -->
-    <div class="container">
-      <div class="hero-stats-bar">
-        <!-- Block 1 -->
-        <div class="hero-stat-block">
-          <div class="hero-stat-val">
-            <svg viewBox="0 0 24 24" width="24" height="24" stroke="var(--valix-purple)" stroke-width="2" fill="none"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="7"></circle>
-              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-            </svg>
-            15+ years of expertise
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Cyber threats are evolving. Your protection should too.</h1>
+          <p class="lede">Protect your computers and servers with AI that detects suspicious activity, investigates alerts and responds under your security policies. Reduce manual security work and turn relevant endpoint activity into compliance evidence, all from one platform.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="book-demo.html?priority=endpoint" data-track="book_demo_click" data-placement="hero" data-intent="demo">Book your demo</a>
+            <a class="btn btn-secondary" href="#demo-walkthrough" data-track="walkthrough_anchor" data-placement="hero">See how it works</a>
           </div>
-          <div class="hero-stat-desc">Built by PhDs and security leaders from global enterprises like Qualcomm, Nokia,
-            and TikTok</div>
+          <p class="hero-price"><b>$10</b> per device per month, AI investigation included.</p>
         </div>
-        <!-- Block 2 -->
-        <div class="hero-stat-block">
-          <div class="hero-stat-val">
-            <svg viewBox="0 0 24 24" width="24" height="24" stroke="var(--valix-purple)" stroke-width="2" fill="none"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            $20M+ Saved
-          </div>
-          <div class="hero-stat-desc">In potential losses prevented through proactive AI monitoring and instant threat
-            remediation</div>
-        </div>
-        <!-- Block 3 -->
-        <div class="hero-stat-block">
-          <div class="hero-stat-val">
-            <svg viewBox="0 0 24 24" width="24" height="24" stroke="var(--valix-purple)" stroke-width="2" fill="none"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-            </svg>
-            60% Reduction
-          </div>
-          <div class="hero-stat-desc">In manual cyber processes so teams can focus on building product</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
+        <figure class="fleet" id="hero-flow" data-stage="4" aria-labelledby="hero-flow-label">
+          <p class="sr-only" id="hero-flow-label">Illustrative security workflow</p>
+          <div class="fleet-map" aria-hidden="true">
+            <div class="fm-head"><span>Your devices</span><span class="fm-live"><i></i>Live</span></div>
+            <ul class="fm-grid">
+              <li class="dev" style="--i:0"><span class="dev-os"><svg><use href="#os-win"/></svg></span><b>FIN-PC-12</b><span class="dev-st"><span class="ds"><i class="dot"></i>Healthy</span></span></li>
+              <li class="dev" style="--i:1"><span class="dev-os"><svg><use href="#os-mac"/></svg></span><b>QA-MAC-03</b><span class="dev-st"><span class="ds"><i class="dot"></i>Healthy</span></span></li>
+              <li class="dev" style="--i:2"><span class="dev-os"><svg><use href="#os-linux"/></svg></span><b>BUILD-SRV-02</b><span class="dev-st"><span class="ds"><i class="dot"></i>Healthy</span></span></li>
+              <li class="dev target" style="--i:3"><span class="dev-os"><svg><use href="#os-win"/></svg></span><b>ENG-WORKSTATION-07</b>
+                <span class="dev-st"><span class="ds ds-0"><i class="dot"></i>Healthy</span><span class="ds ds-1"><i class="dot"></i><span class="lg">Unusual file changes</span><span class="sm">File changes</span></span><span class="ds ds-2"><i class="spin"></i>AI investigating</span><span class="ds ds-3"><svg><use href="#i-done"/></svg>Contained</span></span></li>
+              <li class="dev" style="--i:4"><span class="dev-os"><svg><use href="#os-win"/></svg></span><b>LAB-PC-21</b><span class="dev-st"><span class="ds"><i class="dot"></i>Healthy</span></span></li>
+            </ul>
+            <i class="fm-scan"></i>
+          </div>
 
-  <div class="light-theme-wrapper">
-    <!-- Backed By Pill (Below Header) -->
-    <section style="padding: 80px 0 40px; background-color: #ffffff;">
-      <div class="container">
-        <h4
-          style="text-align: center; color: #86868b; text-transform: uppercase; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 32px;">
-          Backed By</h4>
-        <div style="display: flex; justify-content: center;">
-          <img src="partners/a07a1d41-4f62-45c0-8f53-e340e0f7f030-2.png" loading="lazy"
-            alt="Backed by AWS, Microsoft, Google Cloud, and C10 Labs"
-            style="width: 100%; max-width: 800px; height: auto; object-fit: contain;">
-        </div>
+          <div class="fleet-card">
+            <div class="fc-head">
+              <span class="agent-who"><i class="orb"></i><span>Valix AI agent</span></span>
+              
+              <div class="hero-ctrl" id="hero-ctrl" hidden>
+                <button type="button" class="fc-toggle" id="hero-toggle" aria-label="Pause the example animation"><svg width="14" height="14" aria-hidden="true"><use href="#i-pause"/></svg></button>
+              </div>
+            </div>
+            <div class="fc-main">
+              <span class="fc-ic"><svg width="20" height="20" aria-hidden="true"><use href="#os-win"/></svg></span>
+              <div class="fc-text"><b>ENG-WORKSTATION-07</b><span class="fc-act" id="hero-action">Evidence recorded for your team</span></div>
+              <span class="status status-safe" id="hero-status">Protected</span>
+            </div>
+            <ol class="flow-steps" id="hero-steps">
+              <li class="is-done"><i class="bar"></i><b>Detect</b><span class="sr-only">Unusual file activity on the workstation.</span></li>
+              <li class="is-done"><i class="bar"></i><b>Investigate</b><span class="sr-only">The Valix AI agent checks process and file activity.</span></li>
+              <li class="is-done"><i class="bar"></i><b>Respond</b><span class="sr-only">The process is stopped and the file quarantined under your policy.</span></li>
+              <li class="is-done"><i class="bar"></i><b>Document</b><span class="sr-only">Investigation findings and response activity are recorded for your team to review.</span></li>
+            </ol>
+          </div>
+        </figure>
       </div>
     </section>
-    <!-- Our Strength Section -->
-    <section class="strength-section">
-      <div class="container">
-        <div style="text-align: center; margin-bottom: 48px;">
-          <h2>Why Teams Choose Valix AI</h2>
-        </div>
-        <div
-          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto;">
-          <!-- Strength 1 -->
-          <div
-            style="padding: 32px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-light);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              style="width: 32px; height: 32px; color: var(--valix-purple); margin-bottom: 16px;">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-            </svg>
-            <h3 style="font-weight: 700; margin-bottom: 12px;">AI-Native Workflows</h3>
-            <p style="color: var(--text-dark); font-size: 0.95rem;">More than templates. Valix scans your infrastructure
-              and writes policies tailored to your real environment, and updates them as it changes.</p>
-          </div>
-          <!-- Strength 2 -->
-          <div
-            style="padding: 32px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-light);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              style="width: 32px; height: 32px; color: var(--valix-purple); margin-bottom: 16px;">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <h3 style="font-weight: 700; margin-bottom: 12px;">Audit-Grade Precision</h3>
-            <p style="color: var(--text-dark); font-size: 0.95rem;">Our intelligent control-mapping aligns HIPAA and SOC
-              2 requirements with the right evidence, helping you stay ready for even the toughest reviews.</p>
-          </div>
-        </div>
-      </div>
 
-    </section>
-
-    <!-- Features -->
-    <div id="features">
-      <!-- Feature 1 -->
-      <section class="feature-row" style="background-color: #000;">
-        <div class="container" style="text-align: center; max-width: 900px; margin: 0 auto;">
-          <h2>Write Compliance Policies Faster</h2>
-          <p class="section-subhead">Turn requirements into clear, compliant policies in minutes instead of weeks.</p>
-          <div style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                style="width: 20px; height: 20px; color: var(--valix-purple);">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span style="font-weight: 500;">Context-aware policy generator</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                style="width: 20px; height: 20px; color: var(--valix-purple);">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span style="font-weight: 500;">NIST SP 800-171 & HIPAA aligned</span>
-            </div>
-          </div>
+    <!-- 3. Scope strip: factual capability statements until verified proof exists -->
+    <section class="proof proof-slim" id="traction" aria-label="Customers and deployments">
+      <div class="wrap trust-strip">
+        <div class="ts-group">
+          <p class="ts-label">Trusted by</p>
+          <ul class="ts-logos ts-customers">
+            <li><img src="images/logos/protoxyz.png" alt="ProtoXYZ" width="409" height="120" loading="lazy" decoding="async" class="lg-proto"></li>
+            <li><img src="images/logos/the-rubber-group.png" alt="The Rubber Group" width="317" height="120" loading="lazy" decoding="async" class="lg-trg"></li>
+          </ul>
         </div>
-        <div class="container" style="max-width: 1200px;">
-          <img src="images/aa5d5d5a-ac34-4b46-94e4-e7a8887b9fa3.png" loading="lazy" alt="Valix AI Policy Engine"
-            class="feature-showcase-img"
-            style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 40px 100px rgba(0,0,0,0.1); border: 1px solid #f0f0f0;">
+        <span class="ts-div" aria-hidden="true"></span>
+        <div class="ts-group">
+          <p class="ts-label">Startup programs</p>
+          <ul class="ts-logos ts-programs">
+            <li><img src="images/logos/c10-labs.svg" alt="C10 Labs" width="267" height="24" loading="lazy" decoding="async" class="lg-c10"></li>
+            <li><img src="images/logos/microsoft-for-startups.png" alt="Microsoft for Startups" width="281" height="120" loading="lazy" decoding="async" class="lg-ms"></li>
+            <li><img src="images/logos/google-cloud-for-startups.png" alt="Google Cloud for Startups" width="557" height="120" loading="lazy" decoding="async" class="lg-gc"></li>
+          </ul>
         </div>
-      </section>
-
-      <!-- Feature 2 -->
-      <section class="feature-row" style="background-color: #fcfcfd;">
-        <div class="container" style="text-align: center; max-width: 900px; margin: 0 auto;">
-          <h2>Smart Evidence Collection & Continuous Monitoring</h2>
-          <p class="section-subhead">Automatically collect, organize, and link evidence. Detect issues early and stay
-            aligned 24/7. Get actionable insights to see your posture clearly and fix what matters most. Security never
-            sleeps – Valix monitors your environment 24/7 and collects evidence automatically, so you’re audit-ready.
-          </p>
-          <div style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                style="width: 20px; height: 20px; color: var(--valix-purple);">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span style="font-weight: 500;">Continuous evidence logging</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                style="width: 20px; height: 20px; color: var(--valix-purple);">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span style="font-weight: 500;">Actionable telemetry dashboards</span>
-            </div>
-          </div>
-        </div>
-        <div class="container" style="max-width: 1200px;">
-          <img src="images/bb15f288-fef5-4877-bc99-f79406f73a9e.png" loading="lazy" alt="Valix Evidence Collection"
-            class="feature-showcase-img"
-            style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 40px 100px rgba(0,0,0,0.08); border: 1px solid #f0f0f0;">
-        </div>
-      </section>
-    </div>
-
-    <!-- Integrations Section -->
-    <section class="integrations-section"
-      style="background: var(--bg-light); border-top: 1px solid var(--border-color);">
-      <div class="container" style="text-align: center; max-width: 1000px;">
-        <h2>Seamlessly Connect Your Tools</h2>
-        <p class="section-subhead">Plug Valix into your existing stack</p>
-
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 48px; align-items: center;">
-          <img src="integrations/AWS.png" alt="AWS" class="integration-logo" loading="lazy">
-          <img src="integrations/mircrosoftazure.png" alt="Microsoft Azure" class="integration-logo" loading="lazy">
-          <img src="integrations/googlecloud.png" alt="Google Cloud" class="integration-logo" loading="lazy">
-          <img src="integrations/Windows-Logo.png" alt="Windows" class="integration-logo" loading="lazy">
-          <img src="integrations/mac-21.png" alt="macOS" class="integration-logo" loading="lazy">
-          <img src="integrations/Linux-Logo.wine.svg" alt="Linux" class="integration-logo" loading="lazy">
-          <img src="integrations/VirusTotal_logo.svg.png" alt="VirusTotal" class="integration-logo" loading="lazy">
-          <img src="integrations/wazuh.png" alt="Wazuh" class="integration-logo" loading="lazy">
-          <img src="integrations/debian_logo_icon_168290.png" alt="Debian" class="integration-logo" loading="lazy">
+        <div class="ts-stats">
+          <p class="ts-stat"><b>300+</b> devices protected at defense manufacturers</p>
+          <p class="ts-stat ts-team">Built by operators with DoD cybersecurity experience</p>
         </div>
       </div>
     </section>
 
-    <!-- Testimonial Section -->
-    <section class="trusted-section" style="padding: 100px 0; background-color: #fcfcfd;">
-      <div class="container">
-        <h2>Trusted by High-Growth Companies</h2>
-        <p class="section-subhead" style="margin-bottom: 64px !important;">Industry leaders rely on Valix AI to automate
-          their security and compliance</p>
-        <div class="testimonial-grid">
+    <!-- 3. Customer outcomes -->
+    <section class="section on-paper" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="outcomes-title">Protect your business without adding security workload.</h2></div>
+        <ul class="gets gets-4">
+          <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-search"/></svg></span><h3>Know what needs your attention.</h3><p>Valix detects suspicious activity across your supported computers and servers.</p></li>
+          <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-review"/></svg></span><h3>Stop starting from scratch.</h3><p>AI investigates each alert and gives you evidence you can review.</p></li>
+          <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Respond under your rules.</h3><p>Stop supported processes and quarantine files when your policy allows it.</p></li>
+          <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><h3>Fix what matters first.</h3><p>See your devices and outdated software in one place, and prioritize what needs action.</p></li>
+        </ul>
+        <div class="section-cta"><a class="btn btn-primary" href="#platform" data-track="product_anchor" data-placement="outcomes">Explore Valix Protect</a></div>
+      </div>
+    </section>
 
-          <!-- Testimonial 1: Protoxyz -->
-          <div
-            style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px; position: relative;">
-            <div
-              style="font-size: 5rem; color: rgba(124, 58, 237, 0.15); position: absolute; top: 16px; left: 24px; font-family: Georgia, serif; line-height: 1;">
-              "</div>
-            <p
-              style="font-size: 1.125rem; line-height: 1.6; color: #ffffff; margin-bottom: 32px; font-style: italic; position: relative; z-index: 1;">
-              "Valix AI streamlined our CMMC level 2 compliance significantly. It saved our engineering team hundreds of
-              hours and gave us the audit-readiness we needed to close enterprise deals."
-            </p>
-            <div style="display: flex; align-items: center; gap: 24px;">
-              <img src="partners/protoxyz.png" loading="lazy" alt="Protoxyz" style="height: 48px; object-fit: contain;">
-              <div style="border-left: 1px solid rgba(0,0,0,0.15); height: 32px;"></div>
-              <p style="font-weight: 600; color: #4b5563; font-size: 1rem;">Engineering Team</p>
+
+    <!-- 4. One incident, detection to evidence -->
+
+    <section class="section on-paper story-section" id="demo-walkthrough" aria-labelledby="story-title">
+      <span class="anchor" id="why"></span>
+      <span class="anchor" id="how-it-works"></span>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="story-title">See what happens when a threat is detected.</h2>
+          <p class="lede">One example investigation, from the first alert to the record your team reviews. All data shown is example data, not a customer result.</p>
+        </div>
+
+        <div class="story" id="story" data-step="0">
+          <ol class="story-steps" aria-label="Incident steps">
+            <li><button type="button" data-step="0" aria-current="step"><span>Detect</span><i class="bar" aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="1"><span>Investigate</span><i class="bar" aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="2"><span>Respond</span><i class="bar" aria-hidden="true"></i></button></li>
+            <li><button type="button" data-step="3"><span>Document</span><i class="bar" aria-hidden="true"></i></button></li>
+          </ol>
+          <div class="story-body">
+            <div class="scenes">
+            <div class="scene is-active" data-scene="0">
+              <div class="scene-copy">
+                <h3>Detect unusual activity</h3>
+                <p>Valix AI sees a computer suddenly renaming hundreds of files, a common sign of ransomware. It opens a case and starts investigating.</p>
+              </div>
+            </div>
+            <div class="scene" data-scene="1">
+              <div class="scene-copy">
+                <h3>Investigate the alert</h3>
+                <p>It checks which program did it, which files it touched and whether any other computer is affected, then decides with the evidence attached.</p>
+              </div>
+            </div>
+            <div class="scene" data-scene="2">
+              <div class="scene-copy">
+                <h3>Respond under your policy</h3>
+                <p>Your rules allow an automatic response, so the agent stops the program, locks away the file and confirms the attack has stopped.</p>
+              </div>
+            </div>
+            <div class="scene" data-scene="3">
+              <div class="scene-copy">
+                <h3>Document what happened</h3>
+                <p>Investigation findings and response activity are recorded for your team to review, and can support your compliance evidence.</p>
+              </div>
+            </div>
+            </div>
+            <div class="agent" aria-hidden="true">
+              <div class="agent-head">
+                <span class="agent-who"><i class="orb"></i><span>Valix AI agent</span></span>
+                <span class="agent-state"><span data-for="0">Triaging</span><span data-for="1">Investigating</span><span data-for="2">Responding</span><span data-for="3">Documenting</span></span>
+                <span class="agent-case">Case 2481, ENG-WORKSTATION-07</span>
+                
+              </div>
+              <ol class="agent-log">
+                <li class="t-alert" data-s="0" style="--i:0"><time>09:41:02</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-alert"/></svg></span><span class="txt"><span class="do">Analyzing endpoint telemetry</span><span class="res"><b>Unexpected file changes</b><small class="m">ENG-WORKSTATION-07, \\eng-fs01\projects</small></span></span><span class="pill pill-new">High</span></li>
+                <li class="t-case" data-s="0" style="--i:1"><time>09:41:02</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-search"/></svg></span><span class="txt"><span class="do">Opening a case</span><span class="res"><b>Case 2481 opened</b><small>Investigation started automatically</small></span></span></li>
+                <li class="t-proc" data-s="1" style="--i:0"><time>09:41:05</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-signal"/></svg></span><span class="txt"><span class="do">Inspecting the process tree</span><span class="res"><b>invoice_viewer.exe</b><small>Launched from an email attachment by outlook.exe</small></span></span></li>
+                <li class="t-file" data-s="1" style="--i:1"><time>09:41:07</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="txt"><span class="do">Reviewing file activity</span><span class="res"><b>312 files renamed</b><small class="m">\\eng-fs01\projects, within 2 minutes</small></span></span></li>
+                <li class="t-net" data-s="1" style="--i:2"><time>09:41:09</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-network"/></svg></span><span class="txt"><span class="do">Correlating across endpoints</span><span class="res"><b>No matching activity</b><small class="m">248 endpoints checked</small></span></span></li>
+                <li class="t-alert" data-s="1" style="--i:3"><time>09:41:10</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-alert"/></svg></span><span class="txt"><span class="do">Weighing the evidence</span><span class="res"><b>Verdict: suspicious</b><small>High confidence, evidence attached</small></span></span><span class="pill pill-warn">Suspicious</span></li>
+                <li class="t-policy" data-s="2" style="--i:0"><time>09:41:11</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="txt"><span class="do">Checking response policy</span><span class="res"><b>Policy: Engineering workstations</b><small>Automatic response allowed</small></span></span></li>
+                <li class="t-done" data-s="2" style="--i:1"><time>09:41:12</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-done"/></svg></span><span class="txt"><span class="do">Stopping process and quarantining file</span><span class="res"><b>Process stopped, file quarantined</b><small class="m">SHA-256 9f2c41d7...e41a</small></span></span></li>
+                <li class="t-done" data-s="2" style="--i:2"><time>09:41:20</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-done"/></svg></span><span class="txt"><span class="do">Verifying the endpoint</span><span class="res"><b>No further file changes</b><small>Verified by Valix AI after response</small></span></span><span class="pill pill-ok">Contained</span></li>
+                <li class="t-file" data-s="3" style="--i:0"><time>09:41:21</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="txt"><span class="do">Writing the case summary</span><span class="res"><b>Case summary written</b><small>Timeline, evidence and actions</small></span></span></li>
+                <li class="t-done" data-s="3" style="--i:1"><time>09:41:22</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-done"/></svg></span><span class="txt"><span class="do">Saving audit evidence</span><span class="res"><b>Audit evidence saved</b><small>Shared with Valix Compliance</small></span></span></li>
+                <li class="t-done" data-s="3" style="--i:2"><time>09:41:22</time><span class="ic"><i class="spin"></i><svg aria-hidden="true"><use href="#i-done"/></svg></span><span class="txt"><span class="do">Notifying your team</span><span class="res"><b>Team notified</b><small>Ready for your review</small></span></span><span class="pill pill-info">Ready for review</span></li>
+              </ol>
             </div>
           </div>
+          <button type="button" class="demo-toggle story-toggle" id="story-toggle" aria-label="Pause walkthrough" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <p class="sr-only" id="story-live" aria-live="polite"></p>
+        </div>
 
-          <!-- Testimonial 2: Diagnos SARL -->
-          <div
-            style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px; position: relative;">
-            <div
-              style="font-size: 5rem; color: rgba(124, 58, 237, 0.15); position: absolute; top: 16px; left: 24px; font-family: Georgia, serif; line-height: 1;">
-              "</div>
-            <p
-              style="font-size: 1.125rem; line-height: 1.6; color: #ffffff; margin-bottom: 32px; font-style: italic; position: relative; z-index: 1;">
-              "Valix AI automated our HIPAA and SOC 2 monitoring instantly. We stopped worrying about regulatory
-              paperwork and started focusing entirely on patient care."
-            </p>
-            <div style="display: flex; align-items: center; gap: 24px;">
-              <img src="partners/diagnos.png" loading="lazy" alt="Diagnos SARL" style="height: 72px; object-fit: contain;">
-              <div style="border-left: 1px solid rgba(0,0,0,0.15); height: 32px;"></div>
-              <p style="font-weight: 600; color: #4b5563; font-size: 1rem;">Operations Team</p>
-            </div>
-          </div>
-
+        <div class="story-cta">
+          <a class="btn btn-primary" href="#protect" data-track="product_anchor" data-placement="walkthrough">Watch an investigation</a>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Pricing Section -->
-  <section id="pricing" class="pricing">
-    <div class="container" style="max-width: 1600px;">
-      <div class="pricing-header" style="text-align: center;">
-        <h2>A Plan for Every Business</h2>
-        <p class="section-subhead">Simple, transparent pricing to help you automate compliance and scale with
-          confidence.</p>
-      </div>
+    
 
-
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 32px; margin-bottom: 64px;">
-        <!-- Framework Selector -->
-        <div class="framework-tabs"
-          style="background: rgba(255,255,255,0.05); padding: 6px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.1);">
-          <button class="fw-btn active" data-fw="hipaa">HIPAA</button>
-          <button class="fw-btn" data-fw="soc2">SOC 2</button>
-          <button class="fw-btn" data-fw="cmmc">CMMC</button>
+    <!-- 5. Platform -->
+    <section class="section on-white platform-section" id="platform" aria-labelledby="platform-title">
+      <span class="anchor" id="features"></span>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="platform-title">Get protection that works with your team.</h2>
+          <p class="lede">See your supported Windows, macOS and Linux computers and servers, investigate suspicious activity and respond under your rules, from one console. AI investigation is included in the $10 per device monthly rate.</p>
         </div>
 
-        <div class="pricing-toggle" style="margin: 0; display: flex; align-items: center; gap: 16px;">
-          <span class="toggle-label" style="font-weight: 700; color: #fff;">Monthly <span
-              style="color: #a855f7; font-size: 0.75rem; margin-left: 4px;">(50% Off First 3 Months)</span></span>
-          <label class="switch">
-            <input type="checkbox" id="billing-toggle">
-            <span class="slider"></span>
-          </label>
-          <span class="toggle-label" style="font-weight: 700; color: #fff;">Elite Yearly <span class="discount-pill"
-              style="background: linear-gradient(135deg, #a855f7, #6d28d9); color: white; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; margin-left: 8px;">SAVE
-              EXTRA $25/YR</span></span>
-        </div>
-      </div>
-
-      <div class="pricing-grid">
-
-        <!-- FREE Tier -->
-        <div class="pricing-card">
-          <div class="card-top">
-            <h3>Free</h3>
-            <div class="price-block">
-              <span class="currency">$</span>
-              <div class="price-stack">
-                <div class="amount">0</div>
-              </div>
-              <span class="period">/mo</span>
-            </div>
-            <p class="billing-term" style="opacity: 0;">No credit card required</p>
-            <div class="employee-badge" style="background: #f1f5f9; color: #64748b; visibility: hidden;">&nbsp;</div>
-          </div>
-          <div class="card-action">
-            <a href="waitlist.html" class="btn btn-secondary block">Start Free</a>
-          </div>
-          <div class="card-features">
-            <p>Ideal for discovering your security gaps early.</p>
-            <ul class="feature-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Free Gap Analysis</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Training (NoCert)</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> AI-Generated Policies</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Vendor Management</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Infrastructure Scanners</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> GitHub AI Scanners</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Priority Support</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Audit Guard™ Monitoring</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Endpoint Protection</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Asset Observability</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> AI & Guardrails</li>
+        <article class="show" id="protect" aria-labelledby="protect-title">
+          <div class="show-copy">
+            <h3 id="protect-title">Valix Protect</h3>
+            <p class="show-sub">AI-powered endpoint protection</p>
+            <ul class="caps">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every computer and server, its health and outdated software in one view</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI investigation of every alert, with evidence you can review</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Stop programs and lock away files under your rules, where supported</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full detail on what ran, what changed and why it was flagged</li>
             </ul>
-          </div>
-        </div>
-
-        <!-- STARTER Tier -->
-        <div class="pricing-card">
-          <div class="card-top">
-            <h3>Starter</h3>
-            <div class="price-block">
-              <span class="currency">$</span>
-              <div class="price-stack">
-                <div class="strike-price" data-base-price="199"></div>
-                <div class="amount" data-base-price="199"></div>
-              </div>
-              <span class="period">/mo</span>
+            <div class="btn-row show-cta">
+              <a class="btn btn-primary" href="book-demo.html?priority=endpoint" data-track="book_demo_click" data-placement="protect" data-intent="demo">Book your endpoint protection demo</a>
             </div>
-            <p class="billing-term">billed annually</p>
-            <div class="employee-badge">For 1-50 employees</div>
           </div>
-          <div class="card-action">
-            <a href="waitlist.html" class="btn btn-secondary block">Select</a>
-          </div>
-          <div class="card-features">
-            <p>For small teams building a strong compliance foundation.</p>
-            <ul class="feature-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Free Gap Analysis</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Certified Training</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> AI-Generated Policies</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Vendor Management</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Infrastructure Scans (2/mo)</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> GitHub AI Scanners</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Priority Support</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Audit Guard™ Monitoring</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Endpoint Protection</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Asset Observability</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> AI & Guardrails</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- PRO Tier -->
-        <div class="pricing-card popular">
-          <div class="popular-banner">Most Popular</div>
-          <div class="card-top">
-            <h3>Pro</h3>
-            <div class="price-block">
-              <span class="currency">$</span>
-              <div class="price-stack">
-                <div class="strike-price" data-base-price="399"></div>
-                <div class="amount" data-base-price="399"></div>
+          <figure class="show-visual">
+            <div class="frame frame-app">
+              <div class="app app-protect s1 s2 s3 s4 s5 s6 s7 s8 s9" id="demo-protect" data-demo="protect" aria-hidden="true">
+                <div class="app-bar"><i></i><i></i><i></i><b>Valix Protect</b><span class="app-agent"><i class="orb"></i><span>Valix AI agent</span></span></div>
+                <div class="app-body">
+                  <nav class="app-nav">
+                    <span><svg aria-hidden="true"><use href="#i-grid"/></svg>Overview</span>
+                    <span class="on"><svg aria-hidden="true"><use href="#i-shield"/></svg>Detections</span>
+                    <span><svg aria-hidden="true"><use href="#i-sliders"/></svg>Tuning</span>
+                    <span><svg aria-hidden="true"><use href="#i-search"/></svg>Investigations</span>
+                    <span><svg aria-hidden="true"><use href="#i-laptop"/></svg>Assets</span>
+                    <span><svg aria-hidden="true"><use href="#i-box"/></svg>Software</span>
+                  </nav>
+                  <div class="app-main">
+                    <div class="app-head"><b>Detections</b><span class="app-seg"><em>24 h</em><span>7 d</span><span>30 d</span></span></div>
+                    <div class="app-table">
+                      <div class="tr th"><span>Severity</span><span>Detection</span><span>Endpoint</span><span>Valix AI agent</span></div>
+                      <div class="tr-new"><div class="tr d-row">
+                        <span><i class="sev sev-high"></i>High</span><span>Unexpected file changes</span><span class="host"><svg class="os" aria-hidden="true"><use href="#os-win"/></svg>ENG-WORKSTATION-07</span>
+                        <span class="sw"><span class="ai-a">Queued</span><span class="ai-b"><i class="spin"></i>Investigating</span><span class="ai-c pill pill-ok">Contained</span></span>
+                      </div></div>
+                      <div class="tr"><span><i class="sev sev-crit"></i>Critical</span><span>Known malware signature</span><span class="host"><svg class="os" aria-hidden="true"><use href="#os-mac"/></svg>QA-LAPTOP-03</span><span><span class="pill pill-ok">Quarantined</span></span></div>
+                      <div class="tr"><span><i class="sev sev-med"></i>Medium</span><span>Unusual PowerShell use</span><span class="host"><svg class="os" aria-hidden="true"><use href="#os-win"/></svg>FIN-DESKTOP-12</span><span><span class="pill">Looked safe</span></span></div>
+                      <div class="tr"><span><i class="sev sev-med"></i>Medium</span><span>Vulnerable software</span><span class="host"><svg class="os" aria-hidden="true"><use href="#os-linux"/></svg>BUILD-SRV-02</span><span><span class="pill pill-warn">Needs a look</span></span></div>
+                      <div class="tr"><span><i class="sev sev-low"></i>Low</span><span>New USB storage device</span><span class="host"><svg class="os" aria-hidden="true"><use href="#os-win"/></svg>LAB-PC-21</span><span><span class="pill">Looked safe</span></span></div>
+                    </div>
+                    <aside class="drawer">
+                      <div class="dr-head">
+                        <div><b>Unexpected file changes</b><span class="dr-meta"><span class="sev-tag"><i class="sev sev-high"></i>High</span><span class="host"><svg class="os" aria-hidden="true"><use href="#os-win"/></svg>ENG-WORKSTATION-07, Windows 11</span></span></div>
+                        <span class="sw"><span class="st-a pill pill-new">New</span><span class="st-b pill pill-ok">Contained</span></span>
+                      </div>
+                      <p class="dr-label">Investigation findings</p>
+                      <p class="dr-wait"><i class="spin"></i>Checking process, file and endpoint activity</p>
+                      <ul class="dr-finds">
+                        <li class="t-proc"><svg aria-hidden="true"><use href="#i-signal"/></svg><span><small>Process activity</small><b>invoice_viewer.exe</b> started from an email attachment</span></li>
+                        <li class="t-file"><svg aria-hidden="true"><use href="#i-doc"/></svg><span><small>File activity</small><b>312 files</b> renamed in a shared folder within two minutes</span></li>
+                        <li class="t-net"><svg aria-hidden="true"><use href="#i-network"/></svg><span><small>Endpoint correlation</small>No matching activity on other endpoints</span></li>
+                      </ul>
+                      <p class="dr-verdict"><span class="pill pill-warn">Looks suspicious</span><span>Verdict by Valix AI</span></p>
+                      <div class="dr-act">
+                        <p class="dr-policy"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Automatic response allowed by policy <b>Engineering workstations</b></span></p>
+                        <ul class="dr-steps">
+                          <li class="rs1"><svg aria-hidden="true"><use href="#i-done"/></svg>Process stopped and file quarantined</li>
+                          <li class="rs2"><svg aria-hidden="true"><use href="#i-done"/></svg>Verified by Valix AI: no further file changes</li>
+                        </ul>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
               </div>
-              <span class="period">/mo</span>
+              <span class="stage-chip" aria-hidden="true"><i></i>Contained by Valix AI</span>
+              <button type="button" class="demo-toggle" data-for="demo-protect" data-name="Valix Protect" aria-label="Pause Valix Protect animation" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
             </div>
-            <p class="billing-term">billed annually</p>
-            <div class="employee-badge">For 1-50 employees</div>
-          </div>
-          <div class="card-action">
-            <a href="waitlist.html" class="btn btn-primary block">Select</a>
-          </div>
-          <div class="card-features">
-            <p>For growing teams managing complex compliance programs.</p>
-            <ul class="feature-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Free Gap Analysis</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Certified Training</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> AI-Generated Policies</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Vendor Management</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Infrastructure Scans (6/mo)</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> GitHub AI Scanners</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Priority Support</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Audit Guard™ Monitoring</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Endpoint Protection</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> Asset Observability</li>
-              <li class="disabled"><span class="qbo-cross">✕</span> AI & Guardrails</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Endpoint Protection Tier -->
-        <div class="pricing-card">
-          <div class="card-top">
-            <h3>Endpoint Protection</h3>
-            <div style="margin: 16px 0; display: flex; flex-direction: column; gap: 8px;">
-              <div
-                style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; color: #fff;">
-                <span>Endpoints:</span>
-                <span id="endpoint-count" style="color: #a855f7; font-weight: 700;">25</span>
-              </div>
-              <input type="range" id="endpoint-slider" min="5" max="250" step="5" value="25"
-                style="width: 100%; accent-color: #a855f7; cursor: pointer;">
-            </div>
-            <div class="price-block">
-              <span class="currency">$</span>
-              <div class="price-stack">
-                <div class="strike-price"></div>
-                <div class="amount"></div>
-              </div>
-              <span class="period">/mo</span>
-            </div>
-            <p class="billing-term">billed monthly</p>
-            <div class="employee-badge" style="visibility:hidden;">1-50 employees</div>
-          </div>
-          <div class="card-action">
-            <a href="mailto:infos@valix.ai" class="btn btn-secondary block">Select</a>
-          </div>
-          <div class="card-features">
-            <p>If endpoint security is added to the Pro package, we will discount it.</p>
-            <ul class="feature-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Vulnerability Management</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Asset Management</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Detection & Response</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> 24/7 Threat Monitoring</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg> Priority Support</li>
-            </ul>
-          </div>
-        </div>
+            <p class="sr-only">Animation of the Valix Protect console with example data: a new high-severity detection appears and the Valix AI agent investigates it on its own. It finds an email attachment that renamed 312 files, finds no matching activity on other endpoints, stops the process and quarantines the file as the endpoint policy allows, then confirms there are no further file changes and marks the detection contained.</p>
+          </figure>
+        </article>
 
       </div>
+    </section>
 
-    </div>
+    <!-- 6. Differentiation: security work that counts toward compliance -->
+    <section class="section on-paper" id="compliance" aria-labelledby="compliance-title">
+      <span class="anchor" id="why-valix"></span>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="compliance-title">Make your security work count toward compliance.</h2>
+          <p class="lede">Your team shouldn't have to start from scratch every time an assessment approaches. Use Valix Protect and Valix Compliance together to connect supported endpoint activity to the requirements that apply to you.</p>
+        </div>
+        <article class="show show-rev" id="compliance-product" aria-labelledby="comp-title">
+          <div class="show-copy">
+            <h3 id="comp-title">Valix Compliance</h3>
+            <p class="show-sub">AI-powered compliance readiness</p>
+            <p>Identify gaps, collect and map relevant evidence, track your readiness and draft documentation for your review.</p>
+            <ul class="caps">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Readiness for CMMC, NIST SP 800-171, HIPAA, SOC 2 and PCI DSS</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evidence collection and mapping, where supported and subject to your review</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Readiness tracking, including estimated SPRS scores for CMMC</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Draft SSPs, policies and plans of action (POA&amp;Ms), plus awareness training</li>
+            </ul>
+            <div class="btn-row show-cta">
+              <a class="btn btn-primary" href="book-demo.html?priority=readiness" data-track="book_demo_click" data-placement="compliance_product" data-intent="readiness">Explore Valix Compliance</a>
+              <a class="btn btn-quiet" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="compliance_product">Get your free CMMC readiness score</a>
+            </div>
+          </div>
+          <figure class="show-visual">
+            <div class="frame frame-app">
+              <div class="app app-comp s1 s2 s3 s4" id="demo-compliance" data-demo="compliance" aria-hidden="true">
+                <div class="app-bar"><i></i><i></i><i></i><b>Valix Compliance</b><span class="app-agent"><i class="orb"></i><span>Valix AI agent</span></span></div>
+                <div class="app-body">
+                  <nav class="app-nav">
+                    <span class="on"><svg aria-hidden="true"><use href="#i-grid"/></svg>Overview</span>
+                    <span><svg aria-hidden="true"><use href="#i-review"/></svg>Assessment Center</span>
+                    <span><svg aria-hidden="true"><use href="#i-doc"/></svg>Policies and SSP</span>
+                    <span><svg aria-hidden="true"><use href="#i-list"/></svg>POA&amp;M Tracker</span>
+                    <span><svg aria-hidden="true"><use href="#i-cap"/></svg>Awareness Training</span>
+                    <span><svg aria-hidden="true"><use href="#i-shield"/></svg>Endpoint Protection</span>
+                  </nav>
+                  <div class="app-main">
+                    <div class="app-head rc-head"><div><small>Example Org, security boundary</small><b>Readiness Center</b></div><span class="rc-btn"><svg aria-hidden="true"><use href="#i-doc"/></svg>Generate SSP</span></div>
+                    <div class="kpis kpis-3">
+                      <div class="kpi kpi-hero"><span>SPRS score estimate</span><b>10<span class="odo"><span class="odo-col odo-6"><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></span> <small>/ 110</small><em class="delta">+5</em></b></div>
+                      <div class="kpi"><span>Requirements met</span><b>10<span class="odo"><span class="odo-col odo-2"><i>5</i><i>6</i></span></span> <small>of 110</small></b><svg class="spark" viewBox="0 0 120 26" aria-hidden="true"><defs><linearGradient id="spk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path class="spk-area" d="M0 22 L12 21 L22 18 L30 18 L40 15 L52 14 L62 12 L74 11 L86 9 L96 8 L108 8 L120 3 L120 26 L0 26 Z"/><path class="spk-line" d="M0 22 L12 21 L22 18 L30 18 L40 15 L52 14 L62 12 L74 11 L86 9 L96 8 L108 8"/><path class="spk-end" pathLength="1" d="M108 8 L120 3"/><circle class="spk-dot spk-dot-a" cx="108" cy="8" r="2.2"/><circle class="spk-dot spk-dot-b" cx="120" cy="3" r="2.2"/></svg></div>
+                      <div class="kpi"><span>Open POA&amp;M</span><b><span class="odo"><span class="odo-col odo-2"><i>8</i><i>7</i></span></span> <small>items</small><em class="delta">-1</em></b></div>
+                    </div>
+                    <div class="rq-list">
+                      <div class="rq"><span class="rq-id">3.1.1</span><span class="rq-t">Limit system access to authorized users</span><span class="rq-st"><span class="chip chip-met">Met</span><span class="chip chip-ver"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified<i class="src"><svg aria-hidden="true"><use href="#i-doc"/></svg></i></span></span><span class="rq-pts">5 pts</span><span class="rq-obj">6 of 6</span></div>
+                      <div class="rq"><span class="rq-id">3.2.2</span><span class="rq-t">Ensure personnel are trained for their duties</span><span class="rq-st"><span class="chip chip-met">Met</span><span class="chip chip-ver"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified<i class="src"><svg aria-hidden="true"><use href="#i-cap"/></svg></i></span></span><span class="rq-pts">5 pts</span><span class="rq-obj">3 of 3</span></div>
+                      <div class="rq c-row"><span class="rq-id">3.14.2</span><span class="rq-t">Provide protection from malicious code</span>
+                        <span class="rq-st sw"><span class="cs-a chip chip-not">Not met</span><span class="cs-b"><i class="spin"></i>Valix AI checking</span><span class="cs-c"><span class="chip chip-met">Met</span><span class="chip chip-ver"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified<i class="src src-vp"><svg aria-hidden="true"><use href="#i-shield"/></svg></i></span></span></span>
+                        <span class="rq-pts">5 pts</span><span class="rq-obj sw"><span class="ob-a">0 of 2</span><span class="ob-c">2 of 2</span></span></div>
+                      <div class="rq"><span class="rq-id">3.3.1</span><span class="rq-t">Create and retain audit logs and records</span><span class="rq-st"><span class="chip chip-met">Met</span><span class="chip chip-ver"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified<i class="src"><svg aria-hidden="true"><use href="#i-doc"/></svg></i></span></span><span class="rq-pts">5 pts</span><span class="rq-obj">6 of 6</span></div>
+                      <div class="rq"><span class="rq-id">3.5.3</span><span class="rq-t">Use multifactor authentication</span><span class="rq-st"><span class="chip chip-met">Met</span><span class="chip chip-ver"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verified<i class="src"><svg aria-hidden="true"><use href="#i-lock"/></svg></i></span></span><span class="rq-pts">5 pts</span><span class="rq-obj">4 of 4</span></div>
+                    </div>
+                    <div class="toast"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>New evidence from Valix Protect</b>Valix AI is mapping it to requirement 3.14.2</span></div>
+                  </div>
+                </div>
+              </div>
+              <span class="stage-chip" aria-hidden="true"><i></i>Evidence mapped by Valix AI</span>
+              <button type="button" class="demo-toggle" data-for="demo-compliance" data-name="Valix Compliance" aria-label="Pause Valix Compliance animation" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+            </div>
+            <p class="sr-only">Animation of the Valix Compliance Readiness Center with example data: new evidence arrives from Valix Protect, the Valix AI agent checks it against requirement 3.14.2, protection from malicious code, and marks it met and verified. The SPRS score estimate rises from 102 to 107 of 110, requirements met rise from 105 to 106, and one plan of action item closes.</p>
+          </figure>
+        </article>
+        <p class="show-note">Valix does not certify you or guarantee that a control is met; your team and assessor decide. The free readiness score is an estimate based on your answers, not an official SPRS submission. Results are emailed to you and our team follows up.</p>
 
-  </section>
+        <h3 class="mx-title">How Valix compares.</h3>
+        <div class="mx-wrap">
+          <table class="mx">
+            <caption class="sr-only">Valix compared with other approaches</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Capability</span></th>
+                <th scope="col" class="mx-v"><span class="mx-brand"><i class="orb"></i>Valix AI</span><span class="mx-sub">Protect + Compliance</span></th>
+                <th scope="col"><span class="mx-h"><span class="mx-hi"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="lg">Endpoint security tools</span><span class="sm" aria-hidden="true">Endpoint tools</span></span></th>
+                <th scope="col"><span class="mx-h"><span class="mx-hi"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="lg">Compliance software</span><span class="sm" aria-hidden="true">Compliance software</span></span></th>
+                <th scope="col"><span class="mx-h"><span class="mx-hi"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="lg">Compliance consultants</span><span class="sm" aria-hidden="true">Consultants</span></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="mx-rl">Stops attacks on the device</span><span class="mx-rd">Detects, investigates and responds on your computers and servers.</span></th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td></tr>
+              <tr><th scope="row"><span class="mx-rl">Proves compliance</span><span class="mx-rd">Gap tracking, evidence and audit documents for your frameworks.</span></th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="mk-t">Partial</span></span></td><td><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-yes"/></svg><span class="mk-t">Yes</span></span></td></tr>
+              <tr><th scope="row"><span class="mx-rl">Built and priced for small teams</span><span class="mx-rd">Published per-device pricing, with AI investigation included.</span></th><td class="mx-v"><span class="mk mk-yes"><svg aria-hidden="true"><use href="#i-done"/></svg><span class="mk-t">Yes</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="mk-t">Partial</span></span></td><td><span class="mk mk-part"><svg aria-hidden="true"><use href="#i-part"/></svg><span class="mk-t">Partial</span></span></td><td><span class="mk mk-no"><svg aria-hidden="true"><use href="#i-no"/></svg><span class="mk-t">No</span></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-  <!-- Gap Analysis Section (Section 9) -->
-  <section id="gap-analysis"
-    style="padding: 100px 0; background-color: #000; position: relative; overflow: hidden; border-top: 1px solid var(--border-color);">
-    <div
-      style="position: absolute; top: 50%; left: 50%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(168, 85, 247, 0.07) 0%, transparent 70%); transform: translate(-50%, -50%); pointer-events: none; z-index: 0;">
-    </div>
-    <div class="container" style="max-width: 900px; text-align: center; position: relative; z-index: 1;">
-      <h2 style="font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 20px; letter-spacing: -0.03em;">Get a
-        Free Gap Analysis</h2>
-      <p class="section-subhead"
-        style="max-width: 650px; margin: 0 auto 40px auto; font-size: 1.15rem; line-height: 1.6; color: rgba(255,255,255,0.7);">
-        Know where you stand. Map your environment against CMMC, HIPAA, PCI DSS, and SOC 2 so you always know what’s
-        missing.
-      </p>
-      <a href="https://compliance.valix.ai" class="btn btn-primary"
-        style="font-size: 1.1rem; padding: 16px 36px; border-radius: 12px; box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);">
-        Get Started
-      </a>
-    </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
+    <!-- 7. Solutions -->
+    <section class="section on-paper" id="solutions" aria-labelledby="solutions-title">
+      <div class="wrap">
+        <div class="section-head split">
+          <h2 id="solutions-title">Solutions for your business.</h2>
+          <p class="lede">Choose your industry to see how Valix fits, and what it does not cover.</p>
+        </div>
+
+        <div class="sectors">
+          <div class="sector-tabs" role="tablist" aria-label="Industries" hidden>
+            <button type="button" class="sector-tab" role="tab" id="tab-ent" aria-controls="sector-enterprise" aria-selected="true"><svg aria-hidden="true"><use href="#i-building"/></svg><span>Small businesses</span></button>
+            <button type="button" class="sector-tab" role="tab" id="tab-defense" aria-controls="sector-defense" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Defense suppliers</span></button>
+            <button type="button" class="sector-tab" role="tab" id="tab-mfg" aria-controls="sector-manufacturing" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-factory"/></svg><span>Manufacturers</span></button>
+            <button type="button" class="sector-tab" role="tab" id="tab-infra" aria-controls="sector-infrastructure" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-pylon"/></svg><span>Critical infrastructure</span></button>
+            <button type="button" class="sector-tab" role="tab" id="tab-health" aria-controls="sector-healthcare" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-health"/></svg><span>Healthcare and regulated</span></button>
+            <button type="button" class="sector-tab" role="tab" id="tab-msp" aria-controls="sector-partners" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-network"/></svg><span>MSPs and MSSPs</span></button>
+          </div>
+
+          <div class="sector-panels">
+            <div class="sector-panel" id="sector-enterprise" role="tabpanel" aria-labelledby="tab-ent" tabindex="0">
+              <figure class="sector-figure">
+                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path pathLength="1" d="M10 170h220M30 170V30h80v140M110 70h70v100M50 50h14v14H50M76 50h14v14H76M50 80h14v14H50M76 80h14v14H76M50 110h14v14H50M76 110h14v14H76M130 90h14v14h-14M156 90h14v14h-14M130 120h14v14h-14M156 120h14v14h-14"/><g class="marks"><circle cx="83" cy="87" r="7"/><circle cx="163" cy="127" r="7"/></g></svg></div>
+              </figure>
+              <div class="sector-copy">
+                <h3>Protect your computers and servers without overwhelming your IT team.</h3>
+                <p>Valix watches your supported computers and servers, investigates alerts for you and responds under your rules, so a small IT team can keep up.</p>
+                <a class="btn btn-primary" href="book-demo.html?industry=enterprise" data-track="book_demo_click" data-placement="solutions_smb" data-intent="demo">Book a demo</a>
+              </div>
+            </div>
+
+            <div class="sector-panel" id="sector-defense" role="tabpanel" aria-labelledby="tab-defense" tabindex="0">
+              <figure class="sector-figure">
+                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path pathLength="1" d="M10 170h220M30 170v-60h90v60M40 110V90h70v20M75 90V70M60 130h30v40H60M140 150h80M150 150l10-40h40l10 40M165 110l5-20h20l5 20M180 90V70"/><circle pathLength="1" cx="180" cy="60" r="10"/><g class="marks"><circle cx="75" cy="122" r="7"/><circle cx="180" cy="132" r="7"/></g></svg></div>
+              </figure>
+              <div class="sector-copy">
+                <h3>Protect your endpoints and prepare for CMMC.</h3>
+                <p>Help safeguard your DoD business: protect the computers your contract work runs on and track your CMMC Level 2 readiness in one place. You set data boundaries and assessment scope with your team.</p>
+                <a class="btn btn-primary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="solutions_defense">Get your free CMMC readiness score</a>
+              </div>
+            </div>
+
+            <div class="sector-panel" id="sector-manufacturing" role="tabpanel" aria-labelledby="tab-mfg" tabindex="0">
+              <figure class="sector-figure">
+                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path pathLength="1" d="M10 170h220M20 170V90l40-30v30l40-30v30l40-30v30h80v80M40 130h30v20H40M90 130h30v20H90M160 120h50v30h-50zM170 150v20M200 150v20M180 60V30h14v50"/><g class="marks"><circle cx="185" cy="135" r="7"/><circle cx="55" cy="140" r="7"/></g></svg></div>
+              </figure>
+              <div class="sector-copy">
+                <h3>Help reduce cyber disruption to the IT systems your operations depend on.</h3>
+                <p>Run Valix on engineering, quality, production-support and office computers, and set response policies that fit your production schedule.</p>
+                <a class="btn btn-primary" href="book-demo.html?industry=manufacturing" data-track="book_demo_click" data-placement="solutions_manufacturing" data-intent="demo">Discuss your deployment</a>
+              </div>
+            </div>
+
+            <div class="sector-panel" id="sector-infrastructure" role="tabpanel" aria-labelledby="tab-infra" tabindex="0">
+              <figure class="sector-figure">
+                <div class="sector-photo"><img src="images/photo-substation.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="An electrical substation with transformers and switchgear behind a fence."></div>
+              </figure>
+              <div class="sector-copy">
+                <h3>Protect supported IT endpoints with response policies that fit your operations.</h3>
+                <p>Run Valix on the workstations and servers your operations and security teams use. Before rollout we review change control, network segmentation, response policies and operational dependencies with you.</p>
+                <p class="scope-note">Valix Protect runs on supported IT endpoints. It is not a control-system or OT security product.</p>
+                <a class="btn btn-primary" href="book-demo.html?topic=technical&amp;industry=infrastructure" data-track="book_demo_click" data-placement="solutions_infrastructure" data-intent="technical">Discuss your deployment</a>
+              </div>
+            </div>
+
+            <div class="sector-panel" id="sector-healthcare" role="tabpanel" aria-labelledby="tab-health" tabindex="0">
+              <figure class="sector-figure">
+                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path pathLength="1" d="M10 170h220M40 170V60h110v110M150 100h50v70M100 170v-30h-20v30M60 80h20v20H60M110 80h20v20h-20M60 115h20v20H60M110 115h20v20h-20M165 120h20v20h-20M95 25v24M83 37h24"/><g class="marks"><circle cx="70" cy="90" r="7"/><circle cx="175" cy="130" r="7"/></g></svg></div>
+              </figure>
+              <div class="sector-copy">
+                <h3>Protect endpoints and simplify evidence preparation.</h3>
+                <p>Run Valix on administrative and clinical IT computers where deployment is supported, and keep a record of investigations for your reviews. Confirm regulated-data restrictions and responsibilities with us
+                  first: Valix Compliance is not a place to store protected health information.</p>
+                <a class="btn btn-primary" href="book-demo.html?industry=healthcare" data-track="book_demo_click" data-placement="solutions_healthcare" data-intent="demo">Explore your solution</a>
+              </div>
+            </div>
+
+            <div class="sector-panel" id="sector-partners" role="tabpanel" aria-labelledby="tab-msp" tabindex="0">
+              <figure class="sector-figure">
+                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect pathLength="1" x="95" y="70" width="50" height="40" rx="4"/><rect pathLength="1" x="20" y="20" width="50" height="34" rx="4"/><rect pathLength="1" x="170" y="20" width="50" height="34" rx="4"/><rect pathLength="1" x="20" y="126" width="50" height="34" rx="4"/><rect pathLength="1" x="170" y="126" width="50" height="34" rx="4"/><path pathLength="1" d="M70 40l25 35M170 40l-25 35M70 140l25-30M170 140l-25-30"/><g class="marks"><circle cx="45" cy="37" r="7"/><circle cx="195" cy="143" r="7"/></g></svg></div>
+              </figure>
+              <div class="sector-copy">
+                <h3>Deliver endpoint protection and compliance readiness to your customers.</h3>
+                <p>Talk with us about supported deployment models, scope, pricing and responsibilities for the organizations you support.</p>
+                <a class="btn btn-primary" href="book-demo.html?topic=partner" data-track="partner_click" data-placement="solutions_partners">Talk partnerships</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="small sector-note">These are the environments Valix is built for, not a list of customers.</p>
+      </div>
+    </section>
+
+
+
+    <!-- 10. Pricing -->
+    <section class="section on-paper" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head split">
+          <h2 id="pricing-title">Simple, published pricing.</h2>
+          <p class="lede">AI investigation included. Start with one product or use both.</p>
+        </div>
+        <div class="plans">
+          <article class="plan plan-feature">
+            <div class="plan-head">
+              <span class="product-mark" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+              <div><h3>Valix Protect</h3><p>AI-powered endpoint protection</p></div>
+            </div>
+            <p class="plan-price"><b id="protect-rate">$10</b><span id="protect-unit">per device per month</span></p>
+            <p class="plan-sub" id="protect-label">AI investigation included with every device</p>
+            <div class="stepper" id="calc-devices" hidden>
+              <button type="button" class="step-btn" data-for="calc-devices-n" data-step="-10" aria-label="10 fewer devices"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" class="calc-num" id="calc-devices-n" min="1" max="100000" value="50" inputmode="numeric" aria-label="Devices to protect">
+              <button type="button" class="step-btn" data-for="calc-devices-n" data-step="10" aria-label="10 more devices"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <label for="calc-devices-n">devices</label>
+            </div>
+            <ul class="plan-caps">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI investigates every detection</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Response under your policies, where supported</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Response activity recorded for review</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Windows, macOS and Linux<span class="os-row" aria-hidden="true"><svg><use href="#os-win"/></svg><svg><use href="#os-mac"/></svg><svg><use href="#os-linux"/></svg></span></li>
+            </ul>
+          </article>
+
+          <article class="plan plan-feature">
+            <div class="plan-head">
+              <span class="product-mark" aria-hidden="true"><svg><use href="#i-review"/></svg></span>
+              <div><h3>Valix Compliance</h3><p>AI-powered compliance readiness</p></div>
+            </div>
+            <p class="plan-price"><b id="comp-from">$1,000</b><span id="comp-unit">per month</span></p>
+            <p class="plan-sub" id="comp-label">Priced by team size, from 1 to 50 people</p>
+            <div class="stepper" id="calc-people" hidden>
+              <button type="button" class="step-btn" data-for="calc-people-n" data-step="-10" aria-label="10 fewer people"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" class="calc-num" id="calc-people-n" min="1" max="100000" value="40" inputmode="numeric" aria-label="People on your roster">
+              <button type="button" class="step-btn" data-for="calc-people-n" data-step="10" aria-label="10 more people"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <label for="calc-people-n">people</label>
+            </div>
+            <ul class="plan-caps">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>CMMC, HIPAA, SOC 2 and PCI DSS readiness</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evidence collection and control mapping</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Draft SSPs, policies and POA&amp;Ms</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Security awareness training</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="price-foot">
+          <p class="both-total" id="both-total" hidden>Both products: <output id="both-out">$1,500</output> per month</p>
+          <p class="price-fine">U.S. dollars, before taxes. Onboarding and third-party assessments are quoted separately.</p>
+          <a class="btn btn-primary" href="book-demo.html?topic=pricing" data-track="book_demo_click" data-placement="pricing" data-intent="pricing">Get your quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Company and partners -->
+    <section class="section" id="company" aria-labelledby="company-title">
+      <div class="wrap">
+        <div class="section-head split">
+          <h2 id="company-title">Built by operators who defended DoD systems.</h2>
+          <p class="lede">A New Bedford, Massachusetts team with classified cyber operations experience.</p>
+        </div>
+        <ul class="founders">
+            <li class="founder"><span class="f-av" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Defense-funded AI research</b><p>U.S. Army-funded AI security research behind the Valix AI agent.</p></div></li>
+            <li class="founder"><span class="f-av" aria-hidden="true"><svg><use href="#i-signal"/></svg></span><div><b>Detection engineering</b><p>More than 8 years of detection engineering for the DoD.</p></div></li>
+            <li class="founder"><span class="f-av" aria-hidden="true"><svg><use href="#i-building"/></svg></span><div><b>Company building</b><p>Leadership with three startups behind it, now focused on protecting businesses with lean IT teams.</p></div></li>
+        </ul>
+        <div class="partner-band" id="partners">
+          <span class="partner-art" aria-hidden="true"><svg><use href="#i-network"/></svg></span>
+          <div>
+            <h3>Bring Valix to your supplier base.</h3>
+            <p>For MSPs, MSSPs and primes that want to offer endpoint protection and compliance readiness to their customers.</p>
+          </div>
+          <a class="btn btn-secondary" href="book-demo.html?topic=partner" data-track="partner_click" data-placement="company">Become a partner</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ -->
+    <section class="section on-paper" id="faq" aria-labelledby="faq-title">
+      <span class="anchor" id="trust"></span>
+      <div class="wrap faq-layout">
+        <div class="section-head"><h2 id="faq-title">Questions buyers ask us</h2></div>
+        <div class="faq">
+          <details>
+            <summary>What is Valix AI?</summary>
+            <p>Two connected products from Valix Inc.: Valix Protect for endpoint security and Valix Compliance for audit readiness across CMMC, HIPAA, SOC 2 and PCI DSS. You can start with either one or use both.</p>
+          </details>
+          <details>
+            <summary>Can Valix protect critical infrastructure?</summary>
+            <p>Valix protects the IT side: workstations and servers at utilities and other infrastructure operators, once we have confirmed supported platforms and your deployment design. It does not secure operational technology, control systems or safety systems.</p>
+          </details>
+          <details>
+            <summary>Is Valix only for defense suppliers?</summary>
+            <p>No. Valix is built for small and midsize businesses, defense suppliers and manufacturers, and also serves critical infrastructure IT teams, healthcare providers and other regulated organizations.</p>
+          </details>
+          <details>
+            <summary>Does Valix certify us for CMMC?</summary>
+            <p>No. Valix supports readiness and evidence workflows. Formal assessment requirements vary by contract:
+              authorized assessors, or a self-assessment where permitted, determine your status. Your organization
+              remains responsible for its attestations and submissions.</p>
+          </details>
+          <details>
+            <summary>Do we need to replace our current security tools?</summary>
+            <p>Not necessarily. We'll discuss supported integrations and coexistence with your current tools and
+              security policies.</p>
+          </details>
+          <details>
+            <summary>Which endpoints can we deploy on?</summary>
+            <p>Supported Windows, macOS and Linux endpoints and servers. We'll confirm supported versions, agent
+              requirements, available response actions and your change-control process before deployment.</p>
+          </details>
+          <details>
+            <summary>Can Valix store or process CUI?</summary>
+            <p>Unless separately agreed in writing, do not upload CUI or other restricted data into Valix Compliance or
+              rely on the service as an environment authorized to store or process CUI. See section 9 of our
+              <a href="terms.html">Terms</a>. Because Valix Protect processes security data from your endpoints, review
+              with your assessor how it fits your assessment scope.</p>
+          </details>
+          <details>
+            <summary>Where is Valix hosted?</summary>
+            <p>Valix services are hosted in the United States on Microsoft Azure. Your team chooses which endpoints are in scope and sets the response policies that apply. See our <a href="privacy.html#where-information-is-stored">Privacy Policy</a> for how information is stored.</p>
+          </details>
+          <details>
+            <summary>How does the AI handle our data?</summary>
+            <p>AI features run on servers Valix operates or on Microsoft Azure OpenAI Service under our agreement with
+              Microsoft. We don't use your data to train models made available to other customers, and our providers
+              don't use it to train theirs. See our <a href="privacy.html">Privacy Policy</a>, and ask us about data
+              flows in a technical demo.</p>
+          </details>
+          <details>
+            <summary>How long does deployment or readiness take?</summary>
+            <p>It depends on your endpoint environment, procurement, deployment scope, existing controls and assessment
+              gaps. We'll discuss a practical rollout and readiness plan. We don't promise certification in a fixed
+              time.</p>
+          </details>
+          <details>
+            <summary>Can we export our data if we leave?</summary>
+            <p>During your subscription you can export your data or ask us for help. After your account ends, we keep it
+              for 30 days so you can request an export, then delete it from active systems. Copies in backups are
+              deleted as those backups expire, and we may keep data where the law requires. See our
+              <a href="terms.html">Terms</a>.</p>
+          </details>
+          <details>
+            <summary>How do we get started?</summary>
+            <p>Book a demo and tell us about your endpoints and goals. If CMMC is your priority, start with the <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="faq">free readiness assessment</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Closing -->
+    <section class="closing" aria-labelledby="closing-title">
+      <svg class="closing-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="128"/><circle cx="200" cy="200" r="66"/></svg>
+      <div class="wrap">
+        <div>
+          <h2 id="closing-title">Ready to strengthen your endpoint protection?</h2>
+          <p>See how Valix can help you investigate threats, respond under your policies and simplify security operations. We'll discuss your endpoints, current tools and security goals.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="book-demo.html?priority=endpoint" data-track="book_demo_click" data-placement="closing" data-intent="demo">Book your demo</a>
+          <a class="btn btn-secondary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="closing">Get your free CMMC readiness score</a>
+        </div>
+        <p class="closing-note">The readiness score is an estimate based on your answers, not an official SPRS submission, assessment or certification. Your results are emailed to you and our team follows up.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
         <div class="footer-brand">
-          <img src="logo.svg" alt="Valix">
-          <p style="margin-bottom: 16px;">Your AI CISO</p>
-          <p style="font-size: 0.9rem; color: #86868b; line-height: 1.6;">
-            <strong>Headquarters</strong><br>
-            49 Potomska Street<br>
-            New Bedford, MA 02740<br>
-            Yaounde, Cameroon
-          </p>
+          <img src="logo.svg" alt="Valix AI" width="102" height="40">
+          <p>AI-powered endpoint protection and compliance readiness for businesses with lean IT teams and sensitive systems.</p>
+          <p>49 Potomska Street<br>New Bedford, MA 02740</p>
         </div>
-        <div class="footer-links">
-          <div class="link-col">
-            <h4>Product</h4>
-            <a href="#pricing">Pricing</a>
-            <a href="#features">Features</a>
-          </div>
-          <div class="link-col">
-            <h4>Company</h4>
-            <a href="mailto:infos@valix.ai">infos@valix.ai</a>
-            <a href="https://www.linkedin.com/company/valix-ai"
-              style="display: inline-flex; align-items: center; margin-top: 8px;">
-              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
-                stroke-linecap="round" stroke-linejoin="round" style="color: #86868b; transition: color 0.2s ease;">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-          </div>
+        <div>
+          <h2>Platform</h2>
+          <ul>
+            <li><a href="#protect">Valix Protect</a></li>
+            <li><a href="#compliance-product">Valix Compliance</a></li>
+            <li><a href="#demo-walkthrough">Walkthrough</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Solutions</h2>
+          <ul>
+            <li><a href="#sector-enterprise">Small businesses</a></li>
+            <li><a href="#sector-defense">Defense suppliers</a></li>
+            <li><a href="#sector-infrastructure">Critical infrastructure</a></li>
+            <li><a href="#sector-manufacturing">Manufacturing</a></li>
+            <li><a href="#sector-healthcare">Healthcare and regulated</a></li>
+            <li><a href="#compliance">Compliance readiness</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="#company">About</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="#trust">Security and data</a></li>
+            <li><a href="https://www.linkedin.com/company/valix-ai" rel="noopener" target="_blank">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact and legal</h2>
+          <ul>
+            <li><a href="book-demo.html" data-track="book_demo_click" data-placement="footer" data-intent="demo">Book a demo</a></li>
+            <li><a href="tel:+17744768407" data-track="phone_click" data-placement="footer">+1 (774) 476-8407</a></li>
+            <li><a href="mailto:infos@valix.ai">infos@valix.ai</a></li>
+            <li><a href="https://compliance.valix.ai/login" data-track="sign_in_click" data-placement="footer">Sign in</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Valix Inc. All rights reserved.</p>
-        <div class="footer-legal">
-          <a href="terms.html">Terms of Service</a>
-          <a href="privacy.html">Privacy</a>
-        </div>
+        <p>Valix supports security operations and assessment readiness. It does not guarantee certification, contract
+          awards or prevention of every threat.</p>
+        <p class="footer-credit">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Transmission_Lines_at_Sunset.jpg" rel="noopener">Kkiefuik</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.</p>
+        <p>&copy; <span id="year">2026</span> Valix AI</p>
       </div>
     </div>
   </footer>
 
-  <script>
-    // Pricing Multiplier Logic
-    const multipliers = {
-      'hipaa': 1.0,
-      'soc2': 1.5,
-      'cmmc': 2.0
-    };
-
-    // Centralized Stripe Checkout URLs for each Framework, Plan Tier, and Billing Interval
-    const STRIPE_CHECKOUT_URLS = {
-      free: 'mailto:infos@valix.ai?subject=Inquiry:%20Valix%20Free%20Tier%20Access',
-      hipaa: {
-        starter: {
-          monthly: 'https://buy.stripe.com/bJe8wP59V1NT8nQ0ahes004',
-          yearly: 'https://buy.stripe.com/8x23cvfOz1NT1Zsf5bes001'
-        },
-        pro: {
-          monthly: 'https://buy.stripe.com/4gM3cvbyj2RX9rU9KRes005',
-          yearly: 'https://buy.stripe.com/bJe5kDgSD3W17jM7CJes008'
-        }
-      },
-      soc2: {
-        starter: {
-          monthly: 'https://buy.stripe.com/bJe8wP59V1NT8nQ0ahes004',
-          yearly: 'https://buy.stripe.com/8x23cvfOz1NT1Zsf5bes001'
-        },
-        pro: {
-          monthly: 'https://buy.stripe.com/4gM3cvbyj2RX9rU9KRes005',
-          yearly: 'https://buy.stripe.com/00w6oH1XJ2RXcE66yFes003'
-        }
-      },
-      cmmc: {
-        starter: {
-          monthly: 'https://buy.stripe.com/eVq5kDfOz649cE63mtes006',
-          yearly: 'https://buy.stripe.com/8x23cvfOz1NT1Zsf5bes001'
-        },
-        pro: {
-          monthly: 'https://buy.stripe.com/fZu4gz59VeAF0Vo8GNes007',
-          yearly: 'https://buy.stripe.com/00w6oH1XJ2RXcE66yFes003'
-        }
-      }
-    };
-
-    let currentFw = 'hipaa';
-
-    const fwBtns = document.querySelectorAll('.fw-btn');
-    const toggle = document.getElementById('billing-toggle');
-    // Store original HTML of price blocks to allow restoration when switching frameworks
-    const originalPriceBlocks = Array.from(document.querySelectorAll('.price-block')).map(el => el.innerHTML);
-    const originalButtons = Array.from(document.querySelectorAll('.pricing-card .btn')).map(el => el.innerHTML);
-    const originalFeatureLists = Array.from(document.querySelectorAll('.feature-list')).map(el => el.innerHTML);
-
-    function updatePrices() {
-      const isAnnual = toggle.checked;
-      const cards = document.querySelectorAll('.pricing-card');
-      const terms = document.querySelectorAll('.billing-term');
-      const mult = multipliers[currentFw] || 1;
-
-      // CMMC Feature HTML
-      const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-      const cmmcExtraFeatures = [
-        "", // Free
-        `<li>${checkIcon} Level 1 (17 Controls)</li>`, // Starter
-        `<li>${checkIcon} Level 1 (17 Controls)</li><li>${checkIcon} Level 2 (110 Controls)</li>`, // Pro
-        `<li>${checkIcon} Level 1 (17 Controls)</li><li>${checkIcon} Level 2 (110 Controls)</li><li>${checkIcon} Level 3 (Enterprise Support)</li>` // Endpoint Protection
-      ];
-
-      cards.forEach((card, index) => {
-        const priceBlock = card.querySelector('.price-block');
-        const billingTerm = card.querySelector('.billing-term');
-        const btn = card.querySelector('.btn');
-        const featureList = card.querySelector('.feature-list');
-
-        // Handle Feature List Injection for CMMC
-        if (currentFw === 'cmmc') {
-          featureList.innerHTML = cmmcExtraFeatures[index] + originalFeatureLists[index];
-        } else {
-          featureList.innerHTML = originalFeatureLists[index];
-        }
-
-        // Restore original HTML structures if displaying pricing
-        if (priceBlock) {
-          priceBlock.style.display = 'flex';
-          if (!priceBlock.querySelector('.amount[data-base-price]') && index < 4) {
-            priceBlock.innerHTML = originalPriceBlocks[index];
-          }
-        }
-        if (btn && index === 0) {
-          btn.innerHTML = originalButtons[index];
-          btn.href = STRIPE_CHECKOUT_URLS.free;
-          btn.target = '_blank';
-          btn.rel = 'noopener noreferrer';
-        } else if (btn && (index === 1 || index === 2)) {
-          btn.innerHTML = originalButtons[index];
-          const plan = index === 1 ? 'starter' : 'pro';
-          const interval = isAnnual ? 'yearly' : 'monthly';
-          btn.href = STRIPE_CHECKOUT_URLS[currentFw][plan][interval];
-          btn.target = '_blank';
-          btn.rel = 'noopener noreferrer';
-        } else if (btn && index === 3) {
-          // Endpoint Protection tier always uses mailto with dynamic subject and endpoint count
-          const fwName = currentFw.toUpperCase();
-          const endpoints = document.getElementById('endpoint-slider').value;
-          btn.href = `mailto:infos@valix.ai?subject=${encodeURIComponent('Inquiry: ' + fwName + ' Endpoint Protection Plan')}&body=${encodeURIComponent('I would like to inquire about the ' + fwName + ' Endpoint Protection plan for ' + endpoints + ' endpoints.')}`;
-        }
-        if (billingTerm) billingTerm.style.visibility = 'visible';
-
-        const amountEl = card.querySelector('.amount');
-        const strikeEl = card.querySelector('.strike-price');
-
-        if (amountEl && strikeEl) {
-          let fwBase;
-          if (index === 3) {
-            const endpoints = parseInt(document.getElementById('endpoint-slider').value);
-            fwBase = endpoints * 10;
-          } else {
-            const basePrice = parseInt(amountEl.getAttribute('data-base-price'));
-            if (!basePrice) return;
-
-            const cmmcBaseStarter = 500;
-            const cmmcBasePro = 1000;
-
-            if (currentFw === 'cmmc') {
-              fwBase = index === 1 ? cmmcBaseStarter : cmmcBasePro;
-            } else if (currentFw === 'hipaa') {
-              fwBase = index === 1 ? (cmmcBaseStarter * 0.7) : (cmmcBasePro * 0.7);
-            } else if (currentFw === 'soc2') {
-              fwBase = index === 1 ? (cmmcBaseStarter * 0.8) : (cmmcBasePro * 0.8);
-            } else {
-              fwBase = basePrice * mult;
-            }
-          }
-
-          let monthlyFounder = Math.round(fwBase * 0.5);
-
-          const annualEffective = Math.round((monthlyFounder * 12 - 25) / 12);
-
-          if (isAnnual) {
-            amountEl.textContent = annualEffective;
-            strikeEl.style.display = 'block';
-            strikeEl.textContent = '$' + monthlyFounder;
-            card.style.borderColor = 'rgba(168, 85, 247, 0.4)';
-          } else {
-            amountEl.textContent = monthlyFounder;
-            strikeEl.style.display = 'block';
-            strikeEl.textContent = '$' + Math.round(fwBase);
-            card.style.borderColor = '';
-          }
-        }
-      });
-
-      terms.forEach(term => {
-        if (term.textContent.includes('billed')) {
-          term.textContent = isAnnual ? 'billed annually (Save $25/yr)' : 'billed monthly (50% off for first 3 months)';
-        }
-      });
-    }
-
-    // Framework Tabs
-    fwBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        fwBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFw = btn.getAttribute('data-fw');
-        updatePrices();
-      });
-    });
-
-    // Billing Toggle
-    if (toggle) {
-      toggle.addEventListener('change', () => {
-        isAnnual = toggle.checked;
-        updatePrices();
-      });
-    }
-
-    // Slider listener to update count label and trigger updatePrices
-    const slider = document.getElementById('endpoint-slider');
-    const countLabel = document.getElementById('endpoint-count');
-    if (slider && countLabel) {
-      slider.addEventListener('input', () => {
-        countLabel.textContent = slider.value;
-        updatePrices();
-      });
-    }
-
-    // Initialize
-    updatePrices();
-  </script>
-  <!-- Payment Success Modal Styles -->
-  <style>
-    .payment-success-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(8, 5, 16, 0.7);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 99999;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
-    }
-
-    .payment-success-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .payment-success-card {
-      background: rgba(17, 12, 28, 0.65);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8),
-        0 0 80px rgba(168, 85, 247, 0.15);
-      border-radius: 24px;
-      max-width: 520px;
-      width: 90%;
-      padding: 40px;
-      text-align: center;
-      transform: scale(0.9) translateY(20px);
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .payment-success-overlay.active .payment-success-card {
-      transform: scale(1) translateY(0);
-    }
-
-    .payment-success-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .success-badge-wrapper {
-      width: 80px;
-      height: 80px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #10b981;
-      font-size: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 24px auto;
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
-      position: relative;
-      z-index: 1;
-    }
-
-    .success-checkmark-svg {
-      width: 40px;
-      height: 40px;
-      stroke: #10b981;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    .success-checkmark-svg path {
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
-      animation: drawCheckmark 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
-    }
-
-    @keyframes drawCheckmark {
-      to {
-        stroke-dashoffset: 0;
-      }
-    }
-
-    .payment-success-card h3 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 12px;
-      letter-spacing: -0.025em;
-      position: relative;
-      z-index: 1;
-    }
-
-    .payment-success-card p.subtitle {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 30px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .onboarding-steps {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 32px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .onboarding-steps h4 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #a855f7;
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
-
-    .step-item {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .step-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      background: rgba(168, 85, 247, 0.15);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      color: #c084fc;
-      border-radius: 50%;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-content {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.8);
-      line-height: 1.4;
-    }
-
-    .step-content strong {
-      color: #fff;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .btn-success-close {
-      background: linear-gradient(135deg, #a855f7, #6d28d9);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 28px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      width: 100%;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35);
-      transition: all 0.3s ease;
-      position: relative;
-      z-index: 1;
-    }
-
-    .btn-success-close:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.5);
-    }
-
-    /* Sign-In Modal Styles */
-    .signin-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(8, 5, 16, 0.75);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 99999;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
-    }
-
-    .signin-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .signin-card {
-      background: rgba(17, 12, 28, 0.7);
-      border: 1px solid rgba(168, 85, 247, 0.2);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8),
-        0 0 80px rgba(168, 85, 247, 0.15);
-      border-radius: 24px;
-      max-width: 480px;
-      width: 90%;
-      padding: 40px;
-      text-align: center;
-      transform: scale(0.9) translateY(20px);
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .signin-overlay.active .signin-card {
-      transform: scale(1) translateY(0);
-    }
-
-    .signin-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .signin-close {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 32px;
-      height: 32px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      color: #a1a1a6;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10;
-      transition: all 0.2s ease;
-    }
-
-    .signin-close:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      transform: scale(1.05);
-    }
-
-    .signin-logo-wrapper {
-      margin-bottom: 24px;
-      display: flex;
-      justify-content: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .signin-logo-wrapper img {
-      height: 40px;
-    }
-
-    .signin-card h3 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
-      letter-spacing: -0.025em;
-      position: relative;
-      z-index: 1;
-    }
-
-    .signin-card p.subtitle {
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 30px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .signin-form {
-      position: relative;
-      z-index: 1;
-      text-align: left;
-    }
-
-    .signin-form-group {
-      margin-bottom: 24px;
-    }
-
-    .signin-form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #c084fc;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .signin-input-container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 12px;
-      transition: all 0.3s ease;
-      overflow: hidden;
-    }
-
-    .signin-input-container:focus-within {
-      border-color: #a855f7;
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .signin-input-container input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      padding: 14px 18px;
-      color: #fff;
-      font-size: 1.05rem;
-      font-family: inherit;
-      outline: none;
-      width: 100%;
-    }
-
-    .signin-input-container input::placeholder {
-      color: rgba(255, 255, 255, 0.3);
-    }
-
-    .btn-signin-submit {
-      background: linear-gradient(135deg, #a855f7, #6d28d9);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 28px;
-      font-size: 1rem;
-      font-weight: 600;
-      width: 100%;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .btn-signin-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.45);
-    }
-
-    .btn-signin-submit:disabled {
-      background: rgba(124, 58, 237, 0.5);
-      transform: none;
-      box-shadow: none;
-      cursor: not-allowed;
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    /* Spinner Animation */
-    .signin-spinner {
-      width: 20px;
-      height: 20px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top-color: #fff;
-      animation: signin-spin 0.8s linear infinite;
-      display: none;
-    }
-
-    @keyframes signin-spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Premium Alert Box */
-    .signin-alert-card {
-      margin-top: 24px;
-      background: rgba(239, 68, 68, 0.08);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      gap: 16px;
-      text-align: left;
-      animation: alertSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    @keyframes alertSlideIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .signin-alert-icon {
-      font-size: 24px;
-      line-height: 1;
-      color: #ef4444;
-      flex-shrink: 0;
-      animation: pulseAlert 2s infinite;
-    }
-
-    @keyframes pulseAlert {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(0.95); }
-    }
-
-    .signin-alert-content {
-      flex: 1;
-    }
-
-    .signin-alert-content h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .signin-alert-content p {
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.75);
-      line-height: 1.4;
-      margin-bottom: 16px;
-    }
-
-    .btn-signin-pricing {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
-      transition: all 0.3s ease;
-      display: inline-block;
-    }
-
-    .btn-signin-pricing:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
-    }
-
-    /* Helper class to hide alert card */
-    .signin-alert-card.hidden {
-      display: none !important;
-    }
-  </style>
-
-  <!-- Payment Success Modal Markup -->
-  <div id="payment-success-modal" class="payment-success-overlay" role="dialog" aria-modal="true">
-    <div class="payment-success-card">
-      <div class="success-badge-wrapper">
-        <svg class="success-checkmark-svg" viewBox="0 0 24 24">
-          <path d="M20 6L9 17L4 12" />
-        </svg>
-      </div>
-      <h3>Welcome to Valix!</h3>
-      <p class="subtitle">Your payment was processed successfully. Let's get your compliance dashboard running.</p>
-
-      <div class="onboarding-steps">
-        <h4>Next Steps for Onboarding</h4>
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div class="step-content">
-            <strong>Check Your Inbox</strong>
-            An onboarding email with your temporary dashboard credentials has been sent to your work email.
-          </div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div class="step-content">
-            <strong>Connect Cloud Assets</strong>
-            Log in to link your AWS, Azure, GCP, or GitHub repositories for automated configuration analysis.
-          </div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">3</div>
-          <div class="step-content">
-            <strong>Kickoff Consultation</strong>
-            Schedule your 1-on-1 certified auditor kickoff call through the calendar link inside the email.
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="btn-success-close" id="btn-success-dismiss">
-        Go to Dashboard
-      </button>
-    </div>
-  </div>
-
-  <!-- Sign-In Modal Markup -->
-  <div id="signin-modal" class="signin-overlay" role="dialog" aria-modal="true">
-    <div class="signin-card">
-      <button type="button" class="signin-close" id="btn-signin-close" aria-label="Close Sign In">✕</button>
-      <div class="signin-logo-wrapper">
-        <img src="logo.svg" alt="Valix">
-      </div>
-      <h3>Sign in to Valix</h3>
-      <p class="subtitle">Enter your company domain name to access your secure CISO dashboard.</p>
-      
-      <form id="signin-form" class="signin-form" novalidate>
-        <div class="signin-form-group">
-          <label for="signin-domain-input">Company Domain</label>
-          <div class="signin-input-container">
-            <input type="text" id="signin-domain-input" placeholder="e.g. www.company.com" required autocomplete="off" spellcheck="false">
-          </div>
-        </div>
-        
-        <button type="submit" class="btn-signin-submit" id="btn-signin-submit">
-          <span class="signin-spinner" id="signin-spinner"></span>
-          <span id="signin-btn-text">Verify & Sign In</span>
-        </button>
-      </form>
-      
-      <!-- Alert card -->
-      <div id="signin-alert" class="signin-alert-card hidden">
-        <div class="signin-alert-icon">⚠️</div>
-        <div class="signin-alert-content">
-          <h4>Workspace Not Found</h4>
-          <p id="signin-alert-msg"></p>
-          <button type="button" class="btn-signin-pricing" id="btn-signin-pricing">View Pricing Plans</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script src="script.js?v=55.0"></script>
+  <script src="pricing-config.js?v=1.0" defer></script>
+  <script src="site.js?v=7.2" defer></script>
 </body>
 
 </html>
