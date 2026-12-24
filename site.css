@@ -1462,3 +1462,46 @@ html:not(.js) .scene { grid-area: auto; }
 }
 .home .mx { padding-top: 16px; }
 @media (max-width: 640px) { .home .mx { padding-top: 8px; } .mx-sub { display: none; } }
+
+/* Customer stories (replaces the trust strip). */
+.cases-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; }
+.case { margin: 0; padding: 32px; border-radius: 20px; background: linear-gradient(180deg, rgba(36, 22, 74, .6), rgba(23, 15, 40, .4)); border: 1px solid rgba(196, 181, 253, .18); }
+.case-main { display: flex; flex-direction: column; gap: 20px; }
+.case-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.case-logo { display: block; width: auto; height: 30px; }
+.case-tag { font-size: .8125rem; font-weight: 600; color: #c4b5fd; padding: 6px 12px; border-radius: 999px; background: rgba(150, 93, 245, .14); border: 1px solid rgba(196, 181, 253, .22); }
+.case-quote { margin: 0; }
+.case-quote p { margin: 0; font: 600 clamp(1.25rem, 2vw, 1.5rem)/1.4 var(--font-display); letter-spacing: -0.01em; color: #fff; max-width: 40ch; }
+.case-cite { color: var(--muted-on-ink); font-size: .9375rem; }
+.case-result { margin: auto 0 0; padding-top: 18px; border-top: 1px solid rgba(196, 181, 253, .14); color: var(--muted-on-ink); font-size: .9375rem; }
+.case-result b { color: #d4ff7a; font-weight: 700; margin-right: 4px; }
+.case-side { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.case-stat { margin: 0; color: var(--muted-on-ink); font-size: 1rem; line-height: 1.45; }
+.case-stat b { display: block; font: 800 clamp(2.75rem, 5vw, 3.75rem)/1 var(--font-display); letter-spacing: -0.03em; color: #fff; margin-bottom: 8px; }
+.case-sub { margin: 10px 0 0; padding-top: 18px; border-top: 1px solid rgba(196, 181, 253, .14); font-size: .8125rem; font-weight: 600; color: #c4b5fd; }
+.case-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; }
+.case-logos img { display: block; width: auto; height: 28px; }
+.case-logos .lg-trg { height: 36px; }
+
+/* Startup programs: their own quiet line in the company section. */
+.programs { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin: 0 0 32px; padding: 20px 0; border-top: 1px solid rgba(196, 181, 253, .12); border-bottom: 1px solid rgba(196, 181, 253, .12); }
+.programs-label { margin: 0; font-size: .8125rem; font-weight: 600; color: #c4b5fd; }
+.programs-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; }
+.programs-logos img { display: block; width: auto; opacity: .62; }
+.programs-logos .lg-c10 { height: 13px; filter: brightness(0) invert(1); }
+.programs-logos .lg-ms { height: 36px; }
+.programs-logos .lg-gc { height: 24px; }
+.show-alt { margin: 14px 0 0; font-size: .9375rem; color: var(--muted-on-ink); }
+.show-alt a, .closing-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(196, 181, 253, .6); }
+.show-alt a:hover, .closing-note a:hover { text-decoration-color: #fff; }
+
+@media (max-width: 860px) { .cases-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .case { padding: 22px; }
+  .case-logo { height: 26px; }
+  .programs { gap: 12px 24px; }
+  .programs-label { flex-basis: 100%; }
+  .programs-logos { gap: 12px 26px; }
+  .programs-logos .lg-ms { height: 30px; }
+  .programs-logos .lg-gc { height: 20px; }
+}

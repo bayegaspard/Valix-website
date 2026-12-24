@@ -29,7 +29,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=9.8">
+  <link rel="stylesheet" href="site.css?v=9.9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -195,27 +195,27 @@
     </section>
 
     <!-- 3. Scope strip: factual capability statements until verified proof exists -->
-    <section class="proof proof-slim" id="traction" aria-label="Customers and deployments">
-      <div class="wrap trust-strip">
-        <div class="ts-group">
-          <p class="ts-label">Trusted by</p>
-          <ul class="ts-logos ts-customers">
-            <li><img src="images/logos/protoxyz.png" alt="ProtoXYZ" width="409" height="120" loading="lazy" decoding="async" class="lg-proto"></li>
-            <li><img src="images/logos/the-rubber-group.png" alt="The Rubber Group" width="317" height="120" loading="lazy" decoding="async" class="lg-trg"></li>
-          </ul>
-        </div>
-        <span class="ts-div" aria-hidden="true"></span>
-        <div class="ts-group">
-          <p class="ts-label">Startup programs</p>
-          <ul class="ts-logos ts-programs">
-            <li><img src="images/logos/c10-labs.svg" alt="C10 Labs" width="267" height="24" loading="lazy" decoding="async" class="lg-c10"></li>
-            <li><img src="images/logos/microsoft-for-startups.png" alt="Microsoft for Startups" width="281" height="120" loading="lazy" decoding="async" class="lg-ms"></li>
-            <li><img src="images/logos/google-cloud-for-startups.png" alt="Google Cloud for Startups" width="557" height="120" loading="lazy" decoding="async" class="lg-gc"></li>
-          </ul>
-        </div>
-        <div class="ts-stats">
-          <p class="ts-stat"><b>300+</b> devices protected at defense manufacturers</p>
-          <p class="ts-stat ts-team">Built by operators with DoD cybersecurity experience</p>
+    <section class="section cases" id="traction" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="cases-title">Customer stories.</h2></div>
+        <div class="cases-grid">
+          <figure class="case case-main">
+            <div class="case-top">
+              <img src="images/logos/protoxyz.png" alt="ProtoXYZ" width="409" height="120" loading="lazy" decoding="async" class="case-logo lg-proto">
+              <span class="case-tag">Defense supplier, CMMC Level 2</span>
+            </div>
+            <blockquote class="case-quote"><p>&ldquo;Valix AI streamlined our CMMC Level 2 compliance significantly. It saved our engineering team hundreds of hours and gave us the audit-readiness we needed to close enterprise deals.&rdquo;</p></blockquote>
+            <figcaption class="case-cite">Engineering team, ProtoXYZ</figcaption>
+            <p class="case-result"><b>Hundreds of hours</b> of engineering time saved on CMMC Level 2 compliance</p>
+          </figure>
+          <div class="case case-side">
+            <p class="case-stat"><b>300+</b> devices protected at defense manufacturers</p>
+            <p class="case-sub">Customers include</p>
+            <ul class="case-logos">
+              <li><img src="images/logos/protoxyz.png" alt="ProtoXYZ" width="409" height="120" loading="lazy" decoding="async" class="lg-proto"></li>
+              <li><img src="images/logos/the-rubber-group.png" alt="The Rubber Group" width="317" height="120" loading="lazy" decoding="async" class="lg-trg"></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -226,7 +226,7 @@
         <div class="section-head"><h2 id="outcomes-title">Protect your business without adding security workload.</h2></div>
         <ul class="gets gets-4">
           <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-search"/></svg></span><h3>Know what needs your attention.</h3><p>Valix detects suspicious activity across your supported computers and servers.</p></li>
-          <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-review"/></svg></span><h3>Stop starting from scratch.</h3><p>AI investigates each alert and gives you evidence you can review.</p></li>
+          <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-review"/></svg></span><h3>Stop starting from scratch.</h3><p>AI investigates each alert for you and shows you the evidence.</p></li>
           <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Respond under your rules.</h3><p>Stop supported processes and quarantine files when your policy allows it.</p></li>
           <li><span class="g-ic"><svg aria-hidden="true"><use href="#i-grid"/></svg></span><h3>Fix what matters first.</h3><p>See your devices and outdated software in one place, and prioritize what needs action.</p></li>
         </ul>
@@ -243,7 +243,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="story-title">See what happens when a threat is detected.</h2>
-          <p class="lede">One example investigation, from the first alert to the record your team reviews. All data shown is example data, not a customer result.</p>
+          <p class="lede">In this example, Valix goes from the first alert to a contained threat in under 20 seconds, with no one waiting on a ticket. All data shown is example data, not a customer result.</p>
         </div>
 
         <div class="story" id="story" data-step="0">
@@ -270,7 +270,7 @@
             <div class="scene" data-scene="2">
               <div class="scene-copy">
                 <h3>Respond under your policy</h3>
-                <p>Your rules allow an automatic response, so the agent stops the program, locks away the file and confirms the attack has stopped.</p>
+                <p>Your rules allow an automatic response, so the agent stops the program, locks away the file and confirms the attack has stopped, 18 seconds after the first alert.</p>
               </div>
             </div>
             <div class="scene" data-scene="3">
@@ -330,7 +330,7 @@
             <p class="show-sub">AI-powered endpoint protection</p>
             <ul class="caps">
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every computer and server, its health and outdated software in one view</li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI investigation of every alert, with evidence you can review</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI investigates every alert for you and shows you the evidence</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Stop programs and lock away files under your rules, where supported</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full detail on what ran, what changed and why it was flagged</li>
             </ul>
@@ -419,8 +419,8 @@
             </ul>
             <div class="btn-row show-cta">
               <a class="btn btn-primary" href="book-demo.html?priority=readiness" data-track="book_demo_click" data-placement="compliance_product" data-intent="readiness">Explore Valix Compliance</a>
-              <a class="btn btn-quiet" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="compliance_product">Get your free CMMC readiness score</a>
             </div>
+            <p class="show-alt">Preparing for CMMC? <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="compliance_product">Get your free CMMC readiness score</a></p>
           </div>
           <figure class="show-visual">
             <div class="frame frame-app">
@@ -461,7 +461,7 @@
             <p class="sr-only">Animation of the Valix Compliance Readiness Center with example data: new evidence arrives from Valix Protect, the Valix AI agent checks it against requirement 3.14.2, protection from malicious code, and marks it met and verified. The SPRS score estimate rises from 102 to 107 of 110, requirements met rise from 105 to 106, and one plan of action item closes.</p>
           </figure>
         </article>
-        <p class="show-note">Valix does not certify you or guarantee that a control is met; your team and assessor decide. The free readiness score is an estimate based on your answers, not an official SPRS submission. Results are emailed to you and our team follows up.</p>
+        <p class="show-note">Valix does not certify you or guarantee that a control is met; your team and assessor decide. The free CMMC readiness score is an estimate based on your answers, not an official SPRS submission. Results are emailed to you and our team follows up.</p>
 
         <h3 class="mx-title">How Valix compares.</h3>
         <div class="mx-wrap">
@@ -541,7 +541,7 @@
 
             <div class="sector-panel" id="sector-infrastructure" role="tabpanel" aria-labelledby="tab-infra" tabindex="0">
               <figure class="sector-figure">
-                <div class="sector-photo"><img src="images/photo-substation.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="An electrical substation with transformers and switchgear behind a fence."></div>
+                <div class="sector-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path pathLength="1" d="M10 170h220M36 170L62 30h16l26 140M50 122h40M56 84h28M30 60h80M30 60v8M110 60v8M50 122l34-38M90 122L56 84"/><path pathLength="1" d="M110 68c22 6 40 10 54 14M110 68c32 2 62 6 82 14"/><path pathLength="1" d="M140 170v-48h80v48M152 122V98h24v24M184 122V98h24v24M164 98V82M196 98V82M150 144h20v16h-20zM190 144h20v16h-20"/><g class="marks"><circle cx="160" cy="152" r="7"/><circle cx="200" cy="152" r="7"/></g></svg></div>
               </figure>
               <div class="sector-copy">
                 <h3>Protect supported IT endpoints with response policies that fit your operations.</h3>
@@ -652,6 +652,14 @@
             <li class="founder"><span class="f-av" aria-hidden="true"><svg><use href="#i-signal"/></svg></span><div><b>Detection engineering</b><p>More than 8 years of detection engineering for the DoD.</p></div></li>
             <li class="founder"><span class="f-av" aria-hidden="true"><svg><use href="#i-building"/></svg></span><div><b>Company building</b><p>Leadership with three startups behind it, now focused on protecting businesses with lean IT teams.</p></div></li>
         </ul>
+        <div class="programs">
+          <p class="programs-label">Supported by</p>
+          <ul class="programs-logos">
+            <li><img src="images/logos/c10-labs.svg" alt="C10 Labs" width="267" height="24" loading="lazy" decoding="async" class="lg-c10"></li>
+            <li><img src="images/logos/microsoft-for-startups.png" alt="Microsoft for Startups" width="281" height="120" loading="lazy" decoding="async" class="lg-ms"></li>
+            <li><img src="images/logos/google-cloud-for-startups.png" alt="Google Cloud for Startups" width="557" height="120" loading="lazy" decoding="async" class="lg-gc"></li>
+          </ul>
+        </div>
         <div class="partner-band" id="partners">
           <span class="partner-art" aria-hidden="true"><svg><use href="#i-network"/></svg></span>
           <div>
@@ -746,9 +754,9 @@
         </div>
         <div class="btn-row">
           <a class="btn btn-primary" href="book-demo.html?priority=endpoint" data-track="book_demo_click" data-placement="closing" data-intent="demo">Book your demo</a>
-          <a class="btn btn-secondary" href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="closing">Get your free CMMC readiness score</a>
+          <a class="btn btn-secondary" href="#pricing" data-track="pricing_anchor" data-placement="closing">See pricing</a>
         </div>
-        <p class="closing-note">The readiness score is an estimate based on your answers, not an official SPRS submission, assessment or certification. Your results are emailed to you and our team follows up.</p>
+        <p class="closing-note">Preparing for CMMC? <a href="https://cmmc.valix.ai/" data-track="readiness_start" data-placement="closing">Get your free CMMC readiness score</a>. It is an estimate based on your answers, not an official SPRS submission, assessment or certification.</p>
       </div>
     </section>
   </main>
