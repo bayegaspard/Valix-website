@@ -96,7 +96,10 @@ TEMPLATE = """<!DOCTYPE html>
   <title>{short_title} | Valix</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="https://valix.ai/{canonical}">
-  <link rel="icon" type="image/jpeg" href="images/favico.jpeg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/valix-icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icons/valix-icon-192.png">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles-elegant.css?v=54.0">
   <link rel="stylesheet" href="legal.css?v=1.0">
 </head>
